@@ -83,3 +83,6 @@ body.out{min-height:100vh;display:grid;place-items:center;padding:24px;backgroun
 }
 @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}.grid.keep{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* whatsapp and duties */
+.duty .row{display:flex;flex-direction:row;justify-content:space-between;align-items:center;gap:16px}.duty .row>.btn{width:auto;flex:none}.thread{display:flex;flex-direction:column;gap:10px;max-height:60vh;overflow:auto}.msg{max-width:min(560px,86%);padding:10px 14px;border-radius:12px;background:var(--wash);align-self:flex-start}.msg.auto,.msg.me{align-self:flex-end;background:var(--brandsoft)}.msg p{white-space:pre-wrap;overflow-wrap:anywhere}.msg small{color:var(--soft);font-size:13px}.clip{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}

@@ -17,6 +17,13 @@ The website, shop dashboard and database of Kalimpahar.
 | `site/` | Ready files made from `src/`, copied online as they are |
 | `supabase/` | Database changes in the order they were applied |
 
+## The Instagram agent
+
+- Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.
+- `supabase/functions/instagram` draws the pictures, posts what is due and reads the numbers. It runs every ten minutes and has no advertising permission.
+- A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
+- `site/ig` holds the backgrounds and fonts the pictures are made from.
+
 ## Keep it safe
 
 This repository is public. Never add a Supabase secret key, a database password, a Netlify token, a build hook link, a backup file or any customer details. The key in `site/config.js` is the publishable one, and it can only read published products.

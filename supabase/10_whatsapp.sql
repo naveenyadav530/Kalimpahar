@@ -14,6 +14,7 @@ alter table public.wa_replies enable row level security; alter table public.wa_c
 revoke all on public.wa_replies, public.wa_chats, public.wa_messages from anon, authenticated;
 grant select on public.wa_replies, public.wa_chats, public.wa_messages to authenticated;
 grant delete on public.wa_chats to authenticated;
+grant select on public.wa_chats, public.settings to service_role; -- the whatsapp function reads these before sending a dashboard reply
 grant update (title, words, reply, enabled) on public.wa_replies to authenticated;
 grant update (needs_you) on public.wa_chats to authenticated;
 create policy "admin only" on public.wa_replies for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));

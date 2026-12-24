@@ -1,0 +1,122 @@
+{
+let P=window.PRODUCTS||[],S=window.KP_SETTINGS||{};
+const C=window.KALIMPAHAR||{},K=window.KP,D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)];
+const by=id=>P.find(p=>p.id===id),sells=K.inStock,rs=K.rs,size=p=>p.net_weight_g?K.grams(p.net_weight_g):'';
+const el=(t,k,x)=>{const e=D.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e};
+const wa=t=>'https://wa.me/'+C.whatsapp+'?text='+encodeURIComponent(t);
+const phone=v=>v.replace(/\D/g,'').replace(/^(?:0|91)(?=\d{10}$)/,''),good=v=>/^[6-9]\d{9}$/.test(v);
+let list={};try{list=JSON.parse(localStorage.getItem('kp-list'))||{}}catch{}
+for(const k in list)if(!(list[k]>0))delete list[k];
+const save=()=>{try{localStorage.setItem('kp-list',JSON.stringify(list))}catch{}paint()};
+window.kpSend=async(fn,body)=>{
+  if(window.KP_PREVIEW)throw Error('preview');
+  const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:AbortSignal.timeout(15000),headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status);return r.json()};
+
+/* prices and buttons, everywhere they appear */
+function paint(){
+  const n=Object.entries(list).reduce((a,[k,v])=>a+(by(k)?v:0),0);
+  $$('.count').forEach(c=>{c.textContent=n;c.hidden=!n});
+  $$('[data-price]').forEach(e=>{const p=by(e.dataset.price);if(p)e.textContent=K.priceText(p)});
+  $$('[data-add]').forEach(b=>{const p=by(b.dataset.add);if(!p)return;const on=list[p.id];b.textContent=on?'In your list':K.buttonText(p);b.classList.toggle('in',!!on);b.classList.toggle('line',!on&&!b.classList.contains('main'));b.setAttribute('aria-label',b.textContent+': '+p.name)});
+  drawer()}
+const dlg=$('#list');
+function drawer(){
+  const ids=Object.keys(list).filter(by),box=$('#rows');box.replaceChildren(...ids.map(id=>{
+    const p=by(id),r=el('div','row'),pic=el('span','pic'),im=el('img'),t=el('div');im.src=K.src(p.image_url);im.alt='';pic.style.setProperty('--t',p.tint);pic.append(im);
+    t.append(el('h3','',p.name),el('p','',sells(p)?rs(p.price)+(size(p)?', '+size(p):''):K.priceText(p)));r.append(pic,t);
+    if(sells(p)){const q=el('div','qty');for(const [d,l] of [[-1,'Remove one '],[1,'Add one ']]){const b=el('button','',d<0?'−':'+');b.type='button';b.setAttribute('aria-label',l+p.name);b.onclick=()=>{list[id]=Math.min(list[id]+d,p.stock_qty);if(list[id]<1)delete list[id];save()};q.append(b);if(d<0)q.append(el('span','',list[id]))}r.append(q)}
+    else{const b=el('button','x');b.type='button';b.setAttribute('aria-label','Remove '+p.name);b.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';b.onclick=()=>{delete list[id];save()};r.append(b)}
+    return r}));
+  const buy=ids.map(by).filter(sells),soon=ids.map(by).filter(p=>!sells(p)),sum=buy.reduce((a,p)=>a+p.price*list[p.id],0);
+  $('#empty').hidden=!!ids.length;$('#order').hidden=!buy.length;ids.forEach(i=>{if(sells(by(i))&&list[i]>by(i).stock_qty)list[i]=by(i).stock_qty});$('#tell').hidden=!soon.length||$('#told').dataset.on==='1';$('#told').hidden=$('#told').dataset.on!=='1';
+  if(buy.length){$('#sum').textContent=rs(sum);$('#orderGo').href=wa('Hello Kalimpahar, I would like to order:\n'+buy.map(p=>`${list[p.id]} x ${p.name}${size(p)?' '+size(p):''}, ${rs(p.price*list[p.id])}`).join('\n')+`\nTotal: ${rs(sum)} (before delivery)\n\nMy name:\nMy address and PIN code:`)}
+}
+const openList=()=>{drawer();if(!dlg.open)dlg.showModal()};
+D.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add;if(!list[id]){list[id]=1;$('#told').dataset.on='';save()}openList();return}
+  if(e.target.closest('[data-list]'))return openList();
+  if(e.target.closest('[data-close]')||e.target===dlg)return dlg.close();
+  if(e.target.closest('.menu')){const n=$('.nav'),o=n.classList.toggle('on');$('.menu').setAttribute('aria-expanded',o);return}
+  if(e.target.closest('.nav a')){$('.nav').classList.remove('on');$('.menu').setAttribute('aria-expanded',false)}
+  const f=e.target.closest('[data-cat]');if(f){filter(f.dataset.cat);return}
+  const b=e.target.closest('[data-brew]');if(b)brew(b.dataset.brew);
+});
+function filter(k){$$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===k));let n=0;$$('#all .card').forEach(c=>{c.hidden=k!=='all'&&c.dataset.k!==k;n+=!c.hidden});const s=$('#shown');if(s)s.textContent=n+(n===1?' product':' products')}
+window.kpFilter=filter;
+if($('#all')){const q=new URLSearchParams(location.search).get('for');if(q&&$(`[data-cat="${CSS.escape(q)}"]`))filter(q)}
+
+/* tell me when it opens */
+$('#tell').addEventListener('submit',async e=>{
+  e.preventDefault();const er=$('#tErr'),n=$('#tName').value.trim(),ph=phone($('#tPhone').value),b=$('#tell button'),fail=(i,m)=>{er.textContent=m;er.hidden=false;$(i).focus()};er.hidden=true;
+  if(!n)return fail('#tName','Please enter your name.');if(!good(ph))return fail('#tPhone','Please enter a 10-digit mobile number.');if(!$('#tOk').checked)return fail('#tOk','Please tick the box so we can message you.');
+  const items=Object.keys(list).filter(i=>by(i)&&!sells(by(i)));b.disabled=true;b.textContent='Saving...';let ok=false;
+  try{ok=(await kpSend('submit_interest',{p_name:n,p_phone:ph,p_items:items,p_source:'website',p_consent:true})).status==='ok'}catch{}
+  b.disabled=false;b.textContent='Tell me first';const t=$('#told');t.dataset.on='1';
+  $('#toldMsg').textContent=ok?`Done, ${n}. We will message you on WhatsApp when ${items.length>1?'these open':by(items[0]).name+' opens'}.`:window.KP_PREVIEW?'This is a preview, so nothing was saved. On your live website this goes to your dashboard.':'That did not save. Please send it on WhatsApp instead.';
+  $('#toldWa').hidden=ok||window.KP_PREVIEW;$('#toldWa').href=wa(`Hello Kalimpahar, this is ${n}. Please tell me when these open: ${items.map(i=>by(i).name).join(', ')}.`);
+  if(ok){for(const i of items)delete list[i];save()}drawer()});
+
+/* brewing guide and timer */
+const B=window.BREWS||{};let left=0,total=0,tick=0,end=0;
+const show=()=>{const m=Math.floor(left/60),s=String(Math.ceil(left%60)%60).padStart(2,'0'),mm=Math.ceil(left%60)===60?m+1:m;$$('.timer .t').forEach(t=>t.textContent=mm+':'+s);$$('.timer .ring').forEach(r=>r.style.strokeDashoffset=(1-(total?left/total:1))*565.5)};
+function stop(){clearInterval(tick);tick=0;$$('[data-go]').forEach(b=>b.textContent=left<=0?'Start again':left<total?'Carry on':'Start timer')}
+function brew(k){const b=B[k];if(!b)return;$$('[data-brew]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.brew===k));$$('.steps.live').forEach(o=>o.replaceChildren(...b.steps.map(s=>{const l=el('li');l.append(el('span','',s));return l})));total=left=b.secs;$$('.timer .s').forEach(s=>s.textContent=b.label);stop();show()}
+D.addEventListener('click',e=>{
+  if(e.target.closest('[data-go]')){if(tick)return stop();if(left<=0)left=total;end=Date.now()+left*1000;$$('[data-go]').forEach(b=>b.textContent='Pause');tick=setInterval(()=>{left=Math.max(0,(end-Date.now())/1000);show();if(left<=0){stop();$$('.timer .s').forEach(s=>s.textContent='Ready. Pour it now.');try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.28].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=784;g.gain.setValueAtTime(.12,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d+.5);o.connect(g).connect(a.destination);o.start(a.currentTime+d);o.stop(a.currentTime+d+.5)})}catch{}}},200)}
+  if(e.target.closest('[data-reset]')){left=total;const k=$('[data-brew][aria-pressed=true]');if(k)brew(k.dataset.brew)}});
+if($('[data-brew]'))brew('black');
+
+/* contact links and footer */
+$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+const links=()=>{const ig=S.instagram||C.instagram,f=S.fssai_number||C.fssai;if(/^https:\/\//.test(ig))$$('[data-ig]').forEach(a=>{a.href=ig;a.closest('li').hidden=false});if(f)$$('[data-fssai]').forEach(a=>{a.textContent='FSSAI '+f;a.hidden=false})};links();
+
+/* free sample form */
+const f=$('#f');if(f){
+  const done=$('#done'),btn=$('button',f),src=(new URLSearchParams(location.search).get('s')||'website').slice(0,40),val=i=>$('#'+i).value.trim(),on=k=>$$(`[name=${k}]:checked`,f),one=k=>on(k)[0]?.dataset.v,txt=k=>on(k).map(x=>x.parentElement.textContent.trim()).join(', ');
+  const fail=(i,m)=>{$('#err').textContent=m;$('#err').hidden=false;$('#'+i)?.focus()};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();$('#err').hidden=true;const n=val('name'),ph=phone(val('phone')),em=val('email');
+    if(!n)return fail('name','Please enter your name.');if(!good(ph))return fail('phone','Please enter a 10-digit mobile number.');if(em&&!$('#email').checkValidity())return fail('email','Please check your email, or leave it empty.');
+    if(!one('lover'))return fail('lover1','Please choose chai, coffee or both.');if(!one('milk'))return fail('milk1','Please choose how you drink your tea.');if(!one('know'))return fail('know1','Please tell us if you had heard of Kalimpong.');if(!$('#yes').checked)return fail('yes','Please tick the box so we can ask for your review.');
+    btn.disabled=true;btn.textContent='Saving...';let res=null;
+    try{res=await kpSend('submit_lead',{p_name:n,p_phone:ph,p_email:em,p_area:val('area'),p_lover:one('lover'),p_tea_style:one('milk'),p_knows:one('know'),p_wants:on('next').map(x=>x.dataset.v),p_source:src,p_consent:true})}catch{}
+    btn.disabled=false;btn.textContent='Get my sample pass';const saved=res?.status==='ok',again=res?.status==='already',pre=window.KP_PREVIEW;
+    $('#who').textContent=again?'Welcome back, '+n:'Sample pass for '+n;$('#code').textContent=saved?res.code:again?'Already in':pre?'Preview':'Almost done';
+    $('#step').textContent=saved?'You are done. Show this screen to collect your pouch.':again?'This number has already signed up. Show this screen if you have not had your pouch yet.':pre?'This is a preview, so nothing was saved. On the live website, a pass code shows here.':'Your details did not save. Send them on WhatsApp instead, then show the sent message to collect your pouch.';
+    $('#wa').hidden=$('#help').hidden=!!res||!!pre;
+    $('#wa').href=wa(['Kalimpahar free tea sample','Name: '+n,'Phone: '+ph,em&&'Email: '+em,val('area')&&'Area: '+val('area'),'Chai or coffee: '+txt('lover'),'Drinks tea: '+txt('milk'),'Heard of Kalimpong: '+txt('know'),txt('next')&&'Wants to try: '+txt('next')].filter(Boolean).join('\n'));
+    f.hidden=true;done.hidden=false;done.focus();done.scrollIntoView({block:'center'})});
+  $('#again').addEventListener('click',()=>{f.reset();done.hidden=true;f.hidden=false;$('#name').focus()});
+}
+paint();
+
+/* the page already holds the products from the last upload. This brings in anything changed in the dashboard since then. */
+const here=location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/)?.[1];
+function refresh(products,settings){
+  const old=JSON.stringify([P,S]);P=K.visible(products);S=settings;if(JSON.stringify([P,S])===old&&!$('#finding'))return;
+  const all=$('#all'),first=$('#first'),chips=$('#chips'),was=$('#chips [aria-pressed=true]')?.dataset.cat||'all';
+  if(all){all.innerHTML=K.cards(P,2);chips.innerHTML=K.chips(P);filter($(`#chips [data-cat="${was}"]`)?was:'all')}
+  if(first)first.innerHTML=K.cards(P.slice(0,4));
+  if(here){const p=by(here),m=$('#main');if(p){m.innerHTML=K.item(p,P,S);const h=K.itemHead(p,S);D.title=h.title;$('link[rel=canonical]').href=h.url;$('meta[name=description]').content=h.desc;$('meta[name=robots]')?.remove();$$('script[type="application/ld+json"]').forEach(x=>x.remove());D.head.insertAdjacentHTML('beforeend',h.ld)}
+    else m.innerHTML='<section class="sec wrap"><h1>This product is not here</h1><p class="lead" style="margin:16px 0 26px">It may have moved, or we may have stopped selling it.</p><a class="btn" href="/shop">See the shop</a></section>'}
+  links();paint()}
+async function latest(){
+  if(window.KP_PREVIEW||!C.url)return;
+  try{const c=JSON.parse(sessionStorage.getItem('kp-live'));if(c&&Date.now()-c.t<12e4)return refresh(c.p,c.s)}catch{}
+  const get=async q=>{const r=await fetch(C.url.replace(/\/$/,'')+'/rest/v1/'+q,{headers:{apikey:C.key},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error(r.status);return r.json()};
+  try{const[p,s]=await Promise.all([get('products?select='+K.FIELDS+'&order=sort'),get('settings?select=key,value')]),o=Object.fromEntries(s.map(x=>[x.key,x.value]));
+    for(const x of p)for(const k of['price','mrp'])if(x[k]!=null)x[k]=Number(x[k]);
+    try{sessionStorage.setItem('kp-live',JSON.stringify({t:Date.now(),p,s:o}))}catch{}refresh(p,o)}
+  catch{if($('#finding'))$('#finding').innerHTML='<h1>We could not load this product</h1><p class="lead" style="margin:16px 0 26px">Check your connection and try again.</p><a class="btn" href="/shop">See the shop</a>'}}
+latest();
+
+/* one anonymous visit count: page, where the visitor came from, new or not. Nothing about the person. */
+(()=>{
+  if(window.KP_PREVIEW||!C.url||navigator.webdriver&&!window.KP_TEST)return;let mine=false,fresh=true;try{mine=!!localStorage.getItem('kp-owner');fresh=!sessionStorage.getItem('kp-seen');sessionStorage.setItem('kp-seen','1')}catch{}if(mine)return;
+  const q=new URLSearchParams(location.search),host=(()=>{try{return new URL(D.referrer).hostname.replace(/^www\./,'')}catch{return''}})();
+  const names=[[/(^|\.)google\./,'google'],[/bing\.com$/,'bing'],[/duckduckgo/,'duckduckgo'],[/chatgpt\.com$|openai\.com$/,'chatgpt'],[/claude\.ai$/,'claude'],[/gemini\.google/,'gemini'],[/perplexity\.ai$/,'perplexity'],[/copilot\./,'copilot'],[/instagram\.com$/,'instagram'],[/facebook\.com$/,'facebook'],[/whatsapp\.com$|wa\.me$/,'whatsapp'],[/youtube\.com$/,'youtube']];
+  const tag=(q.get('s')||q.get('utm_source')||'').toLowerCase().replace(/^www\.|\.(com|ai)$/g,'').slice(0,30),known=host&&(names.filter(n=>n[0].test(host)).pop()?.[1]||host.slice(0,30));
+  let from=tag||(host&&host!==location.hostname?known:'direct');try{if(fresh)sessionStorage.setItem('kp-from',from);else from=sessionStorage.getItem('kp-from')||from}catch{}
+  fetch(C.url.replace(/\/$/,'')+'/rest/v1/rpc/track_view',{method:'POST',keepalive:true,headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify({p_path:location.pathname.replace(/\.html$/,'').replace(/(.)\/$/,'$1').toLowerCase(),p_source:from,p_new:fresh})}).catch(()=>{})})();
+}

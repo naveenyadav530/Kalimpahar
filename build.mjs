@@ -1,0 +1,22 @@
+// Netlify runs this on every push and every "Publish". It reads the products from Supabase and writes the finished website to dist/.
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {pathToFileURL,fileURLToPath} from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url)),from=here+'/site',to=here+'/dist';
+const box={};box.window=box;vm.runInNewContext(fs.readFileSync(from+'/config.js','utf8'),box);const {url,key}=box.KALIMPAHAR;
+await import(pathToFileURL(from+'/render.js'));
+
+async function data(){
+  if(process.env.SITE_DATA)return JSON.parse(fs.readFileSync(process.env.SITE_DATA,'utf8'));
+  let last;for(let i=0;i<4;i++){try{const r=await fetch(url+'/rest/v1/rpc/site_data',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(20000)});if(r.ok)return await r.json();last=r.status+' '+(await r.text()).slice(0,200)}catch(e){last=e.message}await new Promise(z=>setTimeout(z,5000*(i+1)))}
+  // stopping here is safe: Netlify keeps the old website online
+  throw Error('Could not read the products from Supabase: '+last)}
+
+const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString());
+fs.cpSync(from,to,{recursive:true});
+for(const [f,t] of Object.entries(pages)){fs.mkdirSync(path.dirname(to+'/'+f),{recursive:true});fs.writeFileSync(to+'/'+f,t)}
+
+// refuse to publish something broken
+const bad=[];if(!d.products.length)bad.push('no products');
+for(const [f,t] of Object.entries(pages))if(f.endsWith('.html')){if(!t.includes('<h1'))bad.push(f+' has no heading');if(/\[\[\w+\]\]/.test(t))bad.push(f+' has an unfilled gap')}
+for(const p of d.products)if(p.status==='live'&&!pages['products/'+p.id+'.html'].includes('"price": "'+Number(p.price).toFixed(2)+'"'))bad.push(p.id+' has no price');
+if(bad.length)throw Error('Not published: '+bad.join(', '));
+console.log(`Built ${Object.keys(pages).length} files with ${d.products.length} products.`);

@@ -121,3 +121,13 @@ legend.big{font:400 32px/1.15 Tiro,serif;margin-bottom:14px}.pbs{display:grid;ga
 @media(max-width:820px){.banner::before{background:linear-gradient(#f4f3e6f0,#f4f3e6b8)}}
 @media(min-width:1000px){.hero{height:max(46vw,min(860px,calc(100svh - 112px)))}.hero .acts{max-width:36vw}}
 @media(min-width:1700px){:root{--w:1560px}}
+
+
+/* homestays */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);counter-reset:h}.how li{counter-increment:h;border-top:3px solid var(--ink);padding-top:16px}.how h3::before{content:counter(h) ". "}.how p{margin-top:6px;color:var(--soft)}
+.stays{padding-block:clamp(48px,6vw,88px);display:grid;gap:clamp(56px,7vw,104px)}.stay{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:thin;scrollbar-color:#9fb8ac transparent;padding-bottom:8px}.shots img{flex:none;width:92%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;scroll-snap-align:start;background:#dfeae4}.shots img:only-child{width:100%}
+.stay .at{font-weight:600;color:#27654a}.stay h2{font-size:clamp(34px,3.6vw,50px);margin:4px 0 12px}.stay .cost{margin-top:18px;font-size:19px}.stay .cost b{font:400 34px/1 Tiro,serif;margin-right:4px}.stay .words{margin-top:18px}.stay .words:empty{display:none}.stay .spec{margin:22px 0 26px}
+.askband{background:#dfeae4;padding-block:clamp(56px,7vw,100px)}.askband .duo{align-items:start}.askband form,.askband #sDone{background:var(--white);border-radius:20px;padding:clamp(20px,3vw,36px)}.trio{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px}
+select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:10px 16px;border:2px solid #9fb8ac;border-radius:10px;background:#fff;color:var(--ink);font:400 17px Mukta,sans-serif}textarea{resize:vertical;line-height:1.5}select:focus,textarea:focus{border-color:var(--ink)}
+@media(max-width:820px){.how,.stay{grid-template-columns:minmax(0,1fr)}.how{gap:22px}}@media(max-width:480px){.trio{grid-template-columns:1fr 1fr}.trio>:first-child{grid-column:1/-1}}

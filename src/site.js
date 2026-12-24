@@ -108,6 +108,30 @@ const pb=$('#pb');if(pb){
     const d=$('#bDone');pb.hidden=true;d.hidden=false;d.focus();d.scrollIntoView({block:'center'})});
   $('#bAgain').addEventListener('click',()=>{$('#bDone').hidden=true;pb.hidden=false;pb.scrollIntoView()});
 }
+/* homestay page: choose a stay, send dates */
+const sf=$('#sf');if(sf){
+  const q=new URLSearchParams(location.search),val=i=>$('#'+i).value.trim(),ist=n=>new Date(Date.now()+198e5+n*864e5).toISOString().slice(0,10),nice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'}),btn=$('button[type=submit]',sf),many=(n,a)=>n+' '+a+(n===1?'':'s');
+  let L=window.STAYS||[];const pick=()=>L.find(y=>y.id===val('sStay')),whole=i=>/^\d{1,3}$/.test(val(i))?+val(i):0;
+  $('#sIn').min=ist(0);$('#sIn').max=ist(365);
+  const cost=()=>{const y=pick(),n=whole('sNights'),g=whole('sGuests'),c=$('#sCost');c.hidden=!(y&&n&&g);if(!c.hidden)c.textContent=g>y.max_guests?`${y.name} has room for ${y.max_guests} guests.`:`About ${rs(y.price_pp*n*g)} for ${many(g,'guest')} and ${many(n,'night')}. You pay ${y.name} directly.`};
+  const choose=id=>{if(L.some(y=>y.id===id)){$('#sStay').value=id;cost()}};
+  window.kpStays=l=>{L=l;const was=val('sStay'),box=$('#stays');if(!l.length){box.innerHTML='<p class="lead" style="padding-block:20px 60px">No homestays are open for booking right now. Please look again soon.</p>';$('#ask').hidden=true;return}$('#ask').hidden=false;box.innerHTML=l.map(K.stayCard).join('');$('#sStay').innerHTML=K.stayOptions(l);choose(was)};
+  sf.addEventListener('input',()=>{$('#sErr').hidden=true;cost()});D.addEventListener('click',e=>{const a=e.target.closest('[data-stay]');if(a)choose(a.dataset.stay)});
+  choose(q.get('stay')||location.hash.slice(1)||(L.length===1?L[0].id:''));
+  const fail=(i,m)=>{$('#sErr').textContent=m;$('#sErr').hidden=false;$('#'+i).focus()};
+  sf.addEventListener('submit',async e=>{
+    e.preventDefault();$('#sErr').hidden=true;const y=pick(),d=val('sIn'),n=whole('sNights'),g=whole('sGuests'),nm=val('sName'),ph=phone(val('sPhone')),msg=val('sMsg');
+    if(!y)return fail('sStay','Please choose a homestay.');if(!d||d<ist(0)||d>ist(365))return fail('sIn','Please choose the day you arrive, within the next year.');if(n<1||n>30)return fail('sNights','Please enter 1 to 30 nights.');if(g<1)return fail('sGuests','How many guests are coming?');if(g>y.max_guests)return fail('sGuests',`${y.name} has room for ${y.max_guests} guests. For a bigger group, message us on WhatsApp.`);if(!nm)return fail('sName','Please enter your name.');if(!good(ph))return fail('sPhone','Please enter a 10-digit Indian mobile number.');if(!$('#sOk').checked)return fail('sOk','Please tick the box so we can ask the homestay for you.');
+    btn.disabled=true;btn.textContent='Sending...';let r=null,from='';try{from=q.get('s')||sessionStorage.getItem('kp-from')||''}catch{}
+    try{r=await kpSend('submit_stay_request',{p_stay:y.id,p_name:nm,p_phone:ph,p_check_in:d,p_nights:n,p_guests:g,p_message:msg,p_source:from.slice(0,40),p_consent:true})}catch{}
+    btn.disabled=false;btn.textContent='Send my request';if(r?.status==='closed')return fail('sStay',`${y.name} is not taking requests right now. Please choose another homestay.`);if(r?.status==='full')return fail('sGuests',`${y.name} has room for ${r.max} guests.`);
+    const ok=r?.status==='ok',pre=window.KP_PREVIEW,what=`${y.name}, ${nice(d)}, ${many(n,'night')}, ${many(g,'guest')}`;
+    $('#sWho').textContent=ok?'Request sent, '+nm:nm;$('#sCode').textContent=ok?r.code:pre?'Preview':'Almost done';$('#sWhat').textContent=what;
+    $('#sStep').textContent=ok?'We will ask the homestay and message you on WhatsApp. Nothing is booked until then, so please wait before you buy tickets.':pre?'This is a preview, so nothing was saved.':'That did not save. Please send it on WhatsApp instead.';
+    $('#sWa').hidden=ok||!!pre;$('#sWa').href=wa(`Hello Kalimpahar, I would like to stay at ${what}.\nName: ${nm}\nPhone: ${ph}${msg?'\n'+msg:''}`);
+    const x=$('#sDone');sf.hidden=true;x.hidden=false;x.focus();x.scrollIntoView({block:'center'})});
+  $('#sAgain').addEventListener('click',()=>{$('#sDone').hidden=true;sf.hidden=false;$('#stays').scrollIntoView()});
+}
 paint();
 
 /* the page already holds the products from the last upload. This brings in anything changed in the dashboard since then. */
@@ -129,6 +153,7 @@ async function latest(){
     try{sessionStorage.setItem('kp-live',JSON.stringify({t:Date.now(),p,s:o}))}catch{}refresh(p,o)}
   catch{if($('#finding'))$('#finding').innerHTML='<h1>We could not load this product</h1><p class="lead" style="margin:16px 0 26px">Check your connection and try again.</p><a class="btn" href="/shop">See the shop</a>'}}
 latest();
+if(sf&&!window.KP_PREVIEW&&C.url)fetch(C.url.replace(/\/$/,'')+'/rest/v1/stays?select='+K.STAY+'&order=sort,name',{headers:{apikey:C.key},signal:AbortSignal.timeout(12000)}).then(r=>r.ok?r.json():null).then(l=>{if(l&&JSON.stringify(l.map(y=>[y.id,y.updated_at]))!==JSON.stringify((window.STAYS||[]).map(y=>[y.id,y.updated_at])))kpStays(l)}).catch(()=>{});
 
 /* one anonymous visit count: page, where the visitor came from, new or not. Nothing about the person. */
 (()=>{

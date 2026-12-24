@@ -10,7 +10,7 @@ async function data(){
   // stopping here is safe: Netlify keeps the old website online
   throw Error('Could not read the products from Supabase: '+last)}
 
-const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString());
+const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString(),d.stays||[],d.stay_prints||{});
 fs.cpSync(from,to,{recursive:true});
 for(const [f,t] of Object.entries(pages)){fs.mkdirSync(path.dirname(to+'/'+f),{recursive:true});fs.writeFileSync(to+'/'+f,t)}
 
@@ -18,5 +18,6 @@ for(const [f,t] of Object.entries(pages)){fs.mkdirSync(path.dirname(to+'/'+f),{r
 const bad=[];if(!d.products.length)bad.push('no products');
 for(const [f,t] of Object.entries(pages))if(f.endsWith('.html')){if(!t.includes('<h1'))bad.push(f+' has no heading');if(/\[\[\w+\]\]/.test(t))bad.push(f+' has an unfilled gap')}
 for(const p of d.products)if(p.status==='live'&&!pages['products/'+p.id+'.html'].includes('"price": "'+Number(p.price).toFixed(2)+'"'))bad.push(p.id+' has no price');
+if(!(d.stays||[]).length&&(pages['stays.html']||pages['sitemap.xml'].includes('/stays<')||pages['index.html'].includes('href="/stays')))bad.push('the homestay page is switched off but would show');
 if(bad.length)throw Error('Not published: '+bad.join(', '));
 console.log(`Built ${Object.keys(pages).length} files with ${d.products.length} products.`);

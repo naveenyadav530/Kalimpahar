@@ -66,3 +66,11 @@ export function draw(d, bg = "") {
   const h = fit("tiro", head, 900, 5, 168, 76), l = line ? fit("mukta", line, 860, 3, 48, 36) : null, tall = h.l.length * h.s * 1.02 + (l ? 34 + l.l.length * l.s * 1.28 : 0), y = 610 - tall / 2 + h.s * .8;
   return base + block("tiro", h, 90, y, ink, 1.02, "start") + (l ? block("mukta", l, 90, y + (h.l.length - 1) * h.s * 1.02 + h.s * .3 + 66, hot, 1.28, "start") : "") + logo(90, 1262, ink, paper) + "</svg>";
 }
+
+// a tall picture for the story: the post itself, with where to find it. Links cannot be tapped in a story made this way, so the words say where to go.
+export function story(bg, goal) {
+  const say = goal === "prebook" ? "Link in our bio" : "See it on our page";
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><clipPath id="r"><rect x="110" y="386" width="860" height="1075" rx="38"/></clipPath></defs><rect width="1080" height="1920" fill="#0c3e2f"/><path d="M0 1560C190 1470 330 1480 520 1540S860 1620 1080 1510V1920H0Z" fill="#0a3427"/><path d="M0 1690C210 1634 380 1644 560 1680S900 1724 1080 1664V1920H0Z" fill="#082b20"/>`
+    + block("tiro", { s: 112, l: ["New post"] }, 540, 326, CREAM, 1) + `<image x="110" y="386" width="860" height="1075" clip-path="url(#r)" preserveAspectRatio="xMidYMid slice" xlink:href="${bg}"/>`
+    + block("mukta", { s: 52, l: [say] }, 540, 1546, SUN, 1) + "</svg>";
+}

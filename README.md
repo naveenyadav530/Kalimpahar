@@ -20,7 +20,8 @@ The website, shop dashboard and database of Kalimpahar.
 ## The Instagram agent
 
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.
-- `supabase/functions/instagram` draws the pictures, posts what is due and reads the numbers. It runs every ten minutes and has no advertising permission.
+- `supabase/functions/instagram` draws the pictures, posts what is due with its story, answers comments and messages, and reads the numbers. It runs every ten minutes and has no advertising permission.
+- Common comments get a fixed answer from `ig_answers`. Claude answers the rest at its next check, and complaints go to the owner. The message menu uses the WhatsApp words in `wa_replies`.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
 - `site/ig` holds the backgrounds and fonts the pictures are made from.
 

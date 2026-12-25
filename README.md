@@ -26,6 +26,7 @@ The website, shop dashboard and database of Kalimpahar.
 
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.
 - `supabase/functions/instagram` draws the pictures, posts what is due with its story, answers comments and messages, and reads the numbers. It runs every ten minutes and has no advertising permission.
+- `supabase/functions/team` makes the one-time sign-in link for someone in the team, and takes their sign-in away. Only the owner can call it. A helper can read no table: `helper_home()` in `supabase/16_team_access.sql` gives them their tasks and the chats, and nothing about money.
 - Common comments get a fixed answer from `ig_answers`. Claude answers the rest at its next check, and complaints go to the owner. The message menu uses the WhatsApp words in `wa_replies`.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
 - `site/ig` holds the backgrounds and fonts the pictures are made from.

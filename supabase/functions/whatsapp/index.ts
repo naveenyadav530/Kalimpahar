@@ -5,7 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
-const ALLOWED = ["https://kalimpahar.com", "https://www.kalimpahar.com", "https://kalimpahar.netlify.app"];
+const ALLOWED = ["https://kalimpahar.com", "https://www.kalimpahar.com", "https://kalimpahar.netlify.app", "https://kalimpahar.yadavnaveen3011.workers.dev"];
 const cors = (r: Request) => {
   const o = r.headers.get("origin") ?? "";
   return { "Access-Control-Allow-Origin": ALLOWED.includes(o) ? o : ALLOWED[0], "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" };
@@ -50,11 +50,11 @@ export async function handle(req: Request): Promise<Response> {
   const raw = await req.text();
 
   const auth = req.headers.get("authorization");
-  if (auth) { // Naveen answering from the dashboard
+  if (auth) { // Naveen, or someone he lets answer, from the dashboard
     const J = (o: unknown, status = 200) => Response.json(o, { status, headers: cors(req) });
     const me = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth } } });
-    const { data: admin } = await me.rpc("is_admin");
-    if (admin !== true) return J({ error: "not allowed" }, 403);
+    const { data: who } = await me.rpc("who_am_i");
+    if (who?.role !== "owner" && who?.role !== "helper") return J({ error: "not allowed" }, 403);
     let phone = "", text = "";
     try { const b = JSON.parse(raw); phone = String(b.phone ?? ""); text = String(b.text ?? "").trim(); } catch { /* handled below */ }
     if (!/^\d{8,15}$/.test(phone) || !text || text.length > 4096) return J({ error: "Write a message first." }, 400);
@@ -64,6 +64,7 @@ export async function handle(req: Request): Promise<Response> {
     if (Date.now() - +new Date(chat.last_in) > 864e5) return J({ error: "Their last message is over 24 hours old, so WhatsApp does not allow this reply." }, 400);
     const s = await send(id.value, phone, text);
     await db.rpc("wa_sent", { p_phone: phone, p_body: text, p_reply_id: null, p_wamid: s.id, p_error: s.error, p_me: true });
+    if (who.role === "helper" && s.id) await db.from("wa_messages").update({ sent_by: who.name }).eq("wamid", s.id);
     return s.error ? J({ error: s.error }, 502) : J({ ok: true });
   }
 

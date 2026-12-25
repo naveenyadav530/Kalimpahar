@@ -146,6 +146,12 @@ async function signed(raw: string, header: string) {
   }
   return false;
 }
+// Meta can refuse the profile of someone who has no role on the app. The list of chats still has their username.
+async function person(user: string, token: string, id: string): Promise<Any> {
+  try { return await ig(id, token, { q: { fields: "username,name" } }); } catch (x) { console.error("who", (x as Error).message); }
+  const l: Any[] = (await ig(`${user}/conversations`, token, { q: { platform: "instagram", user_id: id, fields: "participants" } }).catch(() => ({}))).data ?? [];
+  return l.flatMap((c) => c.participants?.data ?? []).find((x: Any) => String(x.id) === id) ?? {};
+}
 async function inbox(body: Any) { // Meta calls this for every message
   const s = await settings(), token = s.ig_id ? await rpc("ig_token") : ""; if (!token || body.object !== "instagram") return;
   let poke = false;
@@ -158,7 +164,7 @@ async function inbox(body: Any) { // Meta calls this for every message
       const text = String(msg?.text ?? m.postback?.title ?? (msg?.attachments?.length ? "(sent a photo, video or share)" : "")), from = String(m.sender?.id ?? ""), to = String(m.recipient?.id ?? "");
       if (msg?.is_echo || from === s.ig_id) { if (/^\d{5,30}$/.test(to)) await rpc("ig_dm_mine", { p_mid: mid, p_igsid: to, p_body: text }); continue; }
       if (!/^\d{5,30}$/.test(from)) continue;
-      const who = await rpc("ig_chat_known", { p_igsid: from }) ? {} : await ig(from, token, { q: { fields: "username,name" } }).catch((x) => { console.error("who", x.message); return {}; });
+      const who = await rpc("ig_chat_known", { p_igsid: from }) ? {} : await person(s.ig_id, token, from);
       const a = await rpc("ig_dm_in", { p_mid: mid, p_igsid: from, p_username: who.username ?? "", p_name: who.name ?? "", p_body: text, p_story: !!msg?.reply_to?.story }); if (!a) continue;
       let id = "", error = ""; try { id = String((await tell(s.ig_id, token, from, a.reply, a.menu)).message_id ?? ""); } catch (x) { error = (x as Error).message; console.error("message", error); }
       await rpc("ig_dm_sent", { p_k: a.k, p_mid: id, p_error: error });
@@ -223,9 +229,9 @@ export async function handle(req: Request): Promise<Response> {
   try {
     const key = req.headers.get("x-agent-key"); // the timetable
     if (key) { if (!/^[0-9a-f]{64}$/.test(key) || await rpc("ig_key_ok", { p: key }) !== true) return J({ error: "not allowed" }, 403); return J(await tick()); }
-    const auth = req.headers.get("authorization"); if (!auth) return J({ error: "not allowed" }, 403); // Naveen, from the dashboard
-    const { data: admin } = await createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth } } }).rpc("is_admin");
-    if (admin !== true) return J({ error: "not allowed" }, 403);
+    const auth = req.headers.get("authorization"); if (!auth) return J({ error: "not allowed" }, 403); // Naveen, or someone he lets answer, from the dashboard
+    const { data: who } = await createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { global: { headers: { Authorization: auth } } }).rpc("who_am_i");
+    if (who?.role !== "owner" && !(who?.role === "helper" && b.action === "message")) return J({ error: "not allowed" }, 403);
     if (b.action === "connect") {
       const token = String(b.token ?? "").trim(); if (!/^[A-Za-z0-9_-]{60,600}$/.test(token)) return J({ error: "That does not look like an Instagram access token. Copy the whole token and paste it again." }, 400);
       const id = String(b.id ?? "").trim(); if (id && !/^\d{10,20}$/.test(id)) return J({ error: "The account number has only digits. Copy it from your Meta business settings." }, 400);
@@ -245,7 +251,8 @@ export async function handle(req: Request): Promise<Response> {
       const to = String(b.to ?? ""), text = String(b.text ?? "").trim(), s = await settings(), t = await rpc("ig_token"); if (!t || !s.ig_id) return J({ error: "Connect Instagram first." }, 400);
       if (!/^\d{5,30}$/.test(to) || !text || new TextEncoder().encode(text).length > 1000) return J({ error: "Write a message first, up to 1,000 letters." }, 400);
       if (await rpc("ig_dm_open", { p_igsid: to }) !== true) return J({ error: "Their last message is over 24 hours old, so Instagram does not allow this reply." }, 400);
-      const m = await tell(s.ig_id, t, to, text); await rpc("ig_dm_mine", { p_mid: String(m.message_id ?? crypto.randomUUID()), p_igsid: to, p_body: text }); await rpc("ig_tasks"); return J({ ok: true });
+      const m = await tell(s.ig_id, t, to, text), mid = String(m.message_id ?? crypto.randomUUID()); await rpc("ig_dm_mine", { p_mid: mid, p_igsid: to, p_body: text });
+      if (who.role === "helper") await db.from("ig_messages").update({ sent_by: who.name }).eq("mid", mid); await rpc("ig_tasks"); return J({ ok: true });
     }
     return J({ error: "bad request" }, 400);
   } catch (e) { console.error((e as Error).message); return J({ error: "That did not work: " + (e as Error).message }, 500); }

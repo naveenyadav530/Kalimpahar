@@ -9,7 +9,9 @@ import { draw, problems, SCENES } from "./design.js";
 const env = (k: string) => Deno.env.get(k) ?? "";
 const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"));
 const SITE = env("IG_ART_URL") || "https://kalimpahar.com/ig/";
-const API = `https://graph.instagram.com/${env("IG_VERSION") || "v26.0"}`;
+const API = `https://graph.facebook.com/${env("IG_VERSION") || "v26.0"}`; // Meta's "Unified Login": a business key that does not run out
+const OWNER = "kalimpahar"; // the only account this agent may ever post to
+const NEVER = "2099-12-31T00:00:00Z", ENDED = 190; // 190 is how Meta says a key no longer works
 const ALLOWED = ["https://kalimpahar.com", "https://www.kalimpahar.com", "https://kalimpahar.netlify.app"];
 // deno-lint-ignore no-explicit-any
 type Any = any;
@@ -77,9 +79,9 @@ async function post(user: string, token: string) {
     await step(p.id, { container: c.id }); await wait(3); await finish(p.id, c.id, user, token, p.kind === "reel" ? 12 : 6);
   } catch (e) { console.error("post", (e as Error).message); await step(p.id, { error: (e as Error).message }); }
 }
-async function numbers(token: string) {
-  const me = await ig("me", token, { q: { fields: "user_id,username,followers_count,media_count" } });
-  const list = (await ig("me/media", token, { q: { fields: "id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count", limit: "30" } })).data ?? [];
+async function numbers(user: string, token: string) {
+  const me = await ig(user, token, { q: { fields: "username,followers_count,media_count" } });
+  const list = (await ig(`${user}/media`, token, { q: { fields: "id,caption,media_type,media_product_type,permalink,thumbnail_url,media_url,timestamp,like_count,comments_count", limit: "30" } })).data ?? [];
   const young = list.filter((m: Any) => Date.now() - +new Date(m.timestamp) < 35 * 864e5), out: Any[] = [];
   await Promise.all(young.map(async (m: Any) => {
     const reel = m.media_product_type === "REELS", base = ["views", "reach", "saved", "shares", "total_interactions"], more = reel ? ["ig_reels_avg_watch_time", "reels_skip_rate"] : ["follows"], got: Any = {};
@@ -92,13 +94,24 @@ async function numbers(token: string) {
   return { followers: me.followers_count ?? 0, posts: out.length };
 }
 const settings = async () => Object.fromEntries(((await db.from("settings").select("key,value").like("key", "ig\\_%")).data ?? []).map((x: Any) => [x.key, x.value])) as Record<string, string>;
-async function renew(token: string, s: Record<string, string>) { // the key lasts 60 days, so a fresh one is asked for every ten
-  if (!s.ig_until || +new Date(s.ig_until) - Date.now() > 50 * 864e5) return token;
-  try { const j = await ig("https://graph.instagram.com/refresh_access_token", token, { q: { grant_type: "ig_refresh_token", access_token: token } }); if (!j.access_token) return token; await rpc("ig_save_token", { p_token: j.access_token, p_until: new Date(Date.now() + (j.expires_in ?? 5184000) * 1000).toISOString(), p_id: s.ig_id, p_user: s.ig_user }); return j.access_token as string; } catch (e) { console.error("renew", (e as Error).message); return token; }
+// which Instagram account the key opens. Meta sometimes gives an empty list, so the account number can also be typed in.
+async function account(token: string, id: string): Promise<{ id: string; username: string }> {
+  const l: Any[] = id ? [await ig(id, token, { q: { fields: "id,username" } })] : (await ig("me/assigned_instagram_accounts", token, { q: { fields: "id,username" } })).data ?? [];
+  const a = l.find((x) => String(x.username).toLowerCase() === OWNER); if (a) return { id: String(a.id), username: String(a.username) };
+  throw new IgError(l.length ? `This token is for @${l[0].username}, not @${OWNER}. Make a new one for @${OWNER}.` : "Meta did not say which account this token opens. Type the account number too, then press Connect again.");
+}
+// if Meta ends the key, the Today page asks for a new one. If it works again, that note goes away.
+async function health(works: boolean, token: string, s: Record<string, string>) {
+  if (works === (s.ig_until === NEVER)) return;
+  await rpc("ig_save_token", { p_token: token, p_until: works ? NEVER : new Date().toISOString(), p_id: s.ig_id, p_user: s.ig_user });
 }
 async function tick() {
   const s = await settings();
-  if (s.ig_id) { let token = await rpc("ig_token"); if (token) { token = await renew(token, s); if (s.ig_on === "on") await post(s.ig_id, token).catch((e) => console.error("post", e.message)); if (!s.ig_synced || Date.now() - +new Date(s.ig_synced) > 170 * 6e4) await numbers(token).catch((e) => console.error("numbers", e.message)); } }
+  const token = s.ig_id ? await rpc("ig_token") : "";
+  if (token) {
+    if (s.ig_on === "on") await post(s.ig_id, token).catch((e) => console.error("post", e.message));
+    if (!s.ig_synced || Date.now() - +new Date(s.ig_synced) > 170 * 6e4) await numbers(s.ig_id, token).then(() => health(true, token, s)).catch((e) => { console.error("numbers", e.message); if (e.code === ENDED) return health(false, token, s); });
+  }
   await drawOne(); await rpc("ig_tasks"); return { ok: true };
 }
 
@@ -115,12 +128,13 @@ export async function handle(req: Request): Promise<Response> {
     if (admin !== true) return J({ error: "not allowed" }, 403);
     if (b.action === "connect") {
       const token = String(b.token ?? "").trim(); if (!/^[A-Za-z0-9_-]{60,600}$/.test(token)) return J({ error: "That does not look like an Instagram access token. Copy the whole token and paste it again." }, 400);
-      let me: Any; try { me = await ig("me", token, { q: { fields: "user_id,username,account_type" } }); } catch (e) { return J({ error: "Instagram did not accept it: " + (e as Error).message }, 400); }
-      await rpc("ig_save_token", { p_token: token, p_until: new Date(Date.now() + 59 * 864e5).toISOString(), p_id: String(me.user_id), p_user: String(me.username) });
-      const n = await numbers(token).catch((e) => ({ error: e.message })); await rpc("ig_tasks"); return J({ ok: true, user: me.username, ...n });
+      const id = String(b.id ?? "").trim(); if (id && !/^\d{10,20}$/.test(id)) return J({ error: "The account number has only digits. Copy it from your Meta business settings." }, 400);
+      let me: Any; try { me = await account(token, id); } catch (e) { return J({ error: "Instagram did not accept it: " + (e as Error).message }, 400); }
+      await rpc("ig_save_token", { p_token: token, p_until: NEVER, p_id: me.id, p_user: me.username });
+      const n = await numbers(me.id, token).catch((e) => ({ error: e.message })); await rpc("ig_tasks"); return J({ ok: true, user: me.username, ...n });
     }
     if (b.action === "disconnect") { await rpc("ig_forget"); await rpc("ig_tasks"); return J({ ok: true }); }
-    if (b.action === "numbers") { const t = await rpc("ig_token"); if (!t) return J({ error: "Connect Instagram first." }, 400); const n = await numbers(t); await rpc("ig_tasks"); return J({ ok: true, ...n }); }
+    if (b.action === "numbers") { const t = await rpc("ig_token"), s = await settings(); if (!t || !s.ig_id) return J({ error: "Connect Instagram first." }, 400); const n = await numbers(s.ig_id, t); await health(true, t, s); await rpc("ig_tasks"); return J({ ok: true, ...n }); }
     return J({ error: "bad request" }, 400);
   } catch (e) { console.error((e as Error).message); return J({ error: "That did not work: " + (e as Error).message }, 500); }
 }

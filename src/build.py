@@ -24,7 +24,7 @@ page('index','Kalimpahar | Tea, coffee and dalle from the eastern hills','Kalimp
 <section class="sec wrap">{brewer()}</section>
 {TASTE}
 <section class="sec wrap"><div class="duo"><div><h2>One hill, opened like a book</h2></div><div><p class="lead">Kalimpong is where we start. Pahar means hill. Our mark is a hill that opens like a book, because every product here has a place behind it.</p><p class="lead"><a class="more" href="story.html">Read our story</a></p></div></div></section>''')
-page('shop','Shop | Kalimpahar','Kalimpong and Assam tea, Kalimpong coffee, dalle chilli paste and pickle, large cardamom and dried shiitake.',f'''
+page('shop','Shop | Kalimpahar','Black, green and white tea, loose or in tea bags, Kalimpong coffee, dalle chilli paste and pickle, large cardamom and dried shiitake.',f'''
 <section class="banner"><img src="img/hills.webp" alt="" width="2400" height="1385"><div class="wrap"><h1>The shop</h1><p class="lead">We open soon. Pick what you want, and we will message you the day it is ready.</p></div></section>
 <section class="wrap" style="padding-block:34px clamp(64px,8vw,116px)"><div class="top" style="margin-bottom:28px;align-items:center"><div class="tabs" role="group" aria-label="Filter products" style="margin:0" id="chips">[[chips]]</div><p id="shown" class="note" role="status">[[count]]</p></div><div class="shelf" id="all">[[all]]</div><p class="note" style="margin-top:44px">The pictures show our pack designs. Final packs may look a little different.</p></section>''')
 page('story','Our story | Kalimpahar','How Kalimpahar started with one whole-leaf black tea from Kalimpong.',f'''

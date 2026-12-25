@@ -2,7 +2,7 @@
 (root=>{
 const T=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;'),Q=s=>T(s).replace(/"/g,'&quot;'),OLD='https://kalimpahar.netlify.app',home=s=>/^https:\/\/[a-z0-9.-]+$/.test(String(s&&s.site_url||'').replace(/\/+$/,''))?s.site_url.replace(/\/+$/,''):OLD;
 const CATS=[['tea','Tea','#2c6f54'],['coffee','Coffee','#8a5a33'],['dalle','Dalle','#8c1d12'],['pantry','Pantry','#6d4761'],['other','More','#3d5a6b']];
-const CATLINE={tea:'From Kalimpong and Assam',coffee:'From hill farms around Kalimpong',dalle:'The round, very hot hill chilli',pantry:'Large cardamom and shiitake',other:'More from the hills'};
+const CATLINE={tea:'Black, green and white, loose or in tea bags',coffee:'From hill farms around Kalimpong',dalle:'The round, very hot hill chilli',pantry:'Large cardamom and shiitake',other:'More from the hills'};
 const rs=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2}),grams=g=>g>=1000&&g%500===0?g/1000+' kg':g+' g';
 const sells=p=>!!p&&p.status==='live'&&Number(p.price)>0,inStock=p=>sells(p)&&p.stock_qty>0;
 const priceText=p=>sells(p)?rs(p.price)+(p.net_weight_g?' for '+grams(p.net_weight_g):'')+(inStock(p)?'':', sold out'):'Opening soon';

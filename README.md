@@ -17,6 +17,11 @@ The website, shop dashboard and database of Kalimpahar.
 | `site/` | Ready files made from `src/`, copied online as they are |
 | `supabase/` | Database changes in the order they were applied |
 
+## Where it is published
+
+- Netlify and Cloudflare both build this repository on every push to `master`, with `node build.mjs`.
+- On Cloudflare the settings are in `wrangler.jsonc`. `src/cloudflare.js` shows the general product page for a product that has no page of its own yet.
+
 ## The Instagram agent
 
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.

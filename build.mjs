@@ -1,4 +1,4 @@
-// Netlify runs this on every push and every "Publish". It reads the products from Supabase and writes the finished website to dist/.
+// Netlify or Cloudflare runs this on every push and every "Publish". It reads the products from Supabase and writes the finished website to dist/.
 import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import {pathToFileURL,fileURLToPath} from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url)),from=here+'/site',to=here+'/dist';
 const box={};box.window=box;vm.runInNewContext(fs.readFileSync(from+'/config.js','utf8'),box);const {url,key}=box.KALIMPAHAR;
@@ -12,6 +12,8 @@ async function data(){
 
 const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString(),d.stays||[],d.stay_prints||{});
 fs.cpSync(from,to,{recursive:true});
+// Cloudflare refuses rules with a full address, and would use the general product page even where a product has its own. src/cloudflare.js does that part there.
+if(process.env.NETLIFY!=='true')pages._redirects=pages._redirects.split('\n').filter(l=>l.startsWith('/')&&!l.startsWith('/products/*')).join('\n')+'\n';
 for(const [f,t] of Object.entries(pages)){fs.mkdirSync(path.dirname(to+'/'+f),{recursive:true});fs.writeFileSync(to+'/'+f,t)}
 
 // refuse to publish something broken

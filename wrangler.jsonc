@@ -1,0 +1,7 @@
+{
+  // Cloudflare: the finished website is in dist/. Only /products/ goes through src/cloudflare.js.
+  "name": "kalimpahar",
+  "compatibility_date": "2026-12-01",
+  "main": "src/cloudflare.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/products/*"] }
+}

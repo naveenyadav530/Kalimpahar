@@ -12,7 +12,7 @@ const SITE = env("IG_ART_URL") || "https://kalimpahar.com/ig/";
 const API = `https://graph.facebook.com/${env("IG_VERSION") || "v26.0"}`; // Meta's "Unified Login": a business key that does not run out
 const OWNER = "kalimpahar"; // the only account this agent may ever post to
 const NEVER = "2099-12-31T00:00:00Z", ENDED = 190; // 190 is how Meta says a key no longer works
-const ALLOWED = ["https://kalimpahar.com", "https://www.kalimpahar.com", "https://kalimpahar.netlify.app"];
+const ALLOWED = ["https://kalimpahar.com", "https://www.kalimpahar.com", "https://kalimpahar.netlify.app", "https://kalimpahar.yadavnaveen3011.workers.dev"];
 // deno-lint-ignore no-explicit-any
 type Any = any;
 const cors = (r: Request) => { const o = r.headers.get("origin") ?? ""; return { "Access-Control-Allow-Origin": ALLOWED.includes(o) ? o : ALLOWED[0], "Access-Control-Allow-Headers": "authorization, apikey, content-type", "Access-Control-Allow-Methods": "POST, OPTIONS", Vary: "Origin" }; };

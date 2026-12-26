@@ -137,7 +137,7 @@ async function answers(token: string) {
 }
 
 /* ---------- messages ---------- */
-const MENU = ["Pre-book", "Products", "Price", "Delivery", "Talk to Naveen"].map((t) => ({ content_type: "text", title: t, payload: t }));
+const MENU = ["Homestay", "Pre-book", "Products", "Price", "Delivery", "Talk to Naveen"].map((t) => ({ content_type: "text", title: t, payload: t }));
 const tell = (user: string, token: string, to: string, text: string, menu = false) => ig(`${user}/messages`, token, { json: { recipient: { id: to }, message: { text, ...(menu ? { quick_replies: MENU } : {}) } } });
 async function same(a: string, b: string) { const h = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))); const [x, y] = await Promise.all([h(a), h(b)]); return x.reduce((d, v, i) => d | (v ^ y[i]), 0) === 0; }
 const secrets = () => [env("IG_APP_SECRET"), env("WA_APP_SECRET")].filter(Boolean); // WhatsApp and Instagram are in the same Meta app

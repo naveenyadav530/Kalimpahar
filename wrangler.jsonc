@@ -3,5 +3,8 @@
   "name": "kalimpahar",
   "compatibility_date": "2026-12-01",
   "main": "src/cloudflare.js",
+  // Both addresses must stay in this list: a domain that is not here is taken off the website at the next push.
+  "workers_dev": true,
+  "routes": [{ "pattern": "kalimpahar.com", "custom_domain": true }, { "pattern": "www.kalimpahar.com", "custom_domain": true }],
   "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/products/*"] }
 }

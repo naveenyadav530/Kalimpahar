@@ -31,6 +31,12 @@ The website, shop dashboard and database of Kalimpahar.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
 - `site/ig` holds the backgrounds and fonts the pictures are made from.
 
+## The growth agent
+
+- Claude runs it once a day from a scheduled task. It works only through `growth_brief`, `growth_note` and `growth_finish` in `supabase/18_reviews_journal_growth.sql`.
+- It writes the journal (`notes`), checks reviews, finds reviews on Instagram and leaves small tasks. It cannot message anyone or change prices, products or settings.
+- A review shows only when the person said yes. The bar at the bottom shows the real number from `public_count`, once it reaches `count_from` in Settings.
+
 ## Keep it safe
 
 This repository is public. Never add a Supabase secret key, a database password, a Netlify token, a build hook link, a backup file or any customer details. The key in `site/config.js` is the publishable one, and it can only read published products.

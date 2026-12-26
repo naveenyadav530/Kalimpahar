@@ -10,7 +10,10 @@ alter table public.reviews
   add column checked boolean not null default false,
   add column photo_url text not null default '' check (photo_url = '' or photo_url ~ '^https://xsmhlcbxlujxvoltmezj\.supabase\.co/storage/v1/object/public/products/[a-z0-9-]+\.webp$'),
   add column held text not null default '' check (char_length(held) <= 200),
-  add column source text not null default 'dashboard' check (source in ('dashboard','website')),
+  add column source text not null default 'dashboard' check (source in ('dashboard','website','instagram')),
+  add column ig_ref text unique,
+  alter column rating drop not null,
+  add constraint reviews_score check (rating is not null or source = 'instagram'),
   add constraint reviews_only_with_a_yes check (not web_ok or web_yes);
 create unique index reviews_one_each on public.reviews (phone, product_id) where phone is not null;
 
@@ -38,9 +41,19 @@ grant execute on function public.submit_review(text,text,text,int,boolean,text,b
 
 -- what visitors see: no number, and no name unless the person chose to show the first one
 create function public.shown_reviews() returns json language sql stable security definer set search_path = '' as $$
-  select coalesce(json_agg(json_build_object('product_id', product_id, 'rating', rating, 'would_buy', would_buy, 'comment', comment, 'name', case when hide_name then '' else split_part(trim(name), ' ', 1) end, 'checked', checked, 'photo_url', photo_url, 'month', to_char(created_at at time zone 'Asia/Kolkata', 'FMMonth YYYY')) order by created_at desc), '[]')
+  select coalesce(json_agg(json_build_object('product_id', product_id, 'rating', rating, 'would_buy', would_buy, 'comment', comment, 'name', case when hide_name then '' else split_part(trim(name), ' ', 1) end, 'checked', checked, 'photo_url', photo_url, 'from', case when source = 'instagram' then 'instagram' else '' end, 'month', to_char(created_at at time zone 'Asia/Kolkata', 'FMMonth YYYY')) order by created_at desc), '[]')
   from public.reviews where web_ok and web_yes $$;
 revoke all on function public.shown_reviews() from public, anon, authenticated;
+
+/* ---------- the count at the bottom of the website ---------- */
+-- the real number, and nothing below the starting number. It moves to orders once there are enough of those.
+insert into public.settings (key, value, is_public) values ('opens_on','mid-March',true), ('count_from','10',true) on conflict (key) do nothing;
+create function public.public_count() returns json language sql stable security definer set search_path = '' as $$
+  with c as (select (select count(*) from public.orders where status <> 'cancelled') o, (select count(*) from public.prebookings where status <> 'cancelled') p,
+    greatest(1, coalesce((select nullif(regexp_replace(value, '\D', '', 'g'), '')::int from public.settings where key = 'count_from'), 10)) m)
+  select case when o >= m then json_build_object('what','orders','n',o) when p >= m then json_build_object('what','prebookings','n',p) else json_build_object('what','none') end from c $$;
+revoke all on function public.public_count() from public;
+grant execute on function public.public_count() to anon, authenticated;
 
 /* ---------- journal ---------- */
 create table public.notes (
@@ -98,6 +111,12 @@ begin
     'notes', (select coalesce(json_agg(json_build_object('id', id, 'title', title, 'answers', answers, 'status', status, 'published', published_at::date)), '[]') from public.notes),
     'notes_last_7_days', (select count(*) from public.notes where published_at > now() - interval '7 days'),
     'reviews_to_check', (select coalesce(json_agg(json_build_object('id', id, 'product', product_id, 'rating', rating, 'words', comment, 'checked', checked)), '[]') from public.reviews where source = 'website' and web_yes and not web_ok and held = ''),
+    'opens_on', public.ig_set('opens_on'),
+    -- what people wrote on Instagram lately, for finding reviews. Long numbers are taken out.
+    'instagram_words', (select coalesce(json_agg(x), '[]') from (
+      select 'c:' || c.id ref, 'comment' via, regexp_replace(c.body, '\+?\d[\d -]{7,}\d', '[number]', 'g') words, c.at::date "on" from public.ig_comments c where c.kind <> 'spam' and c.at > now() - interval '30 days' and char_length(c.body) >= 15 and not exists (select 1 from public.reviews v where v.ig_ref = 'c:' || c.id)
+      union all select 'm:' || m.id, 'message', regexp_replace(m.body, '\+?\d[\d -]{7,}\d', '[number]', 'g'), m.created_at::date from public.ig_messages m where m.direction = 'in' and m.created_at > now() - interval '14 days' and char_length(m.body) >= 25 and not exists (select 1 from public.reviews v where v.ig_ref = 'm:' || m.id)
+      order by 4 desc limit 60) x),
     'questions', (select coalesce(json_agg(x), '[]') from (select question, answer, status from public.questions order by created_at desc limit 20) x),
     'open_steps', (select coalesce(json_agg(json_build_object('title', title, 'days', extract(day from now() - created_at)::int)), '[]') from public.tasks where staff_id = 'growth' and status = 'open'),
     'steps_done', (select coalesce(json_agg(x), '[]') from (select title, status, closed_at::date from public.tasks where staff_id = 'growth' and status <> 'open' order by closed_at desc limit 12) x),
@@ -125,7 +144,7 @@ end $$;
 
 -- reviews: "show" or "hold" with one of a few reasons. A low score is not on that list.
 create function public.growth_finish(p jsonb) returns json language plpgsql security definer set search_path = '' as $$
-declare x jsonb; k text[] := '{}'; g public.growth_runs; shown int := 0; kept int := 0; n int := 0; tk text;
+declare x jsonb; k text[] := '{}'; g public.growth_runs; shown int := 0; kept int := 0; n int := 0; tk text; r public.reviews;
 begin
   select * into g from public.growth_runs where id = (p->>'run_id')::bigint and finished_at is null;
   if g.id is null then raise exception 'That run is not open.'; end if;
@@ -138,6 +157,18 @@ begin
       update public.reviews set held = x->>'reason' where id = (x->>'id')::uuid and source = 'website' and not web_ok;
       if found then kept := kept + 1; end if;
     end if;
+  end loop;
+  -- a review found on Instagram is kept with the person's exact words, and stays private until they say yes
+  for x in select * from jsonb_array_elements(coalesce(p->'found_reviews','[]')) limit 10 loop
+    insert into public.reviews (name, product_id, rating, comment, source, ig_ref)
+      select left(coalesce(nullif('@' || w.who, '@'), 'Instagram'), 60), pr.id, null, left(trim(regexp_replace(w.words, '\+?\d[\d -]{7,}\d', '[number]', 'g')), 1000), 'instagram', x->>'ref'
+      from (select c.username who, c.body words from public.ig_comments c where 'c:' || c.id = x->>'ref' union all
+            select h.username, m.body from public.ig_messages m join public.ig_chats h on h.igsid = m.igsid where 'm:' || m.id = x->>'ref' and m.direction = 'in') w
+      join public.products pr on pr.id = x->>'product' on conflict (ig_ref) do nothing;
+  end loop;
+  for r in select v.* from public.reviews v where v.source = 'instagram' and not v.web_yes and v.held = '' and v.created_at > now() - interval '21 days' order by v.created_at limit 10 loop
+    tk := 'growth:ask:' || r.id; k := k || tk;
+    perform public.put_task('growth', tk, 'Ask ' || r.name || ' if we can show their review', '“' || left(r.comment, 300) || '” Send the message on Instagram. If they say yes, open People, then Reviews, and tick “They said yes”.', 'people', '', 'Thank you for telling us what you thought. Can we show your words on our website, kalimpahar.com? We will keep your name private unless you want it there.');
   end loop;
   for x in select * from jsonb_array_elements(coalesce(p->'steps','[]')) limit 3 loop
     n := n + 1; tk := 'growth:' || left(regexp_replace(lower(x->>'title'), '[^a-z0-9]+', '-', 'g'), 80); k := k || tk;

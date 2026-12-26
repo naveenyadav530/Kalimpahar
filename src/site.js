@@ -148,6 +148,12 @@ const sf=$('#sf');if(sf){
 }
 paint();
 
+/* the small bar at the bottom. It asks for the real count, stays closed once closed, and is left out where it would be in the way */
+(async()=>{const b=$('#bar');if(!b||/^\/(prebook|sample|reviews|privacy|stays?)\b/.test(location.pathname))return;try{if(sessionStorage.getItem('kp-bar'))return}catch{}
+  let c=null;try{c=await kpSend('public_count',{})}catch{}
+  $('#barText').textContent=K.barText(S,c);if(c?.what==='orders'){$('#barGo').textContent='See the shop';$('#barGo').href='/shop'}
+  b.hidden=false;D.body.classList.add('hasbar');$('#barX').onclick=()=>{b.hidden=true;D.body.classList.remove('hasbar');try{sessionStorage.setItem('kp-bar','1')}catch{}}})();
+
 /* the page already holds the products from the last upload. This brings in anything changed in the dashboard since then. */
 const here=location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/)?.[1];
 function refresh(products,settings){

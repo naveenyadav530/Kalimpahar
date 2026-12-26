@@ -10,7 +10,7 @@ async function data(){
   // stopping here is safe: Netlify keeps the old website online
   throw Error('Could not read the products from Supabase: '+last)}
 
-const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString(),d.stays||[],d.stay_prints||{});
+const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8')),pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString(),d.stays||[],d.stay_prints||{},d.reviews||[],d.notes||[]);
 fs.cpSync(from,to,{recursive:true});
 // Cloudflare refuses rules with a full address, and would use the general product page even where a product has its own. src/cloudflare.js does that part there.
 if(process.env.NETLIFY!=='true')pages._redirects=pages._redirects.split('\n').filter(l=>l.startsWith('/')&&!l.startsWith('/products/*')).join('\n')+'\n';

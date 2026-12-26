@@ -4,7 +4,7 @@ The website, shop dashboard and database of Kalimpahar.
 
 ## How it publishes
 
-- A push to the `master` branch makes Netlify run `build.mjs` and put the result online.
+- A push to the `master` branch makes Cloudflare run `build.mjs` and put the result online.
 - `build.mjs` reads the products from Supabase, so prices and stock are never typed in the code.
 - **Publish now** in the dashboard runs the same build without a push. It also runs once a night if something changed.
 - If the build finds a problem, it stops and the old website stays online.
@@ -19,7 +19,8 @@ The website, shop dashboard and database of Kalimpahar.
 
 ## Where it is published
 
-- Netlify and Cloudflare both build this repository on every push to `master`, with `node build.mjs`.
+- kalimpahar.com runs on Cloudflare, which builds this repository on every push to `master`, with `node build.mjs`.
+- The Netlify project `kalimpahar` stays, because the first labels have a QR code to kalimpahar.netlify.app, which forwards to kalimpahar.com. Do not rename or delete it.
 - On Cloudflare the settings are in `wrangler.jsonc`. `src/cloudflare.js` shows the general product page for a product that has no page of its own yet.
 
 ## The Instagram agent
@@ -27,7 +28,8 @@ The website, shop dashboard and database of Kalimpahar.
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.
 - `supabase/functions/instagram` draws the pictures, posts what is due with its story, answers comments and messages, and reads the numbers. It runs every ten minutes and has no advertising permission.
 - `supabase/functions/team` makes the one-time sign-in link for someone in the team, and takes their sign-in away. Only the owner can call it. A helper can read no table: `helper_home()` in `supabase/16_team_access.sql` gives them their tasks and the chats, and nothing about money.
-- Common comments get a fixed answer from `ig_answers`. Claude answers the rest at its next check, and complaints go to the owner. The message menu uses the WhatsApp words in `wa_replies`.
+- Common comments get a fixed answer from `ig_answers`. Claude answers the rest at its next check, and complaints go to the owner. Under a homestay post there are no fixed answers except a thank you: the question goes to the owner.
+- A post can invite up to 3 collaborators. Instagram asks each of them first. A post the owner made himself is never changed by the agent. The message menu uses the WhatsApp words in `wa_replies`.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
 - `site/ig` holds the backgrounds and fonts the pictures are made from.
 

@@ -77,8 +77,10 @@ async function post(user: string, token: string): Promise<boolean> {
   const w = await rpc("ig_posting"); // one that was still being prepared last time
   if (w) { try { if (w.container_id) await finish(w.id, w.container_id, user, token, 5); else await step(w.id, { error: "It stopped before reaching Instagram. Check your page, then press Try again." }); } catch (e) { await step(w.id, { error: (e as Error).message }); } return true; }
   const p = await rpc("ig_take_due"); if (!p) return false;
+  // up to 3 people get an invite. It shows on their page once they accept. A trial reel cannot have any.
+  const who = p.collaborators?.length ? { collaborators: JSON.stringify(p.collaborators) } : {};
   try {
-    const c = await ig(`${user}/media`, token, { post: p.kind === "reel" ? { media_type: "REELS", video_url: p.video_url, caption: p.caption, ...(p.trial ? { trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : {}) } : { image_url: p.image_url, caption: p.caption, ...(p.alt ? { alt_text: p.alt } : {}) } });
+    const c = await ig(`${user}/media`, token, { post: p.kind === "reel" ? { media_type: "REELS", video_url: p.video_url, caption: p.caption, ...(p.cover_ms ? { thumb_offset: String(p.cover_ms) } : {}), ...(p.trial ? { trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : who) } : { image_url: p.image_url, caption: p.caption, ...(p.alt ? { alt_text: p.alt } : {}), ...who } });
     await step(p.id, { container: c.id }); await wait(3); await finish(p.id, c.id, user, token, p.kind === "reel" ? 12 : 6);
   } catch (e) { console.error("post", (e as Error).message); await step(p.id, { error: (e as Error).message }); }
   return true;

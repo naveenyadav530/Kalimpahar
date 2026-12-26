@@ -23,6 +23,10 @@ The website, shop dashboard and database of Kalimpahar.
 - The Netlify project `kalimpahar` stays, because the first labels have a QR code to kalimpahar.netlify.app, which forwards to kalimpahar.com. Do not rename or delete it.
 - On Cloudflare the settings are in `wrangler.jsonc`. `src/cloudflare.js` shows the general product page for a product that has no page of its own yet.
 
+## Suppliers
+
+- `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. Contacts, My suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.
+
 ## The Instagram agent
 
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.

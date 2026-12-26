@@ -243,6 +243,14 @@ export async function handle(req: Request): Promise<Response> {
     }
     if (b.action === "disconnect") { await rpc("ig_forget"); await rpc("ig_tasks"); return J({ ok: true }); }
     if (b.action === "numbers") { const t = await rpc("ig_token"), s = await settings(); if (!t || !s.ig_id) return J({ error: "Connect Instagram first." }, 400); const n = await numbers(s.ig_id, t); await health(true, t, s); await rpc("ig_tasks"); return J({ ok: true, ...n }); }
+    if (b.action === "person") { // who is behind a username, so the right person gets the invite. Instagram shows only business and creator pages here.
+      const name = String(b.name ?? "").toLowerCase(), s = await settings(), t = await rpc("ig_token"); if (!t || !s.ig_id) return J({ error: "Connect Instagram first." }, 400);
+      if (!/^[a-z0-9._]{1,30}$/.test(name)) return J({ error: "That is not an Instagram username." }, 400);
+      try {
+        const d = (await ig(s.ig_id, t, { q: { fields: `business_discovery.username(${name}){username,name,profile_picture_url,followers_count,media_count}` } })).business_discovery;
+        return J({ found: true, username: d.username, name: d.name ?? "", picture: d.profile_picture_url ?? "", followers: d.followers_count ?? null, posts: d.media_count ?? null });
+      } catch (e) { const code = (e as IgError).code; if (code !== 110) console.error("person", code, (e as Error).message); return J({ found: false, unsure: code !== 110 }); }
+    }
     if (b.action === "inbox") { // asks Meta to send messages here, and says what is still missing
       const s = await settings(), t = await rpc("ig_token"); if (!t || !s.ig_id) return J({ error: "Connect Instagram first." }, 400);
       if (!secrets().length) return J({ error: "Add your Meta app secret in Supabase first, under Edge Functions, Secrets. Name it WA_APP_SECRET." }, 400);

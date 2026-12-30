@@ -360,10 +360,10 @@ function teamTask(id,b){const m=S.team.find(x=>x.id===id),t=S.team_tasks.find(x=
 /* homestays */
 const cleanStay=y=>Object.fromEntries(K.STAY.split(',').map(k=>[k,y[k]]));
 const stayNeeds=y=>[[y.place,'village'],[y.price_pp,'price'],[y.max_guests,'number of guests'],[y.short_text,'short line'],[y.photos.length,'photos'],[y.owner_phone,'owner’s number'],[y.terms_ok,'commission agreed'],[y.photos_ok,'permission for photos']].filter(x=>!x[0]).map(x=>x[1]);
-/* messages ready to send: one for the guest, one for the homestay, matching where the booking is now */
+/* messages ready to send: one for the guest, one for the homestay, matching where the booking is now. Neither one ever gets the other's phone number, so that everything comes through Kalimpahar */
 const stayWords=(b,y)=>{const at=`${dm(b.check_in)}, ${many(b.nights,'night')}, ${many(b.guests,'guest')}`,n=y?.name||'the homestay',me='this is Naveen from Kalimpahar.',hi='Namaste'+(y?.owner_name?' '+y.owner_name:'')+', '+me,g='Hello '+b.guest_name+', '+me;return({
   asked:[`${g} Thank you for asking about ${n} (${at}). I am checking with the homestay and will tell you soon.`,`${hi} Do you have room for this? ${at}. Booking code ${b.code}.${b.message?' The guest says: '+b.message:''}`],
-  confirmed:[`${g} Your stay at ${n} is confirmed: ${at}. Booking code ${b.code}.${y?.owner_name||y?.owner_phone?` Your host is ${[y.owner_name,y.owner_phone&&'+91 '+y.owner_phone].filter(Boolean).join(', ')}.`:''} You pay the homestay directly.`,`${hi} Booking ${b.code} is confirmed. Guest: ${b.guest_name}, +91 ${b.phone}. ${at}. Please message me when they arrive.`],
+  confirmed:[`${g} Your stay at ${n} is confirmed: ${at}. Booking code ${b.code}.${y?.owner_name?` Your host is ${y.owner_name}.`:''} You pay the homestay directly. For anything about the stay, message me here and I will sort it out.`,`${hi} Booking ${b.code} is confirmed. Guest: ${b.guest_name}. ${at}. If you need anything from them, message me here. Please tell me when they arrive.`],
   stayed:[`${g} I hope you enjoyed ${n}. How was it? Good or bad, I would love to know.`,`${hi} Thank you for hosting ${b.guest_name} (booking ${b.code}). The bill was ${rs(b.bill)}, so the ${b.commission_pct}% commission is ${rs(b.commission)}. Please send it when you can.`],
   paid:[`${g} I hope you enjoyed ${n}. How was it? Good or bad, I would love to know.`,`${hi} I received the commission for booking ${b.code}. Thank you.`]}[b.status]||['',''])};
 function editStay(id){

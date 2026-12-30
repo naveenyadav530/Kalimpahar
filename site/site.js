@@ -71,8 +71,8 @@ if($('[data-brew]'))brew('black');
 
 /* contact links and footer */
 $$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
-$$('[data-tell]').forEach(a=>a.href='https://wa.me/?text='+encodeURIComponent({prebook:'I just pre-booked tea from the Kalimpong hills with Kalimpahar. There is nothing to pay now, you only say what you want: https://kalimpahar.com/prebook?s=friend',review:'I tried a tea from Kalimpong. You can see what they are bringing here: https://kalimpahar.com/?s=friend'}[a.dataset.tell]));
-const links=()=>{const ig=S.instagram||C.instagram,f=S.fssai_number||C.fssai;if(/^https:\/\//.test(ig))$$('[data-ig]').forEach(a=>{a.href=ig;a.closest('li').hidden=false});if(f)$$('[data-fssai]').forEach(a=>{a.textContent='FSSAI '+f;a.hidden=false});$$('[data-offer]').forEach(e=>e.textContent=K.offer(S))};links();
+$$('[data-tell]').forEach(a=>a.href='https://wa.me/?text='+encodeURIComponent({review:'I tried a tea from Kalimpong, from Kalimpahar: https://kalimpahar.com/?s=friend'}[a.dataset.tell]));
+const links=()=>{const ig=S.instagram||C.instagram,f=S.fssai_number||C.fssai;if(/^https:\/\//.test(ig))$$('[data-ig]').forEach(a=>{a.href=ig;a.closest('li').hidden=false});if(f)$$('[data-fssai]').forEach(a=>{a.textContent='FSSAI '+f;a.hidden=false})};links();
 
 /* free sample form */
 const f=$('#f');if(f){
@@ -91,25 +91,6 @@ const f=$('#f');if(f){
     $('#wa').href=wa(['Kalimpahar free tea sample','Name: '+n,'Phone: '+ph,em&&'Email: '+em,val('area')&&'Area: '+val('area'),'Chai or coffee: '+txt('lover'),'Drinks tea: '+txt('milk'),'Heard of Kalimpong: '+txt('know'),txt('next')&&'Wants to try: '+txt('next')].filter(Boolean).join('\n'));
     f.hidden=true;done.hidden=false;done.focus();done.scrollIntoView({block:'center'})});
   $('#again').addEventListener('click',()=>{f.reset();done.hidden=true;f.hidden=false;$('#name').focus()});
-}
-/* pre-booking form */
-const pb=$('#pb');if(pb){
-  const q=new URLSearchParams(location.search),packs={},rows=$$('.pbr',pb),val=i=>$('#'+i).value.trim(),nm=id=>by(id)?.name||id;
-  const set=(r,n)=>{n=Math.max(0,Math.min(10,n));if(n)packs[r.dataset.id]=n;else delete packs[r.dataset.id];$('.qty span',r).textContent=n;r.classList.toggle('on',n>0)};
-  rows.forEach(r=>r.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){$('#bErr').hidden=true;set(r,(packs[r.dataset.id]||0)+ +b.dataset.n)}}));
-  const first=rows.find(r=>r.dataset.id===q.get('p'));if(first)set(first,1);
-  const fail=(e,m)=>{$('#bErr').textContent=m;$('#bErr').hidden=false;e?.focus()},btn=$('button[type=submit]',pb);
-  pb.addEventListener('submit',async e=>{
-    e.preventDefault();$('#bErr').hidden=true;const n=val('bName'),ph=phone(val('bPhone')),pin=val('bPin').replace(/\s/g,''),what=Object.entries(packs).map(([k,v])=>v+' x '+nm(k)).join(', ');
-    if(!what)return fail(rows[0]&&$('[data-n="1"]',rows[0]),'Please add at least one product. Press + beside it.');if(!n)return fail($('#bName'),'Please enter your name.');if(!good(ph))return fail($('#bPhone'),'Please enter a 10-digit mobile number.');if(!/^[1-9]\d{5}$/.test(pin))return fail($('#bPin'),'Please enter a 6-digit PIN code.');if(!$('#bOk').checked)return fail($('#bOk'),'Please tick the box so we can message you.');
-    btn.disabled=true;btn.textContent='Saving...';let ok=false,from='';try{from=q.get('s')||sessionStorage.getItem('kp-from')||''}catch{}
-    try{ok=(await kpSend('submit_prebooking',{p_name:n,p_phone:ph,p_pincode:pin,p_items:packs,p_source:from.slice(0,40),p_consent:true})).status==='ok'}catch{}
-    btn.disabled=false;btn.textContent='Pre-book now';const pre=window.KP_PREVIEW;
-    $('#bWho').textContent=ok?'Thank you, '+n:n;$('#bHead').textContent=ok?'You are in':pre?'Preview':'Almost done';$('#bWhat').textContent=what;
-    $('#bStep').textContent=ok?'Nothing to pay now. We will send the price and your pre-booking offer on WhatsApp before we open, and then you decide.':pre?'This is a preview, so nothing was saved.':'That did not save. Please send it on WhatsApp instead.';
-    $('#bWa').hidden=ok||!!pre;$('#bWa').href=wa(`Hello Kalimpahar, I want to pre-book:\n${what}\nName: ${n}\nPhone: ${ph}\nPIN code: ${pin}`);
-    const d=$('#bDone');pb.hidden=true;d.hidden=false;d.focus();d.scrollIntoView({block:'center'})});
-  $('#bAgain').addEventListener('click',()=>{$('#bDone').hidden=true;pb.hidden=false;pb.scrollIntoView()});
 }
 /* review form */
 const rf=$('#rf');if(rf){
@@ -177,12 +158,6 @@ paint();
   // phones have no hover, so the sun comes up behind a pack while it is in the middle of the screen
   if(matchMedia('(hover:none)').matches){const lit=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('lit',x.isIntersecting)),{rootMargin:'-22% 0px -22% 0px'});const watch=()=>$$('.card .pic').forEach(e=>lit.observe(e));watch();for(const b of ['#all','#first'])if($(b))new MutationObserver(watch).observe($(b),{childList:true})}
 })();
-
-/* the small bar at the bottom. It asks for the real count, stays closed once closed, and is left out where it would be in the way */
-(async()=>{const b=$('#bar');if(!b||/^\/(prebook|sample|reviews|privacy|stays?|viewpoints)\b/.test(location.pathname))return;try{if(sessionStorage.getItem('kp-bar'))return}catch{}
-  let c=null;try{c=await kpSend('public_count',{})}catch{}
-  $('#barText').textContent=K.barText(S,c);if(c?.what==='orders'){$('#barGo').textContent='See the shop';$('#barGo').href='/shop'}
-  b.hidden=false;D.body.classList.add('hasbar');$('#barX').onclick=()=>{b.hidden=true;D.body.classList.remove('hasbar');try{sessionStorage.setItem('kp-bar','1')}catch{}}})();
 
 /* the page already holds the products from the last upload. This brings in anything changed in the dashboard since then. */
 const here=location.pathname.match(/^\/products\/([a-z0-9-]+)\/?$/)?.[1];

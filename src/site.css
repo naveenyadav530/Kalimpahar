@@ -172,6 +172,12 @@ select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:
 .vmap{display:grid;justify-items:start;gap:8px;padding-bottom:clamp(40px,5vw,64px)}.vmap iframe{width:100%;height:clamp(320px,42vw,480px);border:0;border-radius:20px;background:var(--sand)}
 @media(max-width:1000px){.vf{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vf{gap:12px 10px}.vf select,.vf input[type=search]{padding-inline:10px;font-size:16px}.mon{grid-template-columns:repeat(6,minmax(0,1fr))}.vhero>img,.vhero>svg{aspect-ratio:4/3}}
 
+/* travel home page */
+.hero.trip{min-height:min(720px,calc(100svh - 74px));height:auto}.hero.trip .txt{padding-block:clamp(56px,12vh,150px) clamp(200px,34vh,320px)}.hero.trip h1{max-width:11ch}.hero.trip::before{-webkit-mask-image:linear-gradient(#000 42%,transparent 72%);mask-image:linear-gradient(#000 42%,transparent 72%)}.hero.trip .lead{max-width:34ch}
+.areas{background:var(--sand)}.areas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 clamp(24px,4vw,60px);margin-top:clamp(24px,3vw,40px)}.areas a{display:block;padding:18px 0;border-top:2px solid var(--ink);text-decoration:none}.areas b{display:block;font:400 28px/1.15 Tiro,serif}.areas a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.areas span{color:#4A4F66;font-size:16px}
+/* the shopping list belongs to the shop only */
+body:not(:has(main .shelf,main .item)) .head [data-list]{display:none}
+
 /* movement. The idea everywhere is the one in the logo: the sun comes up behind the hill. Turned off for people who ask their phone for less movement. */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}

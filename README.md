@@ -1,6 +1,6 @@
 # Kalimpahar
 
-The website, shop dashboard and database of Kalimpahar.
+The website, dashboard and database of Kalimpahar: viewpoints, homestays and trips in Darjeeling, Kalimpong and Sikkim. The tea and food shop is resting since 30 December 2026, and pre-booking is closed.
 
 ## How it publishes
 
@@ -49,7 +49,7 @@ The website, shop dashboard and database of Kalimpahar.
 
 - Claude runs it once a day from a scheduled task. It works only through `growth_brief`, `growth_note` and `growth_finish` in `supabase/18_reviews_journal_growth.sql`.
 - It writes the journal (`notes`), checks reviews, finds reviews on Instagram and leaves small tasks. It cannot message anyone or change prices, products or settings.
-- A review shows only when the person said yes. The bar at the bottom shows the real number from `public_count`, once it reaches `count_from` in Settings.
+- A review shows only when the person said yes.
 
 ## Keep it safe
 

@@ -1,0 +1,2745 @@
+{
+ "checked": "December 2026",
+ "areas": [
+  {
+   "id": "kalimpong",
+   "name": "Kalimpong",
+   "state": "West Bengal"
+  },
+  {
+   "id": "darjeeling",
+   "name": "Darjeeling",
+   "state": "West Bengal"
+  },
+  {
+   "id": "takdah",
+   "name": "Takdah and Lamahatta",
+   "state": "West Bengal"
+  },
+  {
+   "id": "kurseong",
+   "name": "Kurseong and Sittong",
+   "state": "West Bengal"
+  },
+  {
+   "id": "mirik",
+   "name": "Mirik",
+   "state": "West Bengal"
+  },
+  {
+   "id": "gangtok",
+   "name": "Gangtok",
+   "state": "Sikkim"
+  },
+  {
+   "id": "nathula",
+   "name": "Tsomgo and Nathula",
+   "state": "Sikkim"
+  },
+  {
+   "id": "silk-route",
+   "name": "Silk Route, East Sikkim",
+   "state": "Sikkim"
+  },
+  {
+   "id": "north-sikkim",
+   "name": "North Sikkim",
+   "state": "Sikkim"
+  },
+  {
+   "id": "west-sikkim",
+   "name": "Pelling and West Sikkim",
+   "state": "Sikkim"
+  },
+  {
+   "id": "south-sikkim",
+   "name": "Namchi and Ravangla",
+   "state": "Sikkim"
+  }
+ ],
+ "places": [
+  {
+   "id": "deolo-hill",
+   "name": "Deolo Hill",
+   "area": "kalimpong",
+   "near": "Kalimpong town",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Kalimpong town, Teesta valley, Kanchenjunga on clear days",
+   "about": "The highest hill in Kalimpong, on the north-east side of town. From the top you look down on Kalimpong and the Teesta valley, and on a clear day Kanchenjunga stands behind it all.",
+   "tip": "Go before late morning. Cloud often builds up later in the day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 10 km from town",
+   "height": "1,704 m",
+   "permit": false,
+   "map": "Deolo Hill, Kalimpong town, West Bengal",
+   "photo": "Buddha Deola Hills kalimpong West Bengal.jpg",
+   "source": "https://chalbanjare.com/blog/west-bengal/best-places-to-visit-kalimpong"
+  },
+  {
+   "id": "durpin-dara",
+   "name": "Durpin Dara",
+   "area": "kalimpong",
+   "near": "Kalimpong town",
+   "kinds": [
+    "valley",
+    "snow",
+    "faith"
+   ],
+   "see": "Kalimpong, Teesta and its valleys, West Sikkim snow ranges, Jelep La",
+   "about": "The hill at the other end of town from Deolo, with the Zang Dhok Palri monastery on it. You see Kalimpong, the Teesta and its valleys, the snow ranges of West Sikkim and, far off, the Jelep La pass.",
+   "tip": "Part of the hill is an army area. Follow the signs and ask before you take photos.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning or late afternoon",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 5 km from town centre",
+   "height": "1,372 m",
+   "permit": false,
+   "map": "Durpin Dara, Kalimpong town, West Bengal",
+   "photo": "Durpin Monastery Kalimpong.JPG",
+   "source": "https://en.wikipedia.org/wiki/Durpin_Hill"
+  },
+  {
+   "id": "7th-mile-viewpoint",
+   "name": "7th Mile Viewpoint",
+   "area": "kalimpong",
+   "near": "Kalimpong town",
+   "kinds": [
+    "valley",
+    "tea",
+    "sunset"
+   ],
+   "see": "Teesta and Rangeet valleys, tea gardens",
+   "about": "An easy stop about 2 km from Kalimpong town. The Teesta and Rangeet valleys open up below, with tea gardens on the slopes.",
+   "tip": "A good last stop of the day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunset",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 2 km from town",
+   "permit": false,
+   "map": "7th Mile Viewpoint, Kalimpong town, West Bengal",
+   "source": "https://blog.explurger.com/things-to-do-in-kalimpong/"
+  },
+  {
+   "id": "hanuman-top-damsang",
+   "name": "Hanuman Top, Damsang",
+   "area": "kalimpong",
+   "near": "Damsang Fort, Pedong side",
+   "kinds": [
+    "valley"
+   ],
+   "see": "Wide view of Kalimpong",
+   "about": "A viewpoint above the old Damsang Fort, on the Pedong side, with a wide view of Kalimpong. The fort is a forest walk away.",
+   "tip": "Join it with Sillery Gaon and Ramitey Dara in one day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "permit": false,
+   "map": "Hanuman Top, Damsang Fort, Pedong side, West Bengal",
+   "source": "https://offbeatpeak.com/destination/sillery-gaon-village-guide/"
+  },
+  {
+   "id": "ramitey-dara",
+   "name": "Ramitey Dara",
+   "area": "kalimpong",
+   "near": "Sillery Gaon",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "The Teesta with about 14 bends, Kanchenjunga ahead",
+   "about": "The place to see the Teesta bend again and again, about 14 times, through the valley below. Kanchenjunga stands ahead when the sky is clear. You reach it on foot from Sillery Gaon.",
+   "tip": "Sources give the walk as 1.5 to 3 km each way, so keep about two hours and carry water.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "1.5 to 3 km walk from Sillery Gaon",
+   "height": "About 6,400 ft",
+   "fee": "No fee found",
+   "permit": false,
+   "map": "Ramitey Dara, Sillery Gaon, West Bengal",
+   "photo": "View From Ramitey View Point 07.jpg",
+   "source": "https://offbeatpeak.com/destination/sillery-gaon-village-guide/"
+  },
+  {
+   "id": "tinchuley-sillery-gaon",
+   "name": "Tinchuley Dara, Sillery Gaon",
+   "area": "kalimpong",
+   "near": "Sillery Gaon and Icche Gaon",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "All-round view: Kanchenjunga, Darjeeling and Sikkim hills, Nathula and Jelep La",
+   "about": "A steep climb of about half an hour from Sillery Gaon, and then a view all the way round: Kanchenjunga, the Darjeeling and Sikkim hills, and on a clear day the passes of Nathula and Jelep La.",
+   "tip": "This is not the Tinchuley near Takdah. Tell your driver Sillery Gaon.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "6 km from Pedong, steep 30 minute climb from the village",
+   "fee": "6 am to 5 pm",
+   "permit": false,
+   "map": "Tinchuley Viewpoint , Sillery Gaon and Icche Gaon, West Bengal",
+   "source": "https://www.trawell.in/west-bengal/pedong/places-to-visit-things-to-do"
+  },
+  {
+   "id": "ramdhura",
+   "name": "Ramdhura",
+   "area": "kalimpong",
+   "near": "Kalimpong district",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "valley"
+   ],
+   "see": "Sunrise on Kanchenjunga, Teesta valley, pine forest",
+   "about": "A small village at about 5,000 feet where the sunrise on Kanchenjunga is the main event. The Teesta runs far below, and there are pine woods to walk in.",
+   "tip": "Stay the night. The best light is over soon after sunrise.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 15 km from Deolo",
+   "height": "About 5,000 ft",
+   "permit": false,
+   "map": "Ramdhura, Kalimpong district, West Bengal",
+   "source": "https://en.wikipedia.org/wiki/Ramdhura"
+  },
+  {
+   "id": "cross-hill-pedong",
+   "name": "Cross Hill",
+   "area": "kalimpong",
+   "near": "Pedong",
+   "kinds": [
+    "snow",
+    "faith"
+   ],
+   "see": "Clear view of Kanchenjunga, with a cross and chapel",
+   "about": "A quiet hill 1.5 km from Pedong with a cross, a statue of Jesus and a small chapel. Kanchenjunga is in clear view from here.",
+   "tip": "It is a place of prayer, so keep your voice low.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "1.5 km from Pedong",
+   "permit": false,
+   "map": "Cross Hill, Pedong, West Bengal",
+   "source": "https://www.trawell.in/west-bengal/pedong/places-to-visit-things-to-do"
+  },
+  {
+   "id": "rikisum",
+   "name": "Rikisum",
+   "area": "kalimpong",
+   "near": "Algarah, on the Pedong to Lava road",
+   "kinds": [
+    "snow",
+    "valley"
+   ],
+   "see": "Kanchenjunga range, Kalimpong, Darjeeling, Gangtok and Pedong",
+   "about": "A ridge at about 6,000 feet on the road between Pedong and Lava. On a clear day you can pick out Kalimpong, Darjeeling, Gangtok and Pedong, with the Kanchenjunga range behind them.",
+   "tip": "An easy stop on the way to Lava.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "10 km from Pedong, 11 km from Lava",
+   "height": "About 6,000 ft",
+   "fee": "6 am to 5 pm",
+   "permit": false,
+   "map": "Rikisum, Algarah, on the Pedong to Lava road, West Bengal",
+   "source": "https://www.trawell.in/west-bengal/pedong/places-to-visit-things-to-do"
+  },
+  {
+   "id": "tiffin-dara",
+   "name": "Tiffin Dara",
+   "area": "kalimpong",
+   "near": "Between Rishop and Lava",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "trek"
+   ],
+   "see": "Sunrise and sunset, Kanchenjunga range, Sikkim hills",
+   "about": "A forest walk between Rishop and Lava ends here, at about 8,000 feet, facing the Kanchenjunga range and the hills of Sikkim. People come for both sunrise and sunset.",
+   "tip": "Start in the dark with a torch if you want the sunrise.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "1 to 2 km from Rishop, 2 to 4 km from Lava",
+   "height": "About 8,000 ft",
+   "permit": false,
+   "map": "Tiffin Dara, Between Rishop and Lava, West Bengal",
+   "source": "https://offbeatpeak.com/destination/lava-kalimpong-guide/"
+  },
+  {
+   "id": "jhandi-dara",
+   "name": "Jhandi Dara",
+   "area": "kalimpong",
+   "near": "Lolegaon",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "valley"
+   ],
+   "see": "Kanchenjunga at dawn, Dooars plains, Kalimpong and Darjeeling",
+   "about": "The sunrise point of Lolegaon. Kanchenjunga lights up on one side, and the Dooars plains spread out on the other.",
+   "tip": "One visitor in May was told to be ready at about 4 am. In winter the sun rises later.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "3 to 5 km from Lolegaon",
+   "fee": "No fee found",
+   "permit": false,
+   "map": "Jhandi Dara, Lolegaon, West Bengal",
+   "source": "https://offbeatpeak.com/destination/lolegaon-village-guide/"
+  },
+  {
+   "id": "kafer-viewpoint",
+   "name": "Kafer Viewpoint",
+   "area": "kalimpong",
+   "near": "Lolegaon",
+   "kinds": [
+    "snow",
+    "sunset"
+   ],
+   "see": "Wide Kanchenjunga view",
+   "about": "A short walk from Lolegaon, about 1 km, with a wide view of Kanchenjunga in clear weather. It also works at sunset.",
+   "tip": "Handy if you do not want an early start for Jhandi Dara.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 1 km from Lolegaon",
+   "permit": false,
+   "map": "Kafer Viewpoint, Lolegaon, West Bengal",
+   "source": "https://offbeatpeak.com/destination/lolegaon-village-guide/"
+  },
+  {
+   "id": "charkhole",
+   "name": "Charkhole",
+   "area": "kalimpong",
+   "near": "Lolegaon",
+   "kinds": [
+    "snow"
+   ],
+   "see": "Very wide Kanchenjunga view",
+   "about": "A Lepcha hamlet 12 to 15 km from Lolegaon, known for one of the widest Kanchenjunga views in the district.",
+   "tip": "Worth a night if you want quiet.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "12 to 15 km from Lolegaon",
+   "permit": false,
+   "map": "Charkhole, Lolegaon, West Bengal",
+   "source": "https://offbeatpeak.com/destination/lolegaon-village-guide/"
+  },
+  {
+   "id": "tiger-hill",
+   "name": "Tiger Hill",
+   "area": "darjeeling",
+   "near": "Ghoom",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "First light on Kanchenjunga, Everest on rare clear days",
+   "about": "The most famous sunrise in the Darjeeling hills. The first light touches Kanchenjunga before the sun itself is up, and on rare clear days Everest shows far to the left.",
+   "tip": "Be ready for crowds. Taxis have needed a coupon from the day before, so ask your driver.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "11 km from Darjeeling",
+   "height": "2,590 m",
+   "fee": "About Rs 20 a person; taxis need a coupon from the day before",
+   "permit": false,
+   "note": "One guide says Tiger Hill shut after the October 2025 landslides and found no notice of it reopening. Others list normal timings. Ask locally before you set an alarm.",
+   "map": "Tiger Hill, Ghoom, West Bengal",
+   "at": [
+    26.99484,
+    88.28542
+   ],
+   "photo": "Kanchenjunga range from Tiger Hill, Darjeeling.jpg",
+   "source": "https://offbeatpeak.com/destination/tiger-hill-sunrise-guide-and-alternatives/"
+  },
+  {
+   "id": "batasia-loop",
+   "name": "Batasia Loop",
+   "area": "darjeeling",
+   "near": "Ghoom",
+   "kinds": [
+    "snow",
+    "town"
+   ],
+   "see": "Toy train loop, war memorial, town and Kanchenjunga",
+   "about": "The toy train curls round a garden and the Gorkha war memorial here, just below Ghoom. Behind it you see Darjeeling town and, on a clear day, Kanchenjunga.",
+   "tip": "It fits well on the way back from Tiger Hill.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning or late afternoon",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Just below Ghoom",
+   "permit": false,
+   "map": "Batasia Loop, Ghoom, West Bengal",
+   "at": [
+    27.0167,
+    88.2471
+   ],
+   "photo": "Darjeeling Toy Train at Batasia Loop.jpg",
+   "source": "https://secretattractions.com/undiscovered-viewpoints-of-darjeeling"
+  },
+  {
+   "id": "observatory-hill",
+   "name": "Observatory Hill",
+   "area": "darjeeling",
+   "near": "Chowrasta, Darjeeling",
+   "kinds": [
+    "snow",
+    "faith",
+    "town"
+   ],
+   "see": "Kanchenjunga across the valley",
+   "about": "A short climb from Chowrasta to the Mahakal temple, with prayer flags along the path. On a clear morning Kanchenjunga stands right across the valley.",
+   "tip": "This is a temple hill. Watch your bags, because there are monkeys.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Walk from Chowrasta",
+   "permit": false,
+   "map": "Observatory Hill , Chowrasta, Darjeeling, West Bengal",
+   "photo": "Temple, Observatory Hill, Darjeeling.jpg",
+   "source": "https://hotelvillaeverest.com/darjeeling-sightseeing/"
+  },
+  {
+   "id": "chowrasta-mall",
+   "name": "Chowrasta and the Mall",
+   "area": "darjeeling",
+   "near": "Darjeeling town",
+   "kinds": [
+    "snow",
+    "town"
+   ],
+   "see": "Hills and Kanchenjunga from the walking road",
+   "about": "The old square of Darjeeling, closed to cars, with benches, cafés and bookshops. Walk the Mall loop from here for the hills on one side and Kanchenjunga on the other.",
+   "tip": "Come early, before the shops open, for the clearest view.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "In town",
+   "permit": false,
+   "map": "Chowrasta and the Mall, Darjeeling town, West Bengal",
+   "photo": "Darjeeling Chowrasta.jpg",
+   "source": "https://wanderlog.com/list/geoCategory/752630/best-views-scenic-lookouts-and-viewpoints-in-darjeeling"
+  },
+  {
+   "id": "peace-pagoda",
+   "name": "Peace Pagoda",
+   "area": "darjeeling",
+   "near": "Jalapahar Hill",
+   "kinds": [
+    "snow",
+    "faith",
+    "town"
+   ],
+   "see": "Wide view of town, hills and Kanchenjunga",
+   "about": "A white pagoda on Jalapahar Hill with golden statues of the Buddha and a wide view over the town, the hills and Kanchenjunga. The Japanese temple beside it holds prayers with drums morning and evening.",
+   "tip": "Entry is free. Late afternoon lets you hear the prayers.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Late afternoon",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 10 minutes by car from the Mall",
+   "fee": "4:30 am to 7 pm, free",
+   "permit": false,
+   "map": "Peace Pagoda, Jalapahar Hill, West Bengal",
+   "photo": "Japanese Peace Pagoda, Darjeeling.jpg",
+   "source": "https://hotelvillaeverest.com/darjeeling-sightseeing/"
+  },
+  {
+   "id": "nightingale-park",
+   "name": "Nightingale Park (Shrubbery)",
+   "area": "darjeeling",
+   "near": "Richmond Hill, Darjeeling",
+   "kinds": [
+    "snow",
+    "town"
+   ],
+   "see": "Kanchenjunga range, gardens",
+   "about": "A garden on the edge of Darjeeling town, also called the Shrubbery, with the Kanchenjunga range in front on a clear day.",
+   "tip": "Easy for children and older people.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "In town",
+   "permit": false,
+   "map": "Nightingale Park , Richmond Hill, Darjeeling, West Bengal",
+   "source": "https://wanderlog.com/list/geoCategory/752630/best-views-scenic-lookouts-and-viewpoints-in-darjeeling"
+  },
+  {
+   "id": "dali-monastery",
+   "name": "Dali Monastery",
+   "area": "darjeeling",
+   "near": "Dali, Darjeeling",
+   "kinds": [
+    "faith",
+    "valley",
+    "town"
+   ],
+   "see": "All-round view of town and mountains",
+   "about": "A hilltop monastery on the way into Darjeeling, with a view of the town and mountains all round.",
+   "tip": "Good at sunset. Take off your shoes inside the prayer hall.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunset",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "permit": false,
+   "map": "Dali Monastery, Dali, Darjeeling, West Bengal",
+   "photo": "Dali Monastery.jpg",
+   "source": "https://wanderlog.com/list/geoCategory/752630/best-views-scenic-lookouts-and-viewpoints-in-darjeeling"
+  },
+  {
+   "id": "darjeeling-ropeway",
+   "name": "Darjeeling Ropeway",
+   "area": "darjeeling",
+   "near": "Singamari",
+   "kinds": [
+    "tea",
+    "valley",
+    "snow"
+   ],
+   "see": "Tea gardens from the cable car, Kanchenjunga on clear days",
+   "about": "The cable car leaves from Singamari and floats down over the tea gardens. Kanchenjunga joins the view on a clear day.",
+   "tip": "Queues can be long. Check on the day that it is running.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 7,400 ft",
+   "fee": "Ticket needed, long queues",
+   "permit": false,
+   "map": "Darjeeling Ropeway, Singamari, West Bengal",
+   "photo": "Cable Cars of Darjeeling Ropeway.jpg",
+   "source": "https://wanderlog.com/list/geoCategory/752630/best-views-scenic-lookouts-and-viewpoints-in-darjeeling"
+  },
+  {
+   "id": "rock-garden-darjeeling",
+   "name": "Rock Garden",
+   "area": "darjeeling",
+   "near": "Below Darjeeling",
+   "kinds": [
+    "valley"
+   ],
+   "see": "Waterfall and terraced gardens in the valley",
+   "about": "A terraced garden built round a waterfall, deep in the valley about 10 km below the town.",
+   "tip": "The road down is steep, so go with a driver who knows it.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 10 km from Darjeeling",
+   "fee": "About Rs 20",
+   "permit": false,
+   "map": "Rock Garden , Below Darjeeling, West Bengal",
+   "photo": "Waterfall in Rock Garden, Darjeeling.jpg",
+   "source": "https://wanderlog.com/list/geoCategory/752630/best-views-scenic-lookouts-and-viewpoints-in-darjeeling"
+  },
+  {
+   "id": "lepchajagat",
+   "name": "Lepchajagat Hawa Ghar",
+   "area": "darjeeling",
+   "near": "Lepchajagat",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "forest"
+   ],
+   "see": "Kanchenjunga at sunrise over pine forest",
+   "about": "A tiny village in pine and oak forest, 14 to 19 km from Darjeeling. From the Hawa Ghar shelter you watch the sun reach Kanchenjunga. Ghum Rock is another sunrise point close by.",
+   "tip": "Stay the night to see the sunrise without a long drive in the dark.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "14 to 19 km from Darjeeling",
+   "height": "6,956 ft",
+   "fee": "No fee found",
+   "permit": false,
+   "map": "Lepchajagat Hawa Ghar, Lepchajagat, West Bengal",
+   "source": "https://offbeatpeak.com/destination/tiger-hill-sunrise-guide-and-alternatives/"
+  },
+  {
+   "id": "dawaipani-zero-point",
+   "name": "Dawaipani Zero Point",
+   "area": "darjeeling",
+   "near": "Dawaipani",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "Kanchenjunga range at sunrise, Darjeeling opposite",
+   "about": "Dawaipani sits on the ridge facing Darjeeling, so you see the snow range with the town below it. The walk to Zero Point is for the sunrise.",
+   "tip": "After dark, the lights of Darjeeling are the other view.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2
+   ],
+   "best": "October to February.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "15 to 20 km from Darjeeling",
+   "height": "About 6,500 ft",
+   "fee": "Free",
+   "permit": false,
+   "map": "Dawaipani Zero Point, Dawaipani, West Bengal",
+   "source": "https://offbeatpeak.com/destination/tiger-hill-sunrise-guide-and-alternatives/"
+  },
+  {
+   "id": "chatakpur-watchtower",
+   "name": "Chatakpur Watchtower",
+   "area": "darjeeling",
+   "near": "Senchal sanctuary, near Sonada",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "forest"
+   ],
+   "see": "All-round view of mountains and forest",
+   "about": "A forest village inside the Senchal sanctuary, at 7,887 feet. The watchtower is about ten minutes on foot from the village and looks out over the forest to the mountains.",
+   "tip": "The road through the forest is rough. Ask for a car with good height.",
+   "months": [
+    10,
+    11,
+    3,
+    4
+   ],
+   "best": "October and November, then March and April.",
+   "time": "Sunrise",
+   "avoid": "The sanctuary closes in the monsoon. In 2026 it was shut from 16 June to 15 September.",
+   "go": "21 to 27 km from Darjeeling",
+   "height": "7,887 ft",
+   "fee": "About Rs 120 a person and Rs 400 a vehicle",
+   "permit": false,
+   "permit_text": "Sanctuary entry ticket.",
+   "map": "Chatakpur Watchtower, Senchal sanctuary, near Sonada, West Bengal",
+   "source": "https://offbeatpeak.com/destination/chatakpur-darjeeling-a-complete-village-guide/"
+  },
+  {
+   "id": "jorepokhri",
+   "name": "Jorepokhri",
+   "area": "darjeeling",
+   "near": "Sukhiapokhri",
+   "kinds": [
+    "lake",
+    "forest",
+    "snow"
+   ],
+   "see": "Twin forest lakes with Kanchenjunga behind",
+   "about": "Two small lakes in a quiet forest above Sukhiapokhri, with Kanchenjunga behind them on a clear day. The rare Himalayan salamander lives here.",
+   "tip": "An easy stop between Darjeeling and Mirik.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "2 km uphill from Sukhiapokhri",
+   "permit": false,
+   "map": "Jorepokhri, Sukhiapokhri, West Bengal",
+   "source": "https://www.darjeeling-tourism.com/darj_000086.htm"
+  },
+  {
+   "id": "dhotrey",
+   "name": "Dhotrey",
+   "area": "darjeeling",
+   "near": "Edge of Singalila park",
+   "kinds": [
+    "snow",
+    "trek",
+    "forest"
+   ],
+   "see": "Kanchenjunga range",
+   "about": "A village at about 8,500 feet on the edge of Singalila park. The whole Kanchenjunga range is in view from here on a clear morning, and one of the quieter trails to Sandakphu starts here.",
+   "tip": "Nights are cold even in October.",
+   "months": [
+    10,
+    11,
+    12
+   ],
+   "best": "October to December.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "45 km from Darjeeling",
+   "height": "About 8,500 ft",
+   "permit": false,
+   "map": "Dhotrey, Edge of Singalila park, West Bengal",
+   "source": "https://briefvoy.com/offbeat-places-near-darjeeling/"
+  },
+  {
+   "id": "tonglu",
+   "name": "Tonglu",
+   "area": "darjeeling",
+   "near": "Singalila ridge",
+   "kinds": [
+    "sunrise",
+    "trek",
+    "snow"
+   ],
+   "see": "Sunrise start point on the trek",
+   "about": "A ridge-top stop at 3,070 metres on the Sandakphu trek. Many trekkers get up here for the sunrise and then walk down to Tumling.",
+   "tip": "You do not need a permit or guide up to Tumling, but carry your ID because the trail runs along the Nepal border.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "The park beyond Tumling usually closes from mid-June to mid-September.",
+   "go": "On the Sandakphu trek",
+   "height": "3,070 m",
+   "permit": false,
+   "map": "Tonglu, Singalila ridge, West Bengal",
+   "source": "https://offbeatpeak.com/destination/sandakphu-phalut-trek-guide/"
+  },
+  {
+   "id": "tumling",
+   "name": "Tumling",
+   "area": "darjeeling",
+   "near": "Singalila ridge",
+   "kinds": [
+    "sunrise",
+    "trek",
+    "snow"
+   ],
+   "see": "Sunrise walk on the ridge",
+   "about": "A small settlement on the ridge, just short of the Singalila park gate, and the usual first night on the Sandakphu trek.",
+   "tip": "A gentle first taste of the ridge if you do not want the full trek.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "The park beyond Tumling usually closes from mid-June to mid-September.",
+   "go": "On the Sandakphu trek",
+   "height": "About 2,950 m",
+   "permit": false,
+   "map": "Tumling, Singalila ridge, West Bengal",
+   "source": "https://offbeatpeak.com/destination/sandakphu-phalut-trek-guide/"
+  },
+  {
+   "id": "sandakphu",
+   "name": "Sandakphu",
+   "area": "darjeeling",
+   "near": "Singalila park",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "trek"
+   ],
+   "see": "Sleeping Buddha: Kanchenjunga, Everest, Lhotse and Makalu",
+   "about": "The highest point in West Bengal, at 3,636 metres. From here the peaks around Kanchenjunga look like a person lying down, which is why people call it the Sleeping Buddha. Everest, Lhotse and Makalu stand further along the same skyline.",
+   "tip": "You need a park ticket and a registered guide. Jeeps also go up from Manebhanjan.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December for clear skies, March to May for flowers.",
+   "time": "Sunrise",
+   "avoid": "Mid-June to mid-September, when the park is usually closed. December to February is very cold.",
+   "go": "Trek or jeep from Manebhanjan",
+   "height": "3,636 m",
+   "fee": "Rs 120 a day (Indians), Rs 500 (foreigners)",
+   "permit": false,
+   "permit_text": "Park entry and registered guide.",
+   "map": "Sandakphu, Singalila park, West Bengal",
+   "at": [
+    27.10583,
+    88.00167
+   ],
+   "photo": "Sleeping Buddha from Sandakphu.jpg",
+   "source": "https://offbeatpeak.com/destination/sandakphu-phalut-trek-guide/"
+  },
+  {
+   "id": "sabargram",
+   "name": "Sabargram",
+   "area": "darjeeling",
+   "near": "Between Sandakphu and Phalut",
+   "kinds": [
+    "snow",
+    "trek"
+   ],
+   "see": "One of the closest views of the big peaks",
+   "about": "A high point at 11,624 feet on the ridge between Sandakphu and Phalut, close to the big peaks and with far fewer people.",
+   "tip": "Only for trekkers.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December, then March to May.",
+   "time": "Morning",
+   "avoid": "Mid-June to mid-September, when the park is usually closed.",
+   "go": "On the trek",
+   "height": "11,624 ft",
+   "fee": "Same as Sandakphu",
+   "permit": false,
+   "permit_text": "Park entry and registered guide.",
+   "map": "Sabargram, Between Sandakphu and Phalut, West Bengal",
+   "source": "https://offbeatpeak.com/destination/sandakphu-phalut-trek-guide/"
+  },
+  {
+   "id": "phalut",
+   "name": "Phalut",
+   "area": "darjeeling",
+   "near": "Singalila park",
+   "kinds": [
+    "snow",
+    "trek"
+   ],
+   "see": "Everest, Lhotse, Makalu, Kanchenjunga",
+   "about": "The far end of the Singalila ridge, at 3,600 metres. Kanchenjunga is about 48 km away in a straight line, and Everest, Lhotse and Makalu line up in the west.",
+   "tip": "Add a day after Sandakphu for this.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December, then March to May.",
+   "avoid": "Mid-June to mid-September, when the park is usually closed.",
+   "go": "On the trek",
+   "height": "3,600 m",
+   "fee": "Same as Sandakphu",
+   "permit": false,
+   "permit_text": "Park entry and registered guide.",
+   "map": "Phalut, Singalila park, West Bengal",
+   "at": [
+    27.20806,
+    88.01556
+   ],
+   "source": "https://offbeatpeak.com/destination/sandakphu-phalut-trek-guide/"
+  },
+  {
+   "id": "lamahatta-eco-park",
+   "name": "Lamahatta Eco Park watchtower",
+   "area": "takdah",
+   "near": "Lamahatta",
+   "kinds": [
+    "snow",
+    "forest"
+   ],
+   "see": "Garden, pine hills, Kanchenjunga in clear weather",
+   "about": "A roadside garden with tall pines, 23 km from Darjeeling. Climb the wooden watchtower for the hills, and walk up through the pines to the small lake above.",
+   "tip": "Easy to join with Tinchuley and Lovers Meet in one day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "23 km from Darjeeling",
+   "height": "About 5,700 ft",
+   "fee": "Rs 20",
+   "permit": false,
+   "map": "Lamahatta Eco Park watchtower, Lamahatta, West Bengal",
+   "photo": "Lamahatta Eco-Park, Takdah, West Bengal.jpg",
+   "source": "https://offbeatpeak.com/destination/lamahatta-eco-park-village-guide/"
+  },
+  {
+   "id": "tinchuley-sunrise-point",
+   "name": "Tinchuley Sunrise Point",
+   "area": "takdah",
+   "near": "Tinchuley",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "Kanchenjunga at first light",
+   "about": "A simple platform above Takdah, at about 5,800 feet, where you watch the first light on Kanchenjunga. It is a calmer choice than Tiger Hill.",
+   "tip": "Stay in Tinchuley or Takdah, so that you can walk or drive up in a few minutes.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "32 km from Darjeeling, 3 km above Takdah",
+   "height": "About 5,800 ft",
+   "fee": "Free",
+   "permit": false,
+   "map": "Tinchuley Sunrise Point, Tinchuley, West Bengal",
+   "source": "https://offbeatpeak.com/destination/tiger-hill-sunrise-guide-and-alternatives/"
+  },
+  {
+   "id": "gumbadara",
+   "name": "Gumbadara",
+   "area": "takdah",
+   "near": "Tinchuley to Lopchu road",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Kanchenjunga, Namchi hills, Kalimpong and the meeting of the Teesta and Rangeet",
+   "about": "A rock on the ridge between Tinchuley and Lopchu. You see the Teesta and Rangeet meeting far below, the Kalimpong hills to the east and Namchi to the north.",
+   "tip": "It is windy and feels colder than the villages below. Keep children away from the edge.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 6,000 ft",
+   "permit": false,
+   "map": "Gumbadara, Tinchuley to Lopchu road, West Bengal",
+   "source": "https://www.homestaying.in/sightseeing/gumbadara-viewpoint-350"
+  },
+  {
+   "id": "lovers-meet",
+   "name": "Lovers Meet",
+   "area": "takdah",
+   "near": "Peshok Road",
+   "kinds": [
+    "valley"
+   ],
+   "see": "The Rangeet meeting the Teesta, straight below",
+   "about": "Two rivers of different colours meet far below: the Rangeet runs into the Teesta beside a bank of white sand. It is on Peshok Road, 4 km above Teesta Bazaar, and is also called Triveni.",
+   "tip": "Stop here on the drive between Darjeeling and Kalimpong.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Before 9 am or last hour of light",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "30 km from Darjeeling, 4 km above Teesta Bazaar",
+   "fee": "Free, always open",
+   "permit": false,
+   "map": "Lovers Meet , Peshok Road, West Bengal",
+   "photo": "Overlooking the confluence of Teesta River and Rangeet River from Lover's Point, West Bengal.jpg",
+   "source": "https://offbeatpeak.com/destination/peshok-lovers-meet-guide/"
+  },
+  {
+   "id": "peshok-tea-garden",
+   "name": "Peshok Tea Garden View Point",
+   "area": "takdah",
+   "near": "Peshok Road",
+   "kinds": [
+    "tea",
+    "valley"
+   ],
+   "see": "Tea slopes, the Teesta far below, Kalimpong across the valley",
+   "about": "Tea slopes fall away on both sides of the road, with the Teesta far below and Kalimpong across the valley. On a clear day you can see the Char Dham statue at Namchi.",
+   "tip": "Do not walk into the tea rows without asking.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 25 km from Darjeeling",
+   "fee": "Free",
+   "permit": false,
+   "map": "Peshok Tea Garden View Point, Peshok Road, West Bengal",
+   "source": "https://offbeatpeak.com/destination/peshok-lovers-meet-guide/"
+  },
+  {
+   "id": "chota-mangwa",
+   "name": "Chota Mangwa river viewpoint",
+   "area": "takdah",
+   "near": "Chota Mangwa",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Teesta and Rangeet meeting, Kanchenjunga",
+   "about": "A farming village at about 4,200 feet, above the meeting of the Teesta and the Rangeet, with Kanchenjunga in front.",
+   "tip": "Orange season in winter is a nice time for a night here.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "35 km from Darjeeling",
+   "height": "4,200 ft (village)",
+   "permit": false,
+   "map": "Chota Mangwa river viewpoint, Chota Mangwa, West Bengal",
+   "source": "https://briefvoy.com/offbeat-places-near-darjeeling/"
+  },
+  {
+   "id": "ahaldara",
+   "name": "Ahaldara",
+   "area": "kurseong",
+   "near": "Shelpu, near Latpanchar",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "valley",
+    "tea"
+   ],
+   "see": "All-round view: Kanchenjunga, Teesta bends, tea slopes",
+   "about": "A bare hilltop near Latpanchar with a view all the way round. Kanchenjunga is to the north, the Teesta bends through the valley, and tea slopes fall away below. Look for the ridge people call Sleeping Tagore.",
+   "tip": "Reach the top about half an hour before sunrise.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "5 km from Latpanchar",
+   "height": "About 4,500 ft",
+   "fee": "About Rs 10 on foot, Rs 50 a car",
+   "permit": false,
+   "map": "Ahaldara, Shelpu, near Latpanchar, West Bengal",
+   "source": "https://offbeatpeak.com/destination/ahaldara-viewpoint-guide/"
+  },
+  {
+   "id": "sarsari-dara",
+   "name": "Sarsari Dara",
+   "area": "kurseong",
+   "near": "Latpanchar",
+   "kinds": [
+    "valley",
+    "snow",
+    "trek"
+   ],
+   "see": "Wide view like Ahaldara",
+   "about": "A 1.5 km walk from Latpanchar brings you to a view much like Ahaldara, with no ticket and fewer cars.",
+   "tip": "Ask at your homestay for the path.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "1.5 km walk from Latpanchar",
+   "fee": "No ticket",
+   "permit": false,
+   "map": "Sarsari Dara, Latpanchar, West Bengal",
+   "source": "https://offbeatpeak.com/destination/ahaldara-viewpoint-guide/"
+  },
+  {
+   "id": "eagles-crag",
+   "name": "Eagle's Crag",
+   "area": "kurseong",
+   "near": "Kurseong",
+   "kinds": [
+    "valley",
+    "tea",
+    "snow"
+   ],
+   "see": "Valleys, tea gardens, Siliguri plains, Kanchenjunga on clear days",
+   "about": "The best-known viewpoint of Kurseong. The plains of Siliguri, the tea gardens and the valleys are all below you, and Kanchenjunga shows on a clear day.",
+   "tip": "You can walk up from Kurseong station or take a taxi.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Walk or taxi from Kurseong station",
+   "fee": "10 am to 4 pm",
+   "permit": false,
+   "map": "Eagle's Crag, Kurseong, West Bengal",
+   "source": "https://travelentice.com/kurseong-sightseeing/"
+  },
+  {
+   "id": "giddapahar",
+   "name": "Giddapahar View Point",
+   "area": "kurseong",
+   "near": "Near Netaji Museum, Kurseong",
+   "kinds": [
+    "valley",
+    "tea"
+   ],
+   "see": "Green hills, tea gardens, valley",
+   "about": "A roadside view over green hills and tea gardens, close to the Netaji Museum in Kurseong.",
+   "tip": "See the museum and the viewpoint together.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "fee": "7 am to 7 pm",
+   "permit": false,
+   "map": "Giddapahar View Point, Near Netaji Museum, Kurseong, West Bengal",
+   "source": "https://travelentice.com/kurseong-sightseeing/"
+  },
+  {
+   "id": "hanuman-top-kurseong",
+   "name": "Hanuman Top, Kurseong",
+   "area": "kurseong",
+   "near": "Kurseong",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "tea"
+   ],
+   "see": "Kurseong town, sunrise on Kanchenjunga",
+   "about": "A hilltop above the tea gardens. You see Kurseong town, and Kanchenjunga at sunrise on a clear day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "permit": false,
+   "map": "Hanuman Top, Kurseong, West Bengal",
+   "source": "https://travelentice.com/kurseong-sightseeing/"
+  },
+  {
+   "id": "chimney-heritage-park",
+   "name": "Chimney Heritage Park",
+   "area": "kurseong",
+   "near": "Chimney village",
+   "kinds": [
+    "snow",
+    "forest"
+   ],
+   "see": "Himalayan range on clear days",
+   "about": "A village park at about 7,200 feet, 8 km from Kurseong, built round an old chimney from British days. The Himalayan range shows on a clear day.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "8 km from Kurseong",
+   "height": "7,200 ft",
+   "fee": "10 am to 4 pm, about Rs 10",
+   "permit": false,
+   "map": "Chimney Heritage Park, Chimney village, West Bengal",
+   "source": "https://travelentice.com/kurseong-sightseeing/"
+  },
+  {
+   "id": "rohini-viewpoint",
+   "name": "Rohini View Point",
+   "area": "kurseong",
+   "near": "Rohini Road",
+   "kinds": [
+    "valley",
+    "sunrise"
+   ],
+   "see": "Siliguri, Teesta valley, foothills",
+   "about": "On the Rohini road from Siliguri to Kurseong, the plains drop away behind you as you climb. Early in the morning the valley is often full of cloud.",
+   "tip": "Park only where there is room. The road has sharp bends.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Between Siliguri and Kurseong",
+   "permit": false,
+   "map": "Rohini View Point, Rohini Road, West Bengal",
+   "source": "https://travelgangtok.com/blog/kurseong-offbeat-tour-guide-2026-8-hidden-places-tea-gardens-scenic-viewpoints"
+  },
+  {
+   "id": "simana-viewpoint",
+   "name": "Simana View Point",
+   "area": "mirik",
+   "near": "India-Nepal border",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Nepal villages, Kanchenjunga, Manebhanjan and the Sandakphu trail",
+   "about": "A viewpoint at about 7,500 feet on the India and Nepal border, between Darjeeling and Mirik. You see Nepali villages, Manebhanjan, the ridge to Sandakphu and Kanchenjunga.",
+   "tip": "The usual tea stop on a Mirik day trip.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to April.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "20 km from Mirik, 24 km from Darjeeling",
+   "height": "About 7,500 ft",
+   "fee": "6 am to 6 pm, free",
+   "permit": false,
+   "map": "Simana View Point, India-Nepal border, West Bengal",
+   "source": "https://www.teavillagehomestay.in/2025/07/29/simana-view-point-and-homestay-nearby/"
+  },
+  {
+   "id": "tingling-viewpoint",
+   "name": "Tingling View Point",
+   "area": "mirik",
+   "near": "Soureni",
+   "kinds": [
+    "tea",
+    "lake",
+    "valley"
+   ],
+   "see": "Three tea gardens, Mirik lake and valley, snow hills",
+   "about": "Three tea gardens lie round this spot, about 9 km from Mirik. Mirik lake and the valley are in view, with snow hills beyond on a clear day. It is also called Kawlay Dara.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "9 km from Mirik",
+   "permit": false,
+   "map": "Tingling View Point , Soureni, West Bengal",
+   "source": "https://www.trawell.in/west-bengal/mirik/places-to-visit-things-to-do"
+  },
+  {
+   "id": "gopaldhara-tea",
+   "name": "Gopaldhara Tea Estate viewpoint",
+   "area": "mirik",
+   "near": "Pashupati Market to Mirik road",
+   "kinds": [
+    "tea"
+   ],
+   "see": "Tea gardens and pine hills",
+   "about": "Tea gardens and small pine hills by the road between Pashupati Market and Mirik.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "permit": false,
+   "map": "Gopaldhara Tea Estate viewpoint, Pashupati Market to Mirik road, West Bengal",
+   "source": "https://www.darjeeling-tourism.com/darj_000086.htm"
+  },
+  {
+   "id": "mirik-monastery",
+   "name": "Mirik Monastery",
+   "area": "mirik",
+   "near": "Mirik",
+   "kinds": [
+    "faith",
+    "lake",
+    "town"
+   ],
+   "see": "Hilltop view of Mirik",
+   "about": "The Bokar monastery stands on the hill above Mirik, and the lake and the town are below it.",
+   "tip": "Keep quiet if prayers are going on, and ask before taking photos inside.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "In Mirik",
+   "permit": false,
+   "map": "Mirik Monastery, Mirik, West Bengal",
+   "photo": "Bokar Monastery, Mirik.jpg",
+   "source": "https://www.darjeeling-tourism.com/darj_000086.htm"
+  },
+  {
+   "id": "tashi-view-point",
+   "name": "Tashi View Point",
+   "area": "gangtok",
+   "near": "North Sikkim Highway",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "Kanchenjunga, Siniolchu, Phodong and Labrang monasteries",
+   "about": "About 8 km from Gangtok on the road to North Sikkim. Kanchenjunga and Siniolchu are in front, with the Phodong and Labrang monasteries on the hills across.",
+   "tip": "Be there by about 5 am for the sunrise.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "best": "October to March.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "7 to 8 km from Gangtok",
+   "fee": "5 am to 6 pm, free",
+   "permit": false,
+   "map": "Tashi View Point, North Sikkim Highway, Sikkim",
+   "photo": "Tashi view point in Sikkim.jpg",
+   "source": "https://kingslandholiday.com/gangtok-tourism/places-to-visit/kanchenjunga-viewpoints/"
+  },
+  {
+   "id": "ganesh-tok",
+   "name": "Ganesh Tok",
+   "area": "gangtok",
+   "near": "Beside the Himalayan Zoo",
+   "kinds": [
+    "snow",
+    "faith",
+    "town"
+   ],
+   "see": "Gangtok town with Kanchenjunga behind",
+   "about": "A tiny Ganesh temple on a ridge beside the Himalayan zoo, with Gangtok spread out below and Kanchenjunga behind.",
+   "tip": "Join it with the zoo. Clearest from 7 to 9 am.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "7 am to 9 am",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 6 km from Gangtok",
+   "fee": "5 am to 7 pm, free",
+   "permit": false,
+   "map": "Ganesh Tok, Beside the Himalayan Zoo, Sikkim",
+   "photo": "Bird's eye view of Gangtok City from Ganeshtok.jpg",
+   "source": "https://traveliac.com/india/sikkim/gangtok/ganesh-tok-hanuman-tok"
+  },
+  {
+   "id": "hanuman-tok",
+   "name": "Hanuman Tok",
+   "area": "gangtok",
+   "near": "Above Gangtok",
+   "kinds": [
+    "snow",
+    "faith"
+   ],
+   "see": "All-round mountain view, Kanchenjunga",
+   "about": "Higher and quieter than Ganesh Tok, at 7,200 feet. The view goes nearly all the way round, with Kanchenjunga in the middle of it.",
+   "tip": "The army looks after the temple, so follow their rules on dress and photos.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "8 to 11 km from Gangtok",
+   "height": "7,200 ft",
+   "fee": "5 am to 7 pm, free",
+   "permit": false,
+   "map": "Hanuman Tok, Above Gangtok, Sikkim",
+   "source": "https://traveliac.com/india/sikkim/gangtok/ganesh-tok-hanuman-tok"
+  },
+  {
+   "id": "gangtok-ropeway",
+   "name": "Gangtok Ropeway",
+   "area": "gangtok",
+   "near": "Gangtok town",
+   "kinds": [
+    "town",
+    "snow"
+   ],
+   "see": "City from above, Kanchenjunga",
+   "about": "A short cable car ride above the houses of Gangtok, with Kanchenjunga on a clear day.",
+   "tip": "Go on a clear morning, before the queue builds.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "In Gangtok",
+   "fee": "9:30 am to 6 pm, about Rs 117",
+   "permit": false,
+   "map": "Gangtok Ropeway, Gangtok town, Sikkim",
+   "photo": "Gangtok ropeway.jpg",
+   "source": "https://gangtoktourism.in/places-to-visit-in-gangtok"
+  },
+  {
+   "id": "tsomgo-lake",
+   "name": "Tsomgo (Changu) Lake",
+   "area": "nathula",
+   "near": "Gangtok to Nathula road",
+   "kinds": [
+    "lake",
+    "snow"
+   ],
+   "see": "High mountain lake, frozen in winter",
+   "about": "A high mountain lake at 3,753 metres, about 40 km from Gangtok. In winter it freezes white, and from mid-May its banks fill with rhododendrons, primulas and poppies.",
+   "tip": "Take warm clothes in every season. The air is thin, so walk slowly.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December for clear skies, January to March for snow, May for flowers.",
+   "avoid": "July and August, when rain and landslides can close the road.",
+   "go": "About 40 km from Gangtok",
+   "height": "3,753 m",
+   "permit": true,
+   "permit_text": "You need a day permit. A registered agent in Gangtok arranges it, usually the day before.",
+   "map": "Tsomgo Lake, Gangtok to Nathula road, Sikkim",
+   "at": [
+    27.37528,
+    88.76389
+   ],
+   "photo": "The natural beauty of Changu Lake.jpg",
+   "source": "https://en.wikipedia.org/wiki/Lake_Tsomgo"
+  },
+  {
+   "id": "baba-mandir",
+   "name": "Baba Mandir",
+   "area": "nathula",
+   "near": "Near Nathula",
+   "kinds": [
+    "faith",
+    "snow"
+   ],
+   "see": "Shrine among high mountains",
+   "about": "A shrine to the soldier Baba Harbhajan Singh, among high mountains near Nathula. Most people see it on the same day as Tsomgo Lake.",
+   "tip": "Shoes come off at the door, so wear warm socks.",
+   "months": [
+    10,
+    11,
+    12,
+    4,
+    5
+   ],
+   "best": "October to December, then April and May.",
+   "avoid": "July and August for rain, and days of heavy snow in winter.",
+   "go": "Same trip as Tsomgo and Nathula",
+   "permit": true,
+   "permit_text": "You need a day permit. A registered agent in Gangtok arranges it, usually the day before. One guide says only Indians can go.",
+   "map": "Baba Mandir, Near Nathula, Sikkim",
+   "photo": "Baba Mandir - View Outside.jpg",
+   "source": "https://www.gangtokian.com/sikkim-permit-guide"
+  },
+  {
+   "id": "nathula-pass",
+   "name": "Nathula Pass",
+   "area": "nathula",
+   "near": "India-China border",
+   "kinds": [
+    "snow",
+    "road"
+   ],
+   "see": "Border gate, snow peaks",
+   "about": "A mountain pass at 14,140 feet on the border with China, once part of the old Silk Road trade. You see the border gate and snow peaks on both sides.",
+   "tip": "Indians only, closed on Mondays. Your permit must be arranged the day before, and vehicle fees change on 1 January 2027.",
+   "months": [
+    10,
+    11,
+    4,
+    5
+   ],
+   "best": "October and November, then April and May.",
+   "avoid": "December to March for heavy snow, and July and August for rain. The road can close at short notice.",
+   "go": "53 km from Gangtok",
+   "height": "14,140 ft",
+   "fee": "Closed on Mondays (checked December 2026)",
+   "permit": true,
+   "permit_text": "You need a day permit. A registered agent in Gangtok arranges it, usually the day before. Only Indians can go.",
+   "map": "Nathula Pass, India-China border, Sikkim",
+   "photo": "Nathu La Pass - Layered Road.jpg",
+   "source": "https://daytrio.com/guides/nathula-pass-permit-open-days"
+  },
+  {
+   "id": "mankhim-top",
+   "name": "Mankhim Top",
+   "area": "silk-route",
+   "near": "Aritar",
+   "kinds": [
+    "valley",
+    "lake",
+    "faith"
+   ],
+   "see": "All-round view from a temple hill, above Lampokhari lake",
+   "about": "A temple hill above Aritar at about 6,500 feet. Lampokhari lake lies right below, and the view goes all the way round.",
+   "tip": "About 3 km uphill from the lake, by car or on foot.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 3 km uphill from the lake",
+   "height": "6,500 ft",
+   "permit": false,
+   "permit_text": "Ask before you go. This is close to the permit area.",
+   "map": "Mankhim Top, Aritar, Sikkim",
+   "photo": "View of Lampokhari or Aritar Lake from Mankhim Top at Aritar, East Sikkim 05.jpg",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "lampokhari-lake",
+   "name": "Lampokhari Lake",
+   "area": "silk-route",
+   "near": "Aritar",
+   "kinds": [
+    "lake"
+   ],
+   "see": "Boot-shaped lake with boating",
+   "about": "A small, boot-shaped lake at 4,600 feet with pedal boats, and one of the oldest natural lakes in Sikkim. It is an easy first night on the Silk Route.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Aritar is 67 km from Gangtok",
+   "height": "4,600 ft",
+   "permit": false,
+   "permit_text": "Ask before you go. This is close to the permit area.",
+   "map": "Lampokhari Lake, Aritar, Sikkim",
+   "photo": "Lampokhari.jpg",
+   "source": "https://en.wikipedia.org/wiki/Aritar,_Sikkim"
+  },
+  {
+   "id": "ganek",
+   "name": "Ganek",
+   "area": "silk-route",
+   "near": "Zuluk",
+   "kinds": [
+    "road",
+    "snow"
+   ],
+   "see": "About 30 hairpin bends of the Zuluk road",
+   "about": "The best place to look back at the Zuluk road. On a clear day about 30 hairpin bends can be counted from here. It is 6 km from Zuluk.",
+   "tip": "Go early. Fog usually comes in by the afternoon.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "6 km from Zuluk",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Ganek, Zuluk, Sikkim",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "thambi-view-point",
+   "name": "Thambi View Point",
+   "area": "silk-route",
+   "near": "Zuluk",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "road"
+   ],
+   "see": "Zuluk bends below, sunrise on Kanchenjunga",
+   "about": "The famous view of the Silk Route. The Zuluk road lies below like a snake, and the sun comes up on Kanchenjunga.",
+   "tip": "Leave Zuluk in the dark and be there before 8 am.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December, then March to May.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 14 km from Zuluk",
+   "height": "About 11,200 ft",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Thambi View Point, Zuluk, Sikkim",
+   "photo": "Old-Silk-Route-zuluk.jpg",
+   "source": "https://trekinsikkim.in/article/zuluk-silk-route-guide"
+  },
+  {
+   "id": "lungthung",
+   "name": "Lungthung",
+   "area": "silk-route",
+   "near": "Beyond Thambi",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "road"
+   ],
+   "see": "Full Kanchenjunga range",
+   "about": "A little beyond Thambi and higher, at 12,000 to 13,000 feet. The full Kanchenjunga range is straight ahead.",
+   "tip": "Very cold at dawn, with thin air. Take it slowly.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December, then March to May.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 16 km from Zuluk",
+   "height": "About 12,000 to 13,000 ft",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Lungthung, Beyond Thambi, Sikkim",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "nathang-valley",
+   "name": "Nathang Valley viewpoint",
+   "area": "silk-route",
+   "near": "Nathang",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Whole village and wide open valley",
+   "about": "A wide, treeless valley at about 13,500 feet with a small village and yaks. Climb to the temple on the hill to see all of it.",
+   "tip": "Nights are very cold. Spend a night lower down first.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    4,
+    5
+   ],
+   "best": "October and November for golden grass, December and January for snow.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "From Zuluk",
+   "height": "13,500 ft (valley)",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Nathang Valley viewpoint, Nathang, Sikkim",
+   "photo": "Kanchenjunga Sunrise from Gnathnag Valley - Sikkim.jpg",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "eagles-nest-bunker",
+   "name": "Eagle's Nest Bunker",
+   "area": "silk-route",
+   "near": "Nathang",
+   "kinds": [
+    "sunrise",
+    "snow"
+   ],
+   "see": "Sea of clouds, Kanchenjunga, Tibet and Bhutan peaks",
+   "about": "An old army bunker within 5 km of Nathang, with marks from the 1962 war. At sunrise it can stand above a sea of cloud, with Kanchenjunga and the peaks of Tibet and Bhutan round it.",
+   "tip": "Stay on the path. This is a border area.",
+   "months": [
+    10,
+    11,
+    12,
+    4,
+    5
+   ],
+   "best": "October to December, then April and May.",
+   "time": "Sunrise",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Within 5 km of Nathang",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Eagle's Nest Bunker, Nathang, Sikkim",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "tukla-valley",
+   "name": "Tukla Valley",
+   "area": "silk-route",
+   "near": "Kupup",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Open valley, red with flowers in season",
+   "about": "An open valley at about 12,500 feet, under high mountains, with a memorial to the Younghusband expedition of 1904. In flower season it turns red with rhododendrons.",
+   "tip": "About 15 km from Kupup.",
+   "months": [
+    4,
+    5,
+    10,
+    11
+   ],
+   "best": "April and May for flowers, October and November for clear skies.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 15 km from Kupup",
+   "height": "About 12,500 ft",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Tukla Valley, Kupup, Sikkim",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "kupup-lake",
+   "name": "Kupup Lake",
+   "area": "silk-route",
+   "near": "Kupup",
+   "kinds": [
+    "lake",
+    "snow"
+   ],
+   "see": "Lake shaped like an elephant from above",
+   "about": "A still, dark lake at about 4,000 metres. From the road above, its shape looks like an elephant.",
+   "tip": "There is a police check post at Kupup, so keep your permit ready.",
+   "months": [
+    10,
+    11,
+    4,
+    5,
+    6
+   ],
+   "best": "Mid-April to mid-June, then October and November.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 4,000 m",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Kupup Lake, Kupup, Sikkim",
+   "photo": "Elephant Lake, Sikkim.jpg",
+   "source": "https://trekinsikkim.in/article/zuluk-silk-route-guide"
+  },
+  {
+   "id": "memencho-lake",
+   "name": "Memencho Lake",
+   "area": "silk-route",
+   "near": "Kupup",
+   "kinds": [
+    "lake",
+    "trek",
+    "forest"
+   ],
+   "see": "Lake ringed by conifers",
+   "about": "A lake ringed by straight conifers, 4 km on foot down from the road near Kupup. It is loveliest just after fresh snow.",
+   "tip": "The way back is uphill in thin air. Keep half a day for it.",
+   "months": [
+    10,
+    11,
+    4,
+    5,
+    6
+   ],
+   "best": "Mid-April to mid-June, then October and November.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "4 km walk down",
+   "permit": true,
+   "permit_text": "You need a Silk Route permit, and only Indians can go.",
+   "map": "Memencho Lake, Kupup, Sikkim",
+   "source": "https://discoverwithdheeraj.com/east-sikkim-the-old-silk-route/"
+  },
+  {
+   "id": "singhik-view-point",
+   "name": "Singhik View Point",
+   "area": "north-sikkim",
+   "near": "Mangan",
+   "kinds": [
+    "snow",
+    "valley",
+    "forest"
+   ],
+   "see": "Kanchenjunga, Siniolchu, forest valley",
+   "about": "On the road north from Mangan, with Kanchenjunga and Siniolchu over a deep, wooded valley.",
+   "tip": "Stop here on the way to Lachung or Lachen, early in the day.",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "best": "October and November, then March to May.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "On the way to Lachung",
+   "permit": false,
+   "permit_text": "Ask before you go. This is close to the permit area.",
+   "map": "Singhik View Point, Mangan, Sikkim",
+   "source": "https://sikkimdarjeelingtourism.com/destination/singhik-view-point/"
+  },
+  {
+   "id": "yumthang-valley",
+   "name": "Yumthang Valley",
+   "area": "north-sikkim",
+   "near": "Lachung",
+   "kinds": [
+    "valley",
+    "snow"
+   ],
+   "see": "Flower valley, rhododendrons",
+   "about": "A flat green valley above Lachung, at about 3,600 metres. Rhododendrons and primulas cover it in April and May. There are hot springs close by.",
+   "tip": "Stay the night before in Lachung.",
+   "months": [
+    4,
+    5,
+    10,
+    11
+   ],
+   "best": "April and May for flowers, October and November for clear skies.",
+   "avoid": "December to March, when snow can close the valley, and June to September for landslides.",
+   "height": "About 3,600 m",
+   "permit": true,
+   "permit_text": "You need a North Sikkim permit. A registered operator arranges it.",
+   "map": "Yumthang Valley, Lachung, Sikkim",
+   "at": [
+    27.8268,
+    88.6959
+   ],
+   "photo": "Yumthang valley, Lachung Sikkim India 2012.jpg",
+   "source": "https://tripontrail.in/blog/north-sikkim-lachung-yumthang-zero-point-guide"
+  },
+  {
+   "id": "zero-point-yumesamdong",
+   "name": "Zero Point (Yumesamdong)",
+   "area": "north-sikkim",
+   "near": "Beyond Yumthang",
+   "kinds": [
+    "snow",
+    "road"
+   ],
+   "see": "Snowfields and peaks at the road end",
+   "about": "Where the civilian road ends, about two hours beyond Lachung at about 4,700 metres. There is snow for much of the year and peaks all round.",
+   "tip": "It is an extra trip, so agree the price with your driver before you leave.",
+   "months": [
+    10,
+    11,
+    4,
+    5
+   ],
+   "best": "October and November, then April and May.",
+   "avoid": "Mid-December to February, when it is often closed by snow, and June to September for landslides.",
+   "go": "About 2 hours from Lachung",
+   "height": "About 4,700 m",
+   "fee": "Extra cost",
+   "permit": true,
+   "permit_text": "You need a North Sikkim permit. A registered operator arranges it.",
+   "map": "Zero Point , Beyond Yumthang, Sikkim",
+   "photo": "Zero Point Sikkim - North Sikkim.jpg",
+   "source": "https://tripontrail.in/blog/north-sikkim-lachung-yumthang-zero-point-guide"
+  },
+  {
+   "id": "gurudongmar-lake",
+   "name": "Gurudongmar Lake",
+   "area": "north-sikkim",
+   "near": "Lachen",
+   "kinds": [
+    "lake",
+    "snow"
+   ],
+   "see": "One of the highest lakes, snow peaks",
+   "about": "One of the highest lakes in the world, at about 17,800 feet, and holy to Buddhists, Sikhs and Hindus. You go and come back in a day from Lachen, starting very early.",
+   "tip": "Indians only. The air is very thin. People with heart, lung or blood pressure problems should not go, and small children and pregnant women should ask a doctor first.",
+   "months": [
+    10,
+    11,
+    5
+   ],
+   "best": "October and November, and late May.",
+   "avoid": "December to February for snow, and June to September for landslides. The lake stays frozen from November to mid-May.",
+   "go": "Day trip from Lachen",
+   "height": "About 17,800 ft",
+   "permit": true,
+   "permit_text": "You need a North Sikkim permit. A registered operator arranges it. Only Indians can go to the lake.",
+   "map": "Gurudongmar Lake, Lachen, Sikkim",
+   "photo": "Gurudongmar lake.jpg",
+   "source": "https://www.gangtokian.com/sikkim-permit-guide"
+  },
+  {
+   "id": "pelling-skywalk",
+   "name": "Pelling Skywalk and Chenrezig statue",
+   "area": "west-sikkim",
+   "near": "Pelling",
+   "kinds": [
+    "snow",
+    "faith",
+    "town"
+   ],
+   "see": "Glass walkway, 137 ft statue, Kanchenjunga behind",
+   "about": "A glass walkway high above the forest leads to a statue of Chenrezig, 137 feet tall. Kanchenjunga stands behind it on a clear morning.",
+   "tip": "Go early. Timings and tickets change, and one guide says it closes in July and August.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "time": "Early morning",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 7,200 ft",
+   "fee": "About 9 am to 5 pm, Rs 20 to 100 (sites differ)",
+   "permit": false,
+   "map": "Pelling Skywalk and Chenrezig statue, Pelling, Sikkim",
+   "photo": "Sky Walk at Pelling, West Sikkim 09.jpg",
+   "source": "https://breeziah.com/attractions/pelling-skywalk"
+  },
+  {
+   "id": "upper-pelling-helipad",
+   "name": "Upper Pelling Helipad",
+   "area": "west-sikkim",
+   "near": "Upper Pelling",
+   "kinds": [
+    "sunrise",
+    "snow",
+    "sunset"
+   ],
+   "see": "All-round view of mountains and valleys",
+   "about": "An open field at the top of Pelling with nothing in the way. You can walk here from the hotels of Upper Pelling for sunrise or sunset.",
+   "tip": "Free and simple. Bring a warm jacket.",
+   "months": [
+    10,
+    11,
+    2,
+    3,
+    4,
+    5
+   ],
+   "best": "October and November, then February to May.",
+   "time": "Sunrise or sunset",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Walk from Upper Pelling hotels",
+   "permit": false,
+   "map": "Upper Pelling Helipad, Upper Pelling, Sikkim",
+   "source": "https://discoverwithdheeraj.com/pelling-travel-guide-offbeat-place-sikkim/"
+  },
+  {
+   "id": "rabdentse-ruins",
+   "name": "Rabdentse Ruins",
+   "area": "west-sikkim",
+   "near": "Near Pemayangtse",
+   "kinds": [
+    "snow",
+    "valley",
+    "forest"
+   ],
+   "see": "Old royal ruins, valley and Kanchenjunga",
+   "about": "What is left of the second capital of the old kingdom of Sikkim. A quiet forest path leads to the ruins, with the valley and Kanchenjunga beyond.",
+   "tip": "The walk is a little over 1 km each way. Join it with Pemayangtse.",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "best": "October and November, then March to May.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 3 km from Pelling, then a forest walk",
+   "fee": "About Rs 25 (sites differ)",
+   "permit": false,
+   "map": "Rabdentse Ruins, Near Pemayangtse, Sikkim",
+   "at": [
+    27.30111,
+    88.25389
+   ],
+   "photo": "Rabdentse Palace Ruins 03.jpg",
+   "source": "https://sikkimtourism.org/places-to-visit-in-pelling/"
+  },
+  {
+   "id": "pemayangtse-monastery",
+   "name": "Pemayangtse Monastery",
+   "area": "west-sikkim",
+   "near": "Pelling",
+   "kinds": [
+    "faith",
+    "snow"
+   ],
+   "see": "Wide mountain view",
+   "about": "One of the oldest and most important monasteries in Sikkim, about 2 km from Pelling, with a wide mountain view from the grounds.",
+   "tip": "Photos are usually not allowed inside. Ask first.",
+   "months": [
+    10,
+    11,
+    12,
+    3,
+    4,
+    5
+   ],
+   "best": "October to December, then March to May.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 2 km from Pelling",
+   "fee": "About Rs 20",
+   "permit": false,
+   "map": "Pemayangtse Monastery, Pelling, Sikkim",
+   "at": [
+    27.30444,
+    88.25278
+   ],
+   "photo": "Pemayangtse Monastery, Pelling, West Sikkim 05.jpg",
+   "source": "https://sikkimtourism.org/places-to-visit-in-pelling/"
+  },
+  {
+   "id": "sanga-choeling",
+   "name": "Sanga Choeling Monastery",
+   "area": "west-sikkim",
+   "near": "Above Pelling",
+   "kinds": [
+    "faith",
+    "valley",
+    "snow"
+   ],
+   "see": "Ridge and valley view",
+   "about": "An old monastery founded in 1697, on the ridge above Pelling, close to the skywalk. You see the valley on both sides.",
+   "tip": "There is a short climb at the end.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Short uphill walk",
+   "permit": false,
+   "map": "Sanga Choeling Monastery, Above Pelling, Sikkim",
+   "source": "https://sikkimtourism.org/places-to-visit-in-pelling/"
+  },
+  {
+   "id": "singshore-bridge",
+   "name": "Singshore Bridge",
+   "area": "west-sikkim",
+   "near": "Uttarey side",
+   "kinds": [
+    "valley"
+   ],
+   "see": "Deep green gorge from a high footbridge",
+   "about": "A footbridge high over a green gorge on the way to Uttarey, about 27 km from Pelling. Look down if you dare.",
+   "tip": "Not for people who fear heights.",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11
+   ],
+   "best": "March to May, then October and November.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 27 km from Pelling",
+   "fee": "6 am to 6 pm, free",
+   "permit": false,
+   "map": "Singshore Bridge, Uttarey side, Sikkim",
+   "photo": "Singshore Bridge, Pelling, Sikkim.jpg",
+   "source": "https://sikkimtourism.org/places-to-visit-in-pelling/"
+  },
+  {
+   "id": "khecheopalri-viewpoint",
+   "name": "Khecheopalri viewpoint trail",
+   "area": "west-sikkim",
+   "near": "Khecheopalri Lake",
+   "kinds": [
+    "lake",
+    "forest",
+    "faith",
+    "trek"
+   ],
+   "see": "Sacred lake from above",
+   "about": "A lake that is holy to both Buddhists and Hindus, with prayer flags along the path. A trail goes uphill to a point where you see the whole lake.",
+   "tip": "This is a place of prayer. Do not throw anything in the water.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "best": "October to May.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "24 to 27 km from Pelling",
+   "fee": "Free",
+   "permit": false,
+   "map": "Khecheopalri viewpoint trail, Khecheopalri Lake, Sikkim",
+   "photo": "Khechuperi lake.jpg",
+   "source": "https://sikkimtourism.org/places-to-visit-in-pelling/"
+  },
+  {
+   "id": "kaluk-ridge",
+   "name": "Kaluk ridge viewpoint",
+   "area": "west-sikkim",
+   "near": "Kaluk",
+   "kinds": [
+    "snow",
+    "sunrise"
+   ],
+   "see": "Open view of Kanchenjunga and nearby peaks",
+   "about": "An open ridge in West Sikkim, 3 km from Rinchenpong, with nothing between you and Kanchenjunga.",
+   "tip": "Quieter than Pelling.",
+   "months": [
+    10,
+    11,
+    3,
+    4
+   ],
+   "best": "October and November, then spring.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "About 3 km from Rinchenpong",
+   "permit": false,
+   "map": "Kaluk ridge viewpoint, Kaluk, Sikkim",
+   "source": "https://theinvincibleindia.in/rinchenpong-guide/"
+  },
+  {
+   "id": "rinchenpong",
+   "name": "Rinchenpong",
+   "area": "west-sikkim",
+   "near": "Rinchenpong",
+   "kinds": [
+    "snow",
+    "sunrise"
+   ],
+   "see": "Sunrise on Kanchenjunga, Kabru, Rathong and Pandim",
+   "about": "A calm village at about 1,700 metres. At dawn the light moves across Kabru, Rathong, Pandim and Kanchenjunga.",
+   "tip": "Choose a room that faces the mountains.",
+   "months": [
+    10,
+    11,
+    3,
+    4
+   ],
+   "best": "October and November, then spring.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 1,700 m",
+   "permit": false,
+   "map": "Rinchenpong, Rinchenpong, Sikkim",
+   "source": "https://theinvincibleindia.in/rinchenpong-guide/"
+  },
+  {
+   "id": "resum-monastery",
+   "name": "Resum Monastery",
+   "area": "west-sikkim",
+   "near": "Rinchenpong",
+   "kinds": [
+    "faith",
+    "snow",
+    "trek"
+   ],
+   "see": "Wide mountain view from the ridge",
+   "about": "A small monastery on the ridge above Rinchenpong. You walk up through the forest for a wide view of the mountains.",
+   "tip": "Ask your host for the path.",
+   "months": [
+    10,
+    11,
+    3,
+    4
+   ],
+   "best": "October and November, then spring.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Uphill walk",
+   "permit": false,
+   "map": "Resum Monastery, Rinchenpong, Sikkim",
+   "source": "https://theinvincibleindia.in/rinchenpong-guide/"
+  },
+  {
+   "id": "uttarey",
+   "name": "Uttarey",
+   "area": "west-sikkim",
+   "near": "Nepal border",
+   "kinds": [
+    "snow",
+    "valley",
+    "trek"
+   ],
+   "see": "Kanchenjunga range",
+   "about": "The last village on this side of West Sikkim, near the Nepal border, at about 6,600 feet. The Kanchenjunga range is in view, and several treks start from here.",
+   "tip": "Too far for a quick day trip from Pelling. Stay a night.",
+   "months": [
+    3,
+    4,
+    5,
+    10,
+    11,
+    12
+   ],
+   "best": "October to December, then March to May.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "6,600 ft",
+   "permit": false,
+   "map": "Uttarey, Nepal border, Sikkim",
+   "source": "https://homestayssikkim.com/west-sikkim-offbeat-places/"
+  },
+  {
+   "id": "samdruptse-hill",
+   "name": "Samdruptse Hill",
+   "area": "south-sikkim",
+   "near": "Namchi",
+   "kinds": [
+    "faith",
+    "snow",
+    "valley"
+   ],
+   "see": "Guru Padmasambhava statue, Kanchenjunga, Darjeeling and Kalimpong hills",
+   "about": "A giant statue of Guru Padmasambhava on a hill 6 km from Namchi. Kanchenjunga is behind it, and the hills of Darjeeling and Kalimpong are across the valley.",
+   "tip": "Go in the morning and see Char Dham after it.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "6 km from Namchi",
+   "height": "2,134 m",
+   "fee": "About 8 am to 5 pm, small fee",
+   "permit": false,
+   "map": "Samdruptse Hill, Namchi, Sikkim",
+   "photo": "Panoramic view of large statue of Guru Padmasambhava (Guru Rinpoche)m Namchi.jpg",
+   "source": "https://www.trawell.in/sikkim/namchi/places-to-visit-things-to-do"
+  },
+  {
+   "id": "char-dham-namchi",
+   "name": "Char Dham",
+   "area": "south-sikkim",
+   "near": "Namchi",
+   "kinds": [
+    "faith",
+    "snow"
+   ],
+   "see": "87 ft Shiva statue, Kanchenjunga, Darjeeling hills",
+   "about": "A large temple complex on Solophok hill, with an 87-foot statue of Shiva and copies of the four great Hindu pilgrim temples. Kanchenjunga and the Darjeeling hills show on a clear day.",
+   "tip": "You walk on stone without shoes, so go before it gets hot or very cold.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "fee": "About 8 am to 7 pm, about Rs 50",
+   "permit": false,
+   "map": "Char Dham , Namchi, Sikkim",
+   "photo": "Char Dham Namchi Sikkim.jpg",
+   "source": "https://easygocab.com/popular-routes/book-your-namchi-ravangla-sightseeing-cab"
+  },
+  {
+   "id": "sai-mandir-namchi",
+   "name": "Sai Mandir",
+   "area": "south-sikkim",
+   "near": "Assangthang, Namchi",
+   "kinds": [
+    "faith",
+    "snow"
+   ],
+   "see": "Wide view of Kanchenjunga",
+   "about": "A temple garden at Assangthang, 5 km from Namchi, with a wide view of Kanchenjunga.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "5 km from Namchi",
+   "permit": false,
+   "map": "Sai Mandir, Assangthang, Namchi, Sikkim",
+   "source": "https://www.trawell.in/sikkim/namchi/places-to-visit-things-to-do"
+  },
+  {
+   "id": "tarey-bhir",
+   "name": "Tarey Bhir",
+   "area": "south-sikkim",
+   "near": "Sadam",
+   "kinds": [
+    "valley",
+    "road"
+   ],
+   "see": "Ridge path over the Teesta and Rangeet, Kalimpong and Darjeeling",
+   "about": "A long path along a narrow ridge, 16 km from Namchi. The Teesta and the Rangeet are far below, and Kalimpong and Darjeeling are across the valley.",
+   "tip": "There are steep drops. Hold children by the hand and do not go in rain or strong wind.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "16 km from Namchi",
+   "permit": false,
+   "map": "Tarey Bhir, Sadam, Sikkim",
+   "source": "https://www.trawell.in/sikkim/namchi/places-to-visit-things-to-do"
+  },
+  {
+   "id": "tendong-hill",
+   "name": "Tendong Hill",
+   "area": "south-sikkim",
+   "near": "Damthang",
+   "kinds": [
+    "trek",
+    "forest",
+    "snow"
+   ],
+   "see": "Mountains and plains from a watchtower",
+   "about": "A forest walk from Damthang to a watchtower at 8,530 feet, with the mountains on one side and the plains on the other. The hill is holy to the Lepcha people.",
+   "tip": "Keep half a day, and take a local guide for the forest.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "11 km from Namchi, then a forest walk",
+   "height": "8,530 ft",
+   "permit": false,
+   "map": "Tendong Hill, Damthang, Sikkim",
+   "source": "https://www.trawell.in/sikkim/namchi/places-to-visit-things-to-do"
+  },
+  {
+   "id": "temi-tea-garden",
+   "name": "Temi Tea Garden",
+   "area": "south-sikkim",
+   "near": "Between Namchi and Ravangla",
+   "kinds": [
+    "tea",
+    "snow"
+   ],
+   "see": "Tea slopes with Kanchenjunga behind",
+   "about": "The best-known tea garden in Sikkim, between Namchi and Ravangla. The bushes roll down the hill, and Kanchenjunga stands behind on a clear day.",
+   "tip": "There is a shop at the garden for its own tea.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "permit": false,
+   "map": "Temi Tea Garden, Between Namchi and Ravangla, Sikkim",
+   "photo": "Temi Tea Garden Sikkim India October 2013.jpg",
+   "source": "https://easygocab.com/popular-routes/book-your-namchi-ravangla-sightseeing-cab"
+  },
+  {
+   "id": "buddha-park-ravangla",
+   "name": "Buddha Park",
+   "area": "south-sikkim",
+   "near": "Ravangla",
+   "kinds": [
+    "faith",
+    "snow"
+   ],
+   "see": "130 ft Buddha, Kanchenjunga, Pandim, Siniolchu",
+   "about": "A 130-foot Buddha in a quiet garden near Ravangla, with Kanchenjunga, Pandim and Siniolchu behind it on a clear day.",
+   "tip": "Weekday mornings are calmer.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "height": "About 7,000 ft (town)",
+   "fee": "About 9 am to 5 pm, about Rs 50",
+   "permit": false,
+   "map": "Buddha Park , Ravangla, Sikkim",
+   "photo": "Ravangla Buddha Park, Sikkim.jpg",
+   "source": "https://easygocab.com/popular-routes/book-your-namchi-ravangla-sightseeing-cab"
+  },
+  {
+   "id": "maenam-hill",
+   "name": "Maenam Hill",
+   "area": "south-sikkim",
+   "near": "Ravangla",
+   "kinds": [
+    "trek",
+    "forest",
+    "snow"
+   ],
+   "see": "Kanchenjunga and the plains from the top",
+   "about": "A full-day walk through forest from Ravangla. From the top you see Kanchenjunga on one side and the plains on the other.",
+   "tip": "Take a guide and start early.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "Full-day trek from Ravangla",
+   "permit": false,
+   "map": "Maenam Hill, Ravangla, Sikkim",
+   "source": "https://easygocab.com/popular-routes/book-your-namchi-ravangla-sightseeing-cab"
+  },
+  {
+   "id": "bhaleydhunga-ropeway",
+   "name": "Bhaleydhunga Ropeway",
+   "area": "south-sikkim",
+   "near": "Yangang",
+   "kinds": [
+    "snow",
+    "valley"
+   ],
+   "see": "Kanchenjunga and south Sikkim from a high ropeway",
+   "about": "A ropeway from Dhapper, near Yangang, that climbs 3.5 km up the mountain to about 3,500 metres. South Sikkim and Kanchenjunga open up as you rise.",
+   "tip": "Rides run from 8 am to 3 pm. Check on the day, because wind and cloud can stop it.",
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "best": "October to February has the clearest skies, and the mornings are cold. March and April are warmer and still good.",
+   "avoid": "June to September. Monsoon cloud hides the mountains, and heavy rain can bring landslides on the hill roads.",
+   "go": "From Dhapper, Yangang",
+   "height": "Up to 3,500 m",
+   "fee": "8 am to 3 pm, Rs 950 (2024 price)",
+   "permit": false,
+   "map": "Bhaleydhunga Ropeway, Yangang, Sikkim",
+   "source": "https://thesikkimtoday.com/travel-food/sikkims-longest-and-highest-ropeway-at-bhaleydhunga-now-operational/"
+  }
+ ]
+}

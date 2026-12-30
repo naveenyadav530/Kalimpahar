@@ -32,7 +32,7 @@ p{margin:0;text-wrap:pretty}a{color:inherit}ul,ol{margin:0;padding:0;list-style:
 .icon{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:0;border-radius:99px;background:transparent;color:inherit;font:600 16px Mukta,sans-serif;cursor:pointer}.icon:hover{background:#E7D7BA}
 .count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--sun);color:var(--deep);font-size:14px;line-height:1}
 .menu{display:none}
-@media(max-width:1100px){.menu{display:inline-flex}.nav{display:none;position:absolute;inset:100% 0 auto;background:var(--mist);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;flex-direction:column;gap:0;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 30px #1b274a26}.nav.on{display:flex}.nav a{font-size:20px;padding:13px 0;border-bottom:1px solid var(--line)}.head .wrap{min-height:64px;gap:4px}.brand{font-size:22px}.brand svg{width:38px;height:auto}.icon{padding:6px 10px}.icon .w{display:none}}
+@media(max-width:1240px){.menu{display:inline-flex}.nav{display:none;position:absolute;inset:100% 0 auto;background:var(--mist);border-bottom:1px solid var(--line);padding:8px var(--pad) 20px;flex-direction:column;gap:0;max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 30px #1b274a26}.nav.on{display:flex}.nav a{font-size:20px;padding:13px 0;border-bottom:1px solid var(--line)}.head .wrap{min-height:64px;gap:4px}.brand{font-size:22px}.brand svg{width:38px;height:auto}.icon{padding:6px 10px}.icon .w{display:none}}
 
 /* hero */
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#F6E3C1;min-height:min(860px,calc(100svh - 112px));display:flex;flex-direction:column}
@@ -161,6 +161,17 @@ select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:
 .bar p{font-size:16px;line-height:1.3}.bar .btn{min-height:44px;padding:8px 18px;font-size:16px;white-space:nowrap}.bar .x{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer}.bar .x:hover{background:#ffffff1f}.hasbar .foot{padding-bottom:104px}
 @media(max-width:480px){.bar{padding-left:16px;gap:8px}.bar p{font-size:15px}}
 
+/* viewpoints */
+.vps{padding-block:clamp(28px,3.4vw,48px) clamp(64px,8vw,116px)}.vf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-bottom:22px}.vf .ok{min-height:52px;align-items:center;font-weight:600;white-space:nowrap}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px clamp(18px,2.4vw,34px);margin-top:22px}.top+.vgrid{margin-top:0}
+.vpic{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--sand)}.vpic img,.vart{width:100%;height:100%;object-fit:cover}.vc .at{font-weight:600;color:#A9500A;font-size:15px;margin-top:14px}.vc h2,.vc h3{font-size:27px;margin:2px 0 6px}.vc h2 a,.vc h3 a{text-decoration:none}.vc h2 a:hover,.vc h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.vc p{color:var(--soft);font-size:16px;line-height:1.45}.vc .vt{color:var(--ink);font-weight:600;margin-top:6px}
+.vhero{margin:0}.vhero>img,.vhero>svg{width:100%;aspect-ratio:21/10;object-fit:cover;border-radius:20px;background:var(--sand)}.vhero figcaption{margin-top:8px}
+.vtext{max-width:62ch}.vtext h2{font-size:32px;margin:38px 0 10px}.vtext .big{font-size:clamp(20px,1.7vw,23px);line-height:1.5}.vtext .box{margin-top:22px}
+.vf select,.vf input[type=search]{height:54px}.vhero>svg{aspect-ratio:16/9}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:16px}.mon li{text-align:center;font-size:14px;padding:9px 0;border-radius:8px;background:#F0E2C6;color:#6A6F84}.mon .on{background:var(--ink);color:#fff;font-weight:600}.mon abbr{text-decoration:none}
+.vmap{display:grid;justify-items:start;gap:8px;padding-bottom:clamp(40px,5vw,64px)}.vmap iframe{width:100%;height:clamp(320px,42vw,480px);border:0;border-radius:20px;background:var(--sand)}
+@media(max-width:1000px){.vf{grid-template-columns:1fr 1fr}}@media(max-width:560px){.vf{gap:12px 10px}.vf select,.vf input[type=search]{padding-inline:10px;font-size:16px}.mon{grid-template-columns:repeat(6,minmax(0,1fr))}.vhero>img,.vhero>svg{aspect-ratio:4/3}}
+
 /* movement. The idea everywhere is the one in the logo: the sun comes up behind the hill. Turned off for people who ask their phone for less movement. */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
@@ -182,7 +193,7 @@ select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:
 .btn{transition:background .2s,color .2s,border-color .2s,transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s}
 .head{transition:box-shadow .3s}.head.stuck{box-shadow:0 8px 26px #1b274a1c}
 .count.bump{animation:bump .45s cubic-bezier(.3,1.4,.5,1)}
-@media(min-width:1101px){.nav a{border:0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 3px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.3,1)}.nav a:hover,.nav a[aria-current]{background-size:100% 3px}}
+@media(min-width:1241px){.nav a{border:0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 3px no-repeat;transition:background-size .3s cubic-bezier(.2,.8,.3,1)}.nav a:hover,.nav a[aria-current]{background-size:100% 3px}}
 /* the sun behind the packs */
 .cat{isolation:isolate}.cat::before,.card .pic::before,.item .show::before{content:"";position:absolute;z-index:-1;left:50%;border-radius:50%;aspect-ratio:1;background:var(--sun);translate:-50% 0;transition:transform .9s cubic-bezier(.2,.8,.25,1)}
 .cat::before{width:min(78%,300px);bottom:16%;transform:translateY(24%)}.cat-coffee::before{background:#FFC27F}

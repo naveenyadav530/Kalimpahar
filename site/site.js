@@ -148,6 +148,16 @@ const sf=$('#sf');if(sf){
     const x=$('#sDone');sf.hidden=true;x.hidden=false;x.focus();x.scrollIntoView({block:'center'})});
   $('#sAgain').addEventListener('click',()=>{$('#sDone').hidden=true;sf.hidden=false;($('#stays')||$('#stayview')).scrollIntoView()});
 }
+/* viewpoints: the filters also live in the address, so /viewpoints?month=1&area=gangtok can be sent to a friend or put under a post */
+const vf=$('#vf');if(vf){
+  const F={area:$('#vArea'),month:$('#vMonth'),kind:$('#vKind'),q:$('#vText')},free=$('#vFree'),cardsV=$$('#vg .vc'),q=new URLSearchParams(location.search);
+  for(const[k,e]of Object.entries(F)){const v=q.get(k);if(v&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===v)))e.value=v}free.checked=q.get('permit')==='no';
+  const run=push=>{let n=0;const a=F.area.value,t=F.q.value.trim().toLowerCase();
+    for(const c of cardsV){const d=c.dataset,ok=(!a||(a.startsWith('state:')?d.state===a.slice(6):d.area===a))&&(!F.month.value||d.months.split(' ').includes(F.month.value))&&(!F.kind.value||d.kinds.split(' ').includes(F.kind.value))&&(!t||t.split(/\s+/).every(w=>d.q.includes(w)))&&(!free.checked||!('permit'in d));c.hidden=!ok;n+=ok}
+    $('#vn').textContent=n+(n===1?' viewpoint':' viewpoints')+(F.month.value?', good in '+F.month.selectedOptions[0].textContent:'');$('#v0').hidden=n>0;$('#v0t').textContent=/^[6-9]$/.test(F.month.value)?'These are the monsoon months. Cloud hides most views, and rain can close hill roads. October is the next good month.':'Try another month or area.';
+    if(push){const u=new URLSearchParams(location.search);for(const[k,e]of Object.entries(F))e.value.trim()?u.set(k,e.value.trim()):u.delete(k);free.checked?u.set('permit','no'):u.delete('permit');try{history.replaceState(null,'',location.pathname+(u.size?'?'+u:''))}catch{}}};
+  vf.addEventListener('input',()=>run(true));D.addEventListener('click',e=>{if(e.target.closest('[data-vclear]')){vf.reset();run(true);F.area.focus()}});run(false)}
+D.addEventListener('click',e=>{const b=e.target.closest('[data-showmap]');if(!b)return;const m=b.closest('[data-map]'),f=el('iframe');f.src='https://www.google.com/maps?q='+m.dataset.map+'&z=12&output=embed';f.title='Google map';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;m.replaceChildren(f);f.focus()});
 paint();
 
 /* movement: things below the first screen arrive as you reach them, and the hills move slower than the page */
@@ -169,7 +179,7 @@ paint();
 })();
 
 /* the small bar at the bottom. It asks for the real count, stays closed once closed, and is left out where it would be in the way */
-(async()=>{const b=$('#bar');if(!b||/^\/(prebook|sample|reviews|privacy|stays?)\b/.test(location.pathname))return;try{if(sessionStorage.getItem('kp-bar'))return}catch{}
+(async()=>{const b=$('#bar');if(!b||/^\/(prebook|sample|reviews|privacy|stays?|viewpoints)\b/.test(location.pathname))return;try{if(sessionStorage.getItem('kp-bar'))return}catch{}
   let c=null;try{c=await kpSend('public_count',{})}catch{}
   $('#barText').textContent=K.barText(S,c);if(c?.what==='orders'){$('#barGo').textContent='See the shop';$('#barGo').href='/shop'}
   b.hidden=false;D.body.classList.add('hasbar');$('#barX').onclick=()=>{b.hidden=true;D.body.classList.remove('hasbar');try{sessionStorage.setItem('kp-bar','1')}catch{}}})();

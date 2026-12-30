@@ -35,7 +35,7 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 
 - `/plan` is made by `src/trip.js` from `src/trips.json`: places to stay, day plans, road hours, fares, permits and opening hours. It uses fixed rules and no AI, and the answers are in the address, so a plan can be shared as a link. When fares or road rules change, edit `src/trips.json`.
 - A plan is sent with `submit_trip()` in `supabase/25_trips_drivers.sql` and shows in the dashboard under Trips. Drivers are in the same section. Only the owner can read either table.
-- The website, a plan and the ready messages must never show the phone number or address of a homestay or driver. Guest and host, or guest and driver, reach each other through Kalimpahar.
+- Names of homestays and drivers may show. Their phone numbers must never be on the website or in a plan. The guest gets them only after the booking is confirmed, when the owner presses **Share details** in the dashboard (`share()` in `src/dash.js`). `shared_at` keeps when that was.
 - The commission rate of a driver is copied to a trip when the driver is chosen, so a later change does not touch old trips.
 
 ## Suppliers

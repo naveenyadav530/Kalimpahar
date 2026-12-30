@@ -31,6 +31,13 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 - The filters are in the address, for example `/viewpoints?month=1&area=gangtok`, so a post can link straight to them.
 - After a change, run `src/build.py` to make `site/kit.json` again.
 
+## Trip planner and drivers
+
+- `/plan` is made by `src/trip.js` from `src/trips.json`: places to stay, day plans, road hours, fares, permits and opening hours. It uses fixed rules and no AI, and the answers are in the address, so a plan can be shared as a link. When fares or road rules change, edit `src/trips.json`.
+- A plan is sent with `submit_trip()` in `supabase/25_trips_drivers.sql` and shows in the dashboard under Trips. Drivers are in the same section. Only the owner can read either table.
+- The website, a plan and the ready messages must never show the phone number or address of a homestay or driver. Guest and host, or guest and driver, reach each other through Kalimpahar.
+- The commission rate of a driver is copied to a trip when the driver is chosen, so a later change does not touch old trips.
+
 ## Suppliers
 
 - `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. Contacts, My suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.

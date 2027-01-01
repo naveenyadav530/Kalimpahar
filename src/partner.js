@@ -20,7 +20,7 @@ const real={
 
 /* ---------- joining and signing in ---------- */
 function door(kind='join',msg=''){
-  me=null;dirty=false;$('#who').innerHTML='';D.title='List your homestay | Kalimpahar';const j=kind==='join';
+  me=null;pics=[];tab='home';dirty=false;$('#who').innerHTML='';D.title='List your homestay | Kalimpahar';const j=kind==='join';
   main.innerHTML=h`<div class="door"><section class="say"><img src="/img/stays/gokul-farmstay-fields-hd.webp" alt=""><h1>List your homestay</h1><p class="lead">We bring guests from the plains to homestays in Darjeeling, Kalimpong and Sikkim.</p><ul class="deal"><li><h2>Free to join</h2><p>Add your photos, your price and your words. We check them and put your page on our website.</p></li><li><h2>Pay only after a guest stays</h2><p>The guest pays you directly. You pay us a commission on that bill. No guest, no charge.</p></li><li><h2>See every booking</h2><p>Your own page shows who is coming, when, and what you owe us.</p></li></ul></section>
   <section class="in"><div class="two" role="group" aria-label="Join or sign in"><button class="chip" type="button" data-door="join" aria-pressed="${j}">Join</button><button class="chip" type="button" data-door="in" aria-pressed="${!j}">Sign in</button></div>
   <form id="df" novalidate><h2>${j?'Make your account':'Welcome back'}</h2>${j?h`<label>Your name<input id="dName" autocomplete="name" maxlength="80"></label>`:''}<label>WhatsApp number<input id="dPhone" type="tel" inputmode="tel" autocomplete="${j?'tel':'username'}" maxlength="16" placeholder="10-digit number"></label><label>Password${j?h` <small class="opt">At least 8 letters or numbers.</small>`:''}<input id="dPass" type="password" autocomplete="${j?'new-password':'current-password'}" maxlength="72"></label><label class="ok"><input type="checkbox" id="dSee"><span>Show the password</span></label>${j?h`<div class="hp" aria-hidden="true"><label>Website<input id="dWeb" tabindex="-1" autocomplete="off"></label></div><label class="ok"><input type="checkbox" id="dOk"><span>Kalimpahar may keep these details and message me on WhatsApp about my homestay.</span></label>`:''}<p class="err" id="dErr" role="alert"${msg?'':raw(' hidden')}>${msg}</p><button class="btn sun">${j?'Make my account':'Sign in'}</button>${j?h`<p class="note"><a href="/privacy">How we look after your details</a></p>`:h`<p class="note">Forgot your password? <a href="${wa('Hello Kalimpahar, I need a new password for my homestay account.')}" target="_blank" rel="noopener">Message us on WhatsApp</a> from the same number, and we will send you a link.</p>`}</form></section></div>`.raw;
@@ -28,7 +28,7 @@ function door(kind='join',msg=''){
   $('#dSee').onchange=e=>$('#dPass').type=e.target.checked?'text':'password';
   $('#df').onsubmit=async e=>{e.preventDefault();const b=$('#df .btn'),t=b.textContent,p=phone($('#dPhone').value),w=$('#dPass').value,n=j?$('#dName').value.trim():'';$('#dErr').hidden=true;
     if(j&&n.length<2)return no('Write your name.','dName');if(!good(p))return no('Write your 10-digit mobile number.','dPhone');if(w.length<(j?8:1))return no(j?'The password needs at least 8 letters or numbers.':'Write your password.','dPass');if(j&&!$('#dOk').checked)return no('Tick the box so that we can message you.','dOk');
-    b.disabled=true;b.textContent='Please wait...';try{if(j)await api.join({name:n,phone:p,password:w,website:$('#dWeb').value});await api.enter(p,w);await open();if(j&&me)go('form')}catch(x){no(words(x));b.disabled=false;b.textContent=t}}}
+    b.disabled=true;b.textContent='Please wait...';try{if(j)await api.join({name:n,phone:p,password:w,website:$('#dWeb').value});await api.enter(p,w);await open()}catch(x){no(words(x));b.disabled=false;b.textContent=t}}}
 /* a link that Naveen sends. It signs the owner in once, and they choose a password */
 const JOIN=location.hash.match(/^#join=([\w-]{20,200})$/);if(JOIN)history.replaceState(null,'',location.pathname);
 async function invited(){
@@ -42,8 +42,13 @@ function newPass(p){
 async function open(){me=await api.rpc('owner_home');if(!me){await api.out();return door('in','This account is switched off. Message us on WhatsApp if that is a mistake.')}for(const b of me.bookings)for(const k of['bill','commission','commission_pct','price_pp'])if(b[k]!=null)b[k]=Number(b[k]);go(tab)}
 
 /* ---------- inside ---------- */
-function go(t){tab=t;clearTimeout(timer);$('#who').innerHTML=h`<b>${me.name}</b><button class="linkb" type="button" data-do="out">Sign out</button>`.raw;D.title=(t==='home'?'My homestay':'My details')+' | Kalimpahar';
-  main.innerHTML=h`<div class="wrap desk"><h1>${me.stay?.name||me.form.name||'Namaste, '+me.name.split(' ')[0]}</h1><div class="tabs" role="group" aria-label="Choose a page"><button class="chip" type="button" data-tab="home" aria-pressed="${t==='home'}">Dashboard</button><button class="chip" type="button" data-tab="form" aria-pressed="${t==='form'}">My homestay’s details</button></div><div id="in">${t==='home'?home():form()}</div></div>`.raw;
+/* the owner's name at the top. Their first homestay photo is their picture, or the first letter of their name until there is one */
+const face=()=>{const u=pics[0]?.show||(me.form.photos||[])[0];return u?h`<img class="face" src="${u}" alt="">`:h`<span class="face" aria-hidden="true">${me.name.trim()[0].toUpperCase()}</span>`};
+function who(){$('#who').innerHTML=h`<button class="acct" type="button" data-do="menu" aria-expanded="false" aria-controls="menu" aria-label="Your account, ${me.name}">${face()}<b>${me.name.trim().split(" ")[0]}</b><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div class="amenu" id="menu" hidden><div class="mine">${face()}<div><b>${me.name}</b><span>${me.stay?.name||me.form.name||me.phone}</span></div></div><button type="button" data-tab="home"${tab==='home'?raw(' aria-current="page"'):''}>Dashboard</button><button type="button" data-tab="form"${tab==='form'?raw(' aria-current="page"'):''}>Edit homestay details</button>${me.stay?.shown?h`<a href="/stay/${me.stay.id}" target="_blank" rel="noopener">See my page</a>`:''}<button type="button" data-do="out">Sign out</button></div>`.raw}
+const menu=on=>{const m=$('#menu');if(!m)return;m.hidden=!on;$('.acct').setAttribute('aria-expanded',on)};
+function go(t){tab=t;clearTimeout(timer);who();D.title=(t==='home'?'My homestay':'My details')+' | Kalimpahar';
+  main.innerHTML=h`<div class="wrap desk ${t==='form'?'edit':''}">${t==='form'?h`<button class="back" type="button" data-tab="home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Dashboard</button><h1>My homestay’s details</h1>`:h`<h1>${me.stay?.name||me.form.name||'Namaste, '+me.name.split(' ')[0]}</h1>`}<div id="in">${t==='home'?home():form()}</div></div>`.raw;
   if(t==='form')wire();scrollTo({top:0,behavior:'instant'})}
 function state(){
   const s=me.stay,b=(t,l)=>h`<button class="btn sun" type="button" data-tab="form">${l}</button>`,box=(t,p,a,c='')=>h`<section class="state ${c}"><div><h2>${t}</h2>${p}</div>${a||''}</section>`;
@@ -127,7 +132,7 @@ const note=t=>{const e=$('#psave');if(e)e.textContent=t},oops=t=>{const e=$('#pE
 /* saves go one after another, so an older one can never land on top of a newer one */
 function put(send){clearTimeout(timer);const agree=!!$('#pAgree')?.checked,was=read();dirty=false;note('Saving...');
   const run=line.then(()=>api.rpc('owner_save',{p:was,p_send:send,p_agree:agree}));line=run.catch(()=>{});
-  return run.then(r=>{for(const b of r.bookings)for(const k of['bill','commission','commission_pct','price_pp'])if(b[k]!=null)b[k]=Number(b[k]);me=r;note(dirty?'':'Saved.');return r},e=>{dirty=true;note('Not saved yet.');throw e})}
+  return run.then(r=>{for(const b of r.bookings)for(const k of['bill','commission','commission_pct','price_pp'])if(b[k]!=null)b[k]=Number(b[k]);me=r;note(dirty?'':'Saved.');if($('#menu')?.hidden)who();return r},e=>{dirty=true;note('Not saved yet.');throw e})}
 const touch=()=>{dirty=true;oops('');note('');clearTimeout(timer);timer=setTimeout(()=>{if(!busy)put(false).catch(e=>oops(words(e)))},2500)};
 const shrink=async f=>{const b=await createImageBitmap(f),k=Math.min(1,1800/Math.max(b.width,b.height)),c=D.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);const as=(t,q)=>new Promise(r=>c.toBlob(r,t,q));let o=await as('image/webp',.82);if(o?.type!=='image/webp')o=await as('image/jpeg',.84);return o};
 function wire(){
@@ -140,7 +145,8 @@ function wire(){
     busy--;if($('#pmsg')){m.textContent=why||(pics.length<3?`${many(pics.length,'photo')}. Add ${3-pics.length} more.`:many(pics.length,'photo')+' added.');touch()}};
   $('#ppfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('#pp');m.textContent='Adding it...';busy++;try{if(f.type==='application/pdf'&&f.size>5e6)throw Error('That PDF is over 5 MB. Take a photo of it instead.');paper=await api.put('home-papers',f.type==='application/pdf'?f:await shrink(f));m.textContent='Added.';busy--;touch()}catch(x){busy--;m.textContent=/decode|source image/i.test(x.message)?'That file could not be opened. Try a photo.':words(x)}}}
 const safe=()=>!dirty||!$('#pf')?Promise.resolve():put(false);
-D.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;
+D.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu')&&!$('#menu').hidden){menu(false);$('.acct').focus()}});
+D.addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.dataset.do==='menu')return menu($('#menu').hidden);if($('#menu')&&!$('#menu').hidden&&(b||!e.target.closest('#menu')))menu(false);if(!b)return;const q=b.dataset;
   if(q.door)return door(q.door);
   if(q.tab){if(q.tab===tab&&tab==='form')return;if(busy)return say('Wait until the photos are added.');try{await safe()}catch(x){return oops(words(x))}return go(q.tab)}
   if(q.del!==undefined){pics.splice(+q.del,1);show();live();return touch()}

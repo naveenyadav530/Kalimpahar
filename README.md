@@ -46,7 +46,7 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 - `RULES` and `duty()` in `src/dash.js` say the same rules in plain words. Change both together.
 - Pema (Instagram) and Asha (growth) use Claude, from two scheduled tasks. What they may read and write is in `supabase/31_homestay_agents.sql`. Both see only homestays that are on the website, and never one with "test" in its name.
 - The setting `shop_on` brings back the tea and coffee pages and checks. Nothing of the shop was deleted.
-- `known_homes` is the private list of homestays to call, under Contacts. An owner who joins with the same number moves to Joined by themselves. Never put this list in the repository.
+- `known_homes` is the private list of homestays to call, under Contacts. An owner who joins with the same number moves to Joined by themselves. Never put this list in the repository. Each homestay is one line: `phone` is its first number and `others` the rest. `website` is its own website, and `site_ok` is false when that address does not work any more. Homestays with the same name in different villages stay apart.
 
 ## Suppliers (tea and coffee)
 

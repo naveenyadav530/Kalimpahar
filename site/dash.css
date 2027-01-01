@@ -234,3 +234,8 @@ body:before{display:none}body.in{background:#0b0c0f}
  .kpis{gap:10px}.kh{padding:10px 12px;font-size:14px;line-height:1.25;min-height:44px}.kb{padding:13px 11px 12px}.kb>b{font-size:24px}.tr{font-size:13px}.tr2{font-size:14px;margin-top:8px}.o2,.o3,.ol,.ms{gap:14px}.ms{grid-template-columns:minmax(0,1fr)}.tk{gap:4px}
  .donut,.ov .donut{grid-template-columns:minmax(0,1fr);justify-items:center}.seg.mini3{display:inline-flex;overflow:visible}.chatc{padding:0}.chatc .ch{padding:13px 16px}#chat{height:430px}.log{padding:16px}.asks{padding-inline:16px}#askForm{margin:12px 16px 16px}#askForm input{font-size:16px}
 }
+
+/* homestay owners */
+.seg [aria-pressed=true] .need{color:inherit}
+.own{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) auto}.own .acts{max-width:330px;justify-content:flex-end}.chk{margin:0}.chk div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 18px;padding:10px 0;border-top:1px solid var(--line)}.chk dt{color:var(--soft)}.chk dd{margin:0;overflow-wrap:anywhere}.chk small{display:block;color:var(--soft);margin-top:2px}.pic1 a{display:block}
+@media(max-width:900px){.own{grid-template-columns:1fr}.own .acts{justify-content:flex-start;max-width:none}}@media(max-width:560px){.chk div{grid-template-columns:1fr}}

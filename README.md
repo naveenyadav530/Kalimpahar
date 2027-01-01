@@ -42,6 +42,13 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 
 - `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. Contacts, My suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.
 
+## Homestay owners
+
+- `/partner` (`src/partner.*`) is where an owner joins with a mobile number and password, fills in their homestay and sees their bookings. It has its own sign-in, apart from the dashboard.
+- An owner can read no table. They use only `owner_home()` and `owner_save()` in `supabase/27_homestay_owners.sql`. Nothing reaches the website until `owner_approve()` is called from the dashboard, under Stays, Owners.
+- `supabase/functions/homestay` makes the accounts and the one-time password links. Each number gets a made-up address at homestays.kalimpahar.com, and nothing is ever emailed to it.
+- Bookings show only after the number is checked. Certificates are in the private bucket `home-papers`.
+
 ## The Instagram agent
 
 - Claude plans, writes and improves the posts once a day, from a scheduled task. It works only through three database functions: `ig_brief`, `ig_agent_save` and `ig_agent_finish`.

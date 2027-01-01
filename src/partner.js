@@ -75,11 +75,12 @@ const filled=()=>{const f=me.form||{};return!!(f.name&&f.place&&f.price_pp&&f.ro
 function state(){
   const n=steps().filter(x=>x[1]).length,go=l=>h`<button class="btn sun" type="button" data-tab="form">${l}</button>`;
   if(me.state==='fix')return h`<section class="card1 lead1"><div><h2>Please change something</h2><p class="say2">${me.reply}</p>${go('Change my details')}</div></section>`;
+  if(me.stay?.status==='paused')return h`<section class="card1 ready1"><p><b>Your homestay is not on our website now.</b> Guests cannot see it. Your bookings stay as they are.</p><button class="btn line" type="button" data-tab="chat">Message us</button></section>`;
   if(me.state!=='new'||me.stay)return'';
   if(filled())return h`<section class="card1 ready1"><p><b>Your details are ready.</b> Send them to us so that we can check them.</p>${go('Check and send')}</section>`;
   return h`<section class="card1 lead1"><div><h2>Tell us about your homestay</h2><p>It is mostly taps. Stop when you like, and your answers stay here.</p>${go(n?'Continue':'Start')}</div><div>${segs(n,7)}<p class="of"><b>${n}</b> of 7 ready</p>${tick()}</div></section>`}
 function where1(){const s=me.stay,c=(k,l)=>h`<span class="now1 ${k}"><i class="dot"></i>${l}</span>`;
-  if(me.state==='sent')return c('wait','We are checking your details');if(!s)return'';
+  if(me.state==='sent')return c('wait','We are checking your details');if(!s)return'';if(s.status==='paused')return c('rest','Not on the website now');
   if(!s.shown)return c('wait','Getting your page ready');
   return me.changed?h`<button class="now1 wait" type="button" data-tab="form"><i class="dot"></i>Changes not sent</button>`:h`<a class="now1 on" href="/stay/${s.id}" target="_blank" rel="noopener"><i class="dot"></i>Live on our website</a>`}
 

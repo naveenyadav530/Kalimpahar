@@ -27,6 +27,7 @@ async function photos(views){
   const line=[...want];await Promise.all([1,2,3].map(async()=>{while(line.length&&Date.now()<end)await one(line.shift())}));
   console.log(`Viewpoint photos: ${n} of ${want.length}.`+(no.length?' Without: '+no.join(', '):''))}
 
+fs.rmSync(to,{recursive:true,force:true}); // start clean, so that an inactive homestay never stays behind from an older build
 const d=await data(),kit=JSON.parse(fs.readFileSync(from+'/kit.json','utf8'));
 if(kit.views)try{await photos(kit.views)}catch(e){console.log('No viewpoint photos this time: '+e.message)}
 const pages=globalThis.KP.site(kit,d.products,d.settings,d.prints,new Date().toISOString(),d.stays||[],d.stay_prints||{},d.reviews||[],d.notes||[]);

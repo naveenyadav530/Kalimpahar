@@ -17,6 +17,8 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 | `site/` | Ready files made from `src/`, copied online as they are |
 | `supabase/` | Database changes in the order they were applied |
 
+To make the picture of the staff again after a change in `src/scene.source.js`: `npm i three@0.188 esbuild`, then `npx esbuild src/scene.source.js --bundle --minify --format=iife --outfile=site/scene.js`.
+
 ## Where it is published
 
 - kalimpahar.com runs on Cloudflare, which builds this repository on every push to `master`, with `node build.mjs`.
@@ -38,14 +40,22 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 - Names of homestays and drivers may show. Their phone numbers must never be on the website or in a plan. The guest gets them only after the booking is confirmed, when the owner presses **Share details** in the dashboard (`share()` in `src/dash.js`). `shared_at` keeps when that was.
 - The commission rate of a driver is copied to a trip when the driver is chosen, so a later change does not touch old trips.
 
-## Suppliers
+## The AI workers
 
-- `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. Contacts, My suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.
+- Six workers follow fixed rules inside the database: `run_staff()` in `supabase/30_homestay_workers.sql`, five times a day. They look after the homestays, the dates, the bookings, the guests, the commission and the website. They only make tasks for Naveen and never message anyone.
+- `RULES` and `duty()` in `src/dash.js` say the same rules in plain words. Change both together.
+- Pema (Instagram) and Asha (growth) use Claude, from two scheduled tasks. What they may read and write is in `supabase/31_homestay_agents.sql`. Both see only homestays that are on the website, and never one with "test" in its name.
+- The setting `shop_on` brings back the tea and coffee pages and checks. Nothing of the shop was deleted.
+- `known_homes` is the private list of homestays to call, under Contacts. An owner who joins with the same number moves to Joined by themselves. Never put this list in the repository.
+
+## Suppliers (tea and coffee)
+
+- `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. The page Suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.
 
 ## Homestay owners
 
 - `/partner` (`src/partner.*`) is where an owner joins with a mobile number and password, fills in their homestay and sees their bookings. It has its own sign-in, apart from the dashboard.
-- An owner can read no table. They use only `owner_home()` and `owner_save()` in `supabase/27_homestay_owners.sql`. Nothing reaches the website until `owner_approve()` is called from the dashboard, under Stays, Owners.
+- An owner can read no table. They use only `owner_home()` and `owner_save()` in `supabase/27_homestay_owners.sql`. Nothing reaches the website until Naveen approves it in the dashboard, under Homestays, Owners (`owner_accept()`).
 - `supabase/functions/homestay` makes the accounts and the one-time password links. Each number gets a made-up address at homestays.kalimpahar.com, and nothing is ever emailed to it.
 - Owners do nothing to check their number. Naveen is asked if he has talked to them when he approves, and bookings show only after that. Certificates are in the private bucket `home-papers`.
 
@@ -56,13 +66,14 @@ The website, dashboard and database of Kalimpahar: viewpoints, homestays and tri
 - `supabase/functions/team` makes the one-time sign-in link for someone in the team, and takes their sign-in away. Only the owner can call it. A helper can read no table: `helper_home()` in `supabase/16_team_access.sql` gives them their tasks and the chats, and nothing about money.
 - Common comments get a fixed answer from `ig_answers`. Claude answers the rest at its next check, and complaints go to the owner. Under a homestay post there are no fixed answers except a thank you: the question goes to the owner.
 - A post can invite up to 3 collaborators. Instagram asks each of them first. A post the owner made himself is never changed by the agent. The message menu uses the WhatsApp words in `wa_replies`.
+- Instagram cannot use the website's photo files, so the open dashboard makes an upright JPG of each homestay's best photos once (`igFill()` in `src/dash.js`) and lists them in `ig_files`. A post that names an inactive homestay waits.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
 - `site/ig` holds the backgrounds and fonts the pictures are made from.
 
 ## The growth agent
 
-- Claude runs it once a day from a scheduled task. It works only through `growth_brief`, `growth_note` and `growth_finish` in `supabase/18_reviews_journal_growth.sql`.
-- It writes the journal (`notes`), checks reviews, finds reviews on Instagram and leaves small tasks. It cannot message anyone or change prices, products or settings.
+- Claude runs it once a day from a scheduled task. It works only through `growth_brief`, `growth_note` and `growth_finish` in `supabase/31_homestay_agents.sql`.
+- It writes travel guides in the journal (`notes`) from the homestays and viewpoints, at most two a week, and leaves one to three small tasks. It cannot message anyone or change homestays, prices or settings.
 - A review shows only when the person said yes.
 
 ## Keep it safe

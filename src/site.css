@@ -190,7 +190,6 @@ select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:
 @media print{.head,.foot,.banner,.tform,.askband,.tdays .acts,.skip{display:none!important}.tsum{background:#fff;color:#000}.tsum .note,.tsum .spec small{color:#333}.tday{position:static}.tdays>li{break-inside:avoid;padding-block:14px}body{background:#fff}}
 
 /* the shopping list belongs to the shop only */
-body:not(:has(main .shelf,main .item)) .head [data-list]{display:none}
 
 /* movement. The idea everywhere is the one in the logo: the sun comes up behind the hill. Turned off for people who ask their phone for less movement. */
 @view-transition{navigation:auto}

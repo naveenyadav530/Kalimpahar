@@ -4,22 +4,22 @@
 /* set light or dark before anything is drawn, so the page never flashes */
 window.kpTheme=function(v){var r=document.documentElement,s='light';try{if(v)localStorage.setItem('kp-theme',v);s=localStorage.getItem('kp-theme')||s}catch(e){s=v||r.dataset.choice||s}var d=s==='dark'||s==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.choice=s;r.dataset.theme=d?'dark':'light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content='#0b0c0f';return d};kpTheme();
 </script>
-<link rel="icon" type="image/png" href="/img/icon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2346525E'/%3E%3Cg transform='translate(20 21) scale(.8) translate(-9.500 -.5)'%3E%3Cpath d='M24 15V82L60 41 95 83' fill='none' stroke='%23F1F8FB' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='91' cy='20' r='12.500' fill='%23FFD02E'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f5f7;--ink:#121417;--soft:#5b616b;--brand:#1f6fb2;--onbrand:#fff;--track:#dfe3e9;--hill:#14161a;--field:#c3c8d1}
 :root[data-theme=dark]{--bg:#14161a;--ink:#f3f4f6;--soft:#a6acb6;--brand:#6db7e8;--onbrand:#08131f;--track:#2b2f37;--hill:#f3f4f6;--field:#464c57}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
 #boot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:var(--bg);text-align:center;transition:opacity .25s;overflow:auto}#boot.off{opacity:0;pointer-events:none}#boot[hidden]{display:none}
 #boot>div{max-width:440px}#boot h1{font:600 25px/1.25 Figtree,system-ui,sans-serif;margin:26px 0 8px;letter-spacing:-.01em;text-wrap:balance}#boot p{margin:0;color:var(--soft)}
-#boot svg{display:block;margin:auto}#boot .sun{animation:rise 2.6s cubic-bezier(.4,0,.3,1) infinite}#boot .ln{stroke-dasharray:46;animation:draw 2.6s ease-in-out infinite}
-@keyframes rise{0%{transform:translateY(46px)}45%,70%{transform:none}100%{transform:translateY(46px)}}@keyframes draw{0%,12%{stroke-dashoffset:46}50%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-46}}
+#boot svg{display:block;margin:auto}#boot .sun{animation:rise 2.6s cubic-bezier(.4,0,.3,1) infinite}
+@keyframes rise{0%{transform:translateY(46px)}45%,70%{transform:none}100%{transform:translateY(46px)}}
 #boot .run{height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin:24px auto 0;width:220px}#boot .run i{display:block;height:100%;width:6%;border-radius:3px;background:var(--brand);transition:width .35s}
 #boot .pic{width:76px;height:76px;border-radius:50%;margin:auto;display:grid;place-items:center;background:var(--track)}#boot .b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}#boot button,#boot .b a{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:46px;padding:11px 20px;border-radius:10px;border:1px solid var(--field);background:none;color:var(--ink);cursor:pointer;text-decoration:none;box-sizing:border-box}#boot .b :first-child{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}#boot details{margin-top:22px;color:var(--soft);font-size:15px;overflow-wrap:anywhere}#boot summary{cursor:pointer;min-height:44px;line-height:44px}
-@media(prefers-reduced-motion:reduce){#boot .sun,#boot .ln{animation:none;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#boot .sun{animation:none}}
 </style>
 <link rel="stylesheet" href="/dash.css"></head>
 <body>
-<div id="boot" role="status"><div><svg width="136" height="102" viewBox="0 0 120 90" aria-hidden="true"><defs><clipPath id="sky"><path d="M0-10H120V82H116V52L98 32 89 40 63 8H57L31 40 22 32 4 52V82H0Z"/></clipPath></defs><g clip-path="url(#sky)"><circle class="sun" cx="92" cy="17" r="12" fill="#2b83c6"/></g><path d="M57 8 31 40 22 32 4 52V82C22 75 42 77 57 88ZM63 8 89 40 98 32 116 52V82C98 75 78 77 63 88Z" fill="var(--hill)"/><path class="ln" d="M13 60C27 55 41 57 50 63M13 70C27 65 41 67 50 73M107 60C93 55 79 57 70 63M107 70C93 65 79 67 70 73" fill="none" stroke="var(--bg)" stroke-width="3.400" stroke-linecap="round"/></svg><h1>Preparing your dashboard</h1><p id="bootMsg">Please wait a moment.</p><div class="run"><i id="bootBar"></i></div></div></div>
+<div id="boot" role="status"><div><svg width="112" height="108" viewBox="12 4 95 91" aria-hidden="true"><circle class="sun" cx="91" cy="20" r="12.5" fill="#FFD02E"/><path d="M24 15V82L60 41 95 83" fill="none" stroke="var(--hill)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Preparing your dashboard</h1><p id="bootMsg">Please wait a moment.</p><div class="run"><i id="bootBar"></i></div></div></div>
 <aside id="rail" hidden></aside>
 <header id="bar" hidden></header>
 <main id="main" tabindex="-1"></main>

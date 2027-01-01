@@ -668,7 +668,7 @@ let RW=innerWidth;addEventListener('resize',()=>{if((tab==='growth'||tab==='toda
 for(const ev of['pointerover','focusin','click'])D.addEventListener(ev,e=>{const t=e.target.closest?.('.hit');$$('.tip').forEach(x=>x.hidden=true);if(t){const p=$('.tip',t.closest('.chart'));p.textContent=t.dataset.tip;p.style.left=Math.min(90,Math.max(10,t.dataset.x))+'%';p.hidden=false}});
 
 /* ---------- drawing ---------- */
-const MARK='<svg aria-hidden="true" width="34" height="26" viewBox="0 0 120 90"><circle cx="98" cy="16" r="10" fill="#f4b02e"/><path d="M57 8 31 40 22 32 4 52V82C22 75 42 77 57 88ZM63 8 89 40 98 32 116 52V82C98 75 78 77 63 88Z" fill="currentColor"/></svg>';
+const MARK='<svg aria-hidden="true" width="32" height="31" viewBox="15 6 89 86"><path d="M24 15V82L60 41 95 83" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="20" r="12.5" fill="#FFD02E"/></svg>';
 const NAME=raw(MARK+'<span>Kalimpahar<sup>™</sup></span>'); // ™ until the mark is registered, never ®
 /* ---------- the screen for someone in the team. The database sends them only this, so there is no money here to hide ---------- */
 const PEEK='This is only a preview, so the buttons do nothing.',hNum=p=>'+'+p.replace(/^91(\d{5})(\d{5})$/,'91 $1 $2');

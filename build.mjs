@@ -11,7 +11,7 @@ async function data(){
   throw Error('Could not read the products from Supabase: '+last)}
 
 /* Viewpoint photos. src/views.json names a file on Wikimedia Commons. Here we ask Commons who took it and under which licence, keep only free ones, and copy the photo to our own site.
-   Anything that goes wrong only means a drawing instead of a photo. It never stops the website from being published. */
+   Anything that goes wrong only means a photo from close by, with its name, instead of its own. It never stops the website from being published. */
 const FREE=/^(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd\b|attribution$)/i,UA={'User-Agent':'Kalimpahar website build (https://kalimpahar.com)'};
 const plain=h=>String(h||'').replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&(quot|#0?39|lt|gt|nbsp);/g,m=>({'&quot;':'"','&lt;':'','&gt;':'','&nbsp;':' '}[m]||"'")).replace(/\s+/g,' ').trim().slice(0,90);
 async function photos(views){

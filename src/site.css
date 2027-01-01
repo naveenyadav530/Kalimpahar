@@ -164,7 +164,7 @@ select,textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:
 /* viewpoints */
 .vps{padding-block:clamp(28px,3.4vw,48px) clamp(64px,8vw,116px)}.vf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-bottom:22px}.vf .ok{min-height:52px;align-items:center;font-weight:600;white-space:nowrap}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px clamp(18px,2.4vw,34px);margin-top:22px}.top+.vgrid{margin-top:0}
-.vpic{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--sand)}.vpic img,.vart{width:100%;height:100%;object-fit:cover}.vc .at{font-weight:600;color:#5B6B78;font-size:15px;margin-top:14px}.vc h2,.vc h3{font-size:27px;margin:2px 0 6px}.vc h2 a,.vc h3 a{text-decoration:none}.vc h2 a:hover,.vc h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.vc p{color:var(--soft);font-size:16px;line-height:1.45}.vc .vt{color:var(--ink);font-weight:600;margin-top:6px}
+.vpic{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--sand)}.vpic img{width:100%;height:100%;object-fit:cover}.vc .at{font-weight:600;color:#5B6B78;font-size:15px;margin-top:14px}.vc h2,.vc h3{font-size:27px;margin:2px 0 6px}.vc h2 a,.vc h3 a{text-decoration:none}.vc h2 a:hover,.vc h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.vc p{color:var(--soft);font-size:16px;line-height:1.45}.vc .vt{color:var(--ink);font-weight:600;margin-top:6px}
 .vhero{margin:0}.vhero>img,.vhero>svg{width:100%;aspect-ratio:21/10;object-fit:cover;border-radius:20px;background:var(--sand)}.vhero figcaption{margin-top:8px}
 .vtext{max-width:62ch}.vtext h2{font-size:32px;margin:38px 0 10px}.vtext .big{font-size:clamp(20px,1.7vw,23px);line-height:1.5}.vtext .box{margin-top:22px}
 .vf select,.vf input[type=search]{height:54px}.vhero>svg{aspect-ratio:16/9}
@@ -233,4 +233,14 @@ body:not(:has(main .shelf,main .item)) .head [data-list]{display:none}
 .brand{flex:none}.head .icon{flex:none}@media(max-width:350px){.brand{font-size:19px;gap:7px}.brand svg{width:32px}}
 h1,h2,h3{overflow-wrap:break-word}@media(max-width:360px){.pbr{grid-template-columns:44px minmax(0,1fr) auto}.pbr h3{font-size:16px}.pbr .qty button{width:38px}}
 input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}input::-webkit-date-and-time-value{text-align:left}
+/* real photos. The words sit on a soft pale wash, and the trekker stays clear of them */
+.hero.trip{background:#DCEBF5;min-height:min(780px,calc(100svh - 74px))}.hero.trip .sky{display:block;background:none}.hero.trip .sky img{position:absolute;inset:-2% 0 auto;width:100%;height:106%;max-width:none;object-fit:cover;object-position:50% 62%;animation:arrive 1.8s cubic-bezier(.16,.8,.3,1) both}
+.hero.trip::before{-webkit-mask-image:none;mask-image:none;background:linear-gradient(95deg,#EFF8FCf2 0,#EFF8FCd9 28%,#EFF8FC66 46%,#EFF8FC00 58%)}
+@keyframes arrive{from{opacity:0;scale:1.06}}
+.banner img.mid{object-position:50% 58%}.banner img.top{object-position:100% 0}.banner:not(.plain) h1{max-width:12ch}.banner.plain{background:var(--sand)}.banner.plain::before{display:none}
+.banner::before{background:linear-gradient(90deg,#EFF8FCf5,#EFF8FCd9 42%,#EFF8FC00 74%)}
+.lent{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:99px;background:#2E3842cc;color:#fff;font-size:14px;line-height:1.5}
+@media(min-width:821px){.banner:not(.plain) .wrap{min-height:400px;display:flex;flex-direction:column;justify-content:center}}
+@media(max-width:820px){.hero.trip{min-height:min(840px,calc(100svh - 66px))}.hero.trip .txt{padding-block:clamp(34px,6vh,64px) 400px}.hero.trip .sky img{inset:0;height:100%;object-position:50% 100%}.hero.trip::before{background:linear-gradient(#EFF8FCf2 0,#EFF8FCcc 34%,#EFF8FC00 56%)}
+ .banner:not(.plain){background:#EFF8FC}.banner:not(.plain) .wrap{padding-bottom:290px}.banner:not(.plain) img{top:auto;bottom:0;height:300px}.banner:not(.plain) img.top{object-position:78% 0}.banner:not(.plain) img.mid{object-position:66% 60%}.banner:not(.plain)::before{background:linear-gradient(#EFF8FC calc(100% - 300px),#EFF8FC00 calc(100% - 200px))}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.steam{display:none}}

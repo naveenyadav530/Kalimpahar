@@ -179,6 +179,18 @@ function wire(){combo();
     for(const f of l){if(pics.length>=24){why='24 photos is the most.';break}m.textContent=`Adding photo ${++n} of ${l.length}. Keep this page open.`;let b;try{b=await shrink(f)}catch{bad++;why='Some photos could not be opened. Try a JPG photo or a screenshot of it.';continue}try{const u=await api.put('homes',b);pics.push({u,k:'',t:'',show:URL.createObjectURL(b)});if(!$('#ph'))break;show();live()}catch(x){bad++;why=words(x)}}
     busy--;if($('#pmsg')){m.textContent=why||(pics.length<3?`${many(pics.length,'photo')}. Add ${3-pics.length} more.`:many(pics.length,'photo')+' added.');touch()}};
   $('#ppfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const m=$('#pp');m.textContent='Adding it...';busy++;try{if(f.type==='application/pdf'&&f.size>5e6)throw Error('That PDF is over 5 MB. Take a photo of it instead.');paper=await api.put('home-papers',f.type==='application/pdf'?f:await shrink(f));m.textContent='Added.';busy--;touch()}catch(x){busy--;m.textContent=/decode|source image/i.test(x.message)?'That file could not be opened. Try a photo.':words(x)}}}
+/* ask before signing out. If the last answers could not be saved, say so instead of losing them */
+const ask=D.createElement('dialog');ask.id='ask1';ask.setAttribute('aria-labelledby','askh');D.body.append(ask);
+ask.addEventListener('click',e=>{if(e.target===ask&&!ask.dataset.busy)ask.close()});ask.addEventListener('cancel',e=>{if(ask.dataset.busy)e.preventDefault()});
+function leave(){
+  if(busy)return say('Wait until the photos are added.');let lose=false;
+  ask.innerHTML=h`<h2 id="askh">Sign out?</h2><p>Your answers stay saved. To come back, sign in with your WhatsApp number and password.</p><div><button class="btn line" type="button" autofocus>Stay</button><button class="btn red" type="button">Sign out</button></div>`.raw;
+  const[no,yes]=$$('button',ask);no.onclick=()=>ask.close();
+  yes.onclick=async()=>{ask.dataset.busy=1;yes.disabled=no.disabled=true;yes.textContent='Signing out...';const back=(t,p,l)=>{$('h2',ask).textContent=t;$('p',ask).textContent=p;yes.textContent=l;yes.disabled=no.disabled=false;delete ask.dataset.busy};
+    if(!lose)try{await safe()}catch(x){lose=true;return back('Your last answers are not saved',words(x)+' If you sign out now, you will lose them.','Sign out anyway')}
+    try{await api.out()}catch(x){return back('We could not sign you out',words(x),'Try again')}
+    delete ask.dataset.busy;ask.close();door('in')};
+  ask.showModal()}
 const safe=()=>!dirty||!$('#pf')?Promise.resolve():put(false);
 D.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu')&&!$('#menu').hidden){menu(false);$('.acct').focus()}});
 D.addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.dataset.do==='menu')return menu($('#menu').hidden);if($('#menu')&&!$('#menu').hidden&&(b||!e.target.closest('#menu')))menu(false);if(!b)return;const q=b.dataset;
@@ -188,7 +200,7 @@ D.addEventListener('click',async e=>{const b=e.target.closest('button');if(b?.da
   if(q.show){pick=q.show;$$('[data-show]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#bt').innerHTML=rows().raw;return}
   if(q.del!==undefined){pics.splice(+q.del,1);show();live();return touch()}
   if(q.top!==undefined){pics.unshift(pics.splice(+q.top,1)[0]);show();live();return touch()}
-  if(q.do==='out'){try{await safe()}catch{}await api.out();return door('in')}
+  if(q.do==='out')return leave();
   if(q.tap){const was=val(q.tap),on=was.includes(q.say);return putIn(q.tap,(on?was.replace(q.say,''):was+(was&&!/[.!?]$/.test(was)?'. ':' ')+q.say).replace(/\s{2,}/g,' ').trim())}
   if(q.line)return putIn('short_text',q.line);if(q.price)return putIn('price_pp',q.price);
   if(q.more||q.less){const k=q.more||q.less,x=$('#p_'+k);return putIn(k,String(Math.max(1,Math.min(+x.dataset.max,num(k)+(q.more?1:-1)))))}

@@ -25,6 +25,12 @@ revoke all on public.stay_owners from anon, authenticated;
 grant select, update, delete on public.stay_owners to authenticated;
 create policy "admin only" on public.stay_owners for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
+-- homestays we already know from public lists, so that the form starts with a name and a village. The rows are not in this repository
+create table public.known_homes (phone text primary key check (phone ~ '^[6-9][0-9]{9}$'), name text not null, place text not null default '', area text not null default 'Other');
+alter table public.known_homes enable row level security; revoke all on public.known_homes from anon, authenticated;
+grant select on public.known_homes to authenticated; grant select, insert, update, delete on public.known_homes to service_role;
+create policy "admin only" on public.known_homes for select to authenticated using ((select public.is_admin()));
+
 -- sign-ups, counted so that nobody can make hundreds. "who" is a scrambled address, and rows go after a day
 create table public.owner_tries (at timestamptz not null default now(), who text not null);
 create index owner_tries_at on public.owner_tries (at);
@@ -68,6 +74,7 @@ begin
   return json_build_object('name', o.name, 'phone', o.phone, 'code', o.code, 'phone_ok', o.phone_ok, 'state', o.state, 'reply', o.reply, 'sent_at', o.sent_at,
     'changed', o.form_at is not null and (o.sent_at is null or o.form_at > o.sent_at),
     'form', case when o.form = '{}' and s.id is not null then public.stay_form(s) else o.form end,
+    'known', case when s.id is null then (select json_build_object('name', k.name, 'place', k.place, 'area', k.area) from public.known_homes k where k.phone = o.phone) end,
     'pct', coalesce(s.commission_pct, o.agreed_pct, (select value::numeric from public.settings where key = 'stay_pct')), 'agreed', coalesce(s.terms_ok, false) or o.agreed_at is not null,
     'stay', case when s.id is not null then json_build_object('id', s.id, 'name', s.name, 'status', s.status, 'shown', public.stay_shown(s.id), 'price_pp', s.price_pp) end,
     -- a guest's first name only. Their number and message stay with Kalimpahar

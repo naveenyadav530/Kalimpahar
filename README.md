@@ -45,7 +45,7 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 
 - Six workers follow fixed rules inside the database: `run_staff()` in `supabase/30_homestay_workers.sql`, five times a day. They look after the homestays, the dates, the bookings, the guests, the commission and the website. They only make tasks for Naveen and never message anyone.
 - `RULES` and `duty()` in `src/dash.js` say the same rules in plain words. Change both together.
-- Pema (Instagram) and Asha (growth) use Claude, from two scheduled tasks. What they may read and write is in `supabase/31_homestay_agents.sql`. Both see only homestays that are on the website, and never one with "test" in its name.
+- Pema (Instagram), Asha (growth) and Sonam (journal) use Claude, from three scheduled tasks. What they may read and write is in `supabase/31_homestay_agents.sql` and `supabase/34_journal_writer.sql`. They see only homestays that are on the website, and never one with "test" in its name.
 - The setting `shop_on` brings back the tea and coffee pages and checks. Nothing of the shop was deleted.
 - `known_homes` is the private list of homestays to call, under Contacts. An owner who joins with the same number moves to Joined by themselves. Never put this list in the repository. Each homestay is one line: `phone` is its first number and `others` the rest. `website` is its own website, and `site_ok` is false when that address does not work any more. Homestays with the same name in different villages stay apart.
 
@@ -77,13 +77,28 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 - A post can invite up to 3 collaborators. Instagram asks each of them first. A post the owner made himself is never changed by the agent. The message menu uses the WhatsApp words in `wa_replies`.
 - Instagram cannot use the website's photo files, so the open dashboard makes an upright JPG of each homestay's best photos once (`igFill()` in `src/dash.js`) and lists them in `ig_files`. A post that names an inactive homestay waits.
 - A post waits while a finished 48-hour result has not been read, so the agent can improve it first.
-- `site/ig` holds the backgrounds and fonts the pictures are made from.
+- `site/ig` holds the backgrounds and fonts the pictures are made from. The logo on the pictures is drawn by `mark()` in `supabase/functions/instagram/design.js`.
+
+## The journal
+
+- Articles are in the table `notes`. Sonam, a scheduled task with Claude, leaves one draft a week, on Saturday at 10:36 India time. Nothing goes on the website until Naveen reads it under Journal in the dashboard and presses Publish. When the day changes, change `WRITES` in `src/dash.js` too.
+- She works only through `journal_brief`, `journal_facts`, `journal_save` and `journal_finish`. The database refuses outside links, phone numbers, homestays that are hidden, pages and photos that do not exist, and an article without sources. At most three drafts wait at a time.
+- Her facts are the ones of the website. The build writes them to `/facts.json` (every viewpoint with its photo, and the hours and fares of the trip planner), and the morning check of the website copies them to the table `facts`. After a change in `src/views.json` or `src/trips.json` nothing else is needed.
+- An article is plain text: `## ` heading, `- ` list, `1. ` list, `| table |`, `> ` box, `**bold**`, links to our own pages, and a line such as `photo: view:tiger-hill` or `photo: stay:gokul-farmstay/its-file-name` for a photo. `prose()` in `src/render.js` turns it into the page, and the dashboard shows the draft with the same code.
+- The menu, the home page and the sitemap show the journal only when at least one article is on the website.
+- What Naveen types under "What should she write about next?" is the setting `journal_note`.
 
 ## The growth agent
 
-- Claude runs it once a day from a scheduled task. It works only through `growth_brief`, `growth_note` and `growth_finish` in `supabase/31_homestay_agents.sql`.
-- It writes travel guides in the journal (`notes`) from the homestays and viewpoints, at most two a week, and leaves one to three small tasks. It cannot message anyone or change homestays, prices or settings.
+- Claude runs it once a day from a scheduled task. It works only through `growth_brief` and `growth_finish` in `supabase/31_homestay_agents.sql`.
+- It reads the numbers and leaves one to three small tasks. It cannot message anyone or change homestays, prices or settings. Articles are Sonam's job.
 - A review shows only when the person said yes.
+
+## The logo
+
+- It is the K of Kalimpahar: its leg is a mountain, with the sun next to it. Gray `#46525E` or white, and the sun `#FFD02E`. The drawing is in `MARK` in `src/build.py`, in `src/login.html`, `src/signup.html`, `src/homestay.html`, `src/dash.js`, `site/img/icon.svg` and in the Instagram function. Change all of them together.
+- `site/img/share-hills.jpg` is the picture WhatsApp shows with a link. Give a new one a new file name, because WhatsApp keeps the old one for a long time.
+- The pictures of the tea packs still have the first logo. The shop is resting, so they stay until new packs are made.
 
 ## Keep it safe
 

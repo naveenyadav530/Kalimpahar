@@ -1,4 +1,6 @@
-// Prerna's eyes on Google: once a week this reads four numbers from Search Console. It can only read, never change anything.
+// Prerna's eyes on Google: once a week this reads four numbers from Search Console, and asks Google only for the right to read.
+// Since April 2026 Search Console often refuses new service accounts ("email not found"). Then, only while connecting, the account proves with a file
+// on kalimpahar.com that it belongs to the website. That makes it an owner in Search Console. src/cloudflare.js shows the file.
 // The key is a Google "service account". It is kept in the database vault, never in this file, in the dashboard or in the logs.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -14,13 +16,14 @@ const rpc = async (f: string, a: Record<string, unknown> = {}): Promise<Any> => 
 class Yours extends Error {}
 const b64 = (b: Uint8Array | string) => btoa(typeof b === "string" ? b : String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
-async function token(k: { client_email: string; private_key: string }) {
+const READ = "https://www.googleapis.com/auth/webmasters.readonly", SETUP = "https://www.googleapis.com/auth/webmasters https://www.googleapis.com/auth/siteverification.verify_only";
+async function token(k: { client_email: string; private_key: string }, scope = READ) {
   let key: CryptoKey;
   try {
     const der = Uint8Array.from(atob(k.private_key.replace(/-----[A-Z ]+-----|\s/g, "")), (c) => c.charCodeAt(0));
     key = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
   } catch { throw new Yours("The key in that file is damaged. Make a new one in Google Cloud and choose that file."); }
-  const t = Math.floor(Date.now() / 1000), head = b64(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64(JSON.stringify({ iss: k.client_email, scope: "https://www.googleapis.com/auth/webmasters.readonly", aud: "https://oauth2.googleapis.com/token", iat: t - 30, exp: t + 3000 }));
+  const t = Math.floor(Date.now() / 1000), head = b64(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64(JSON.stringify({ iss: k.client_email, scope, aud: "https://oauth2.googleapis.com/token", iat: t - 30, exp: t + 3000 }));
   const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(head)));
   const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", signal: AbortSignal.timeout(15000), body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${head}.${b64(sig)}` }) });
   const j = await r.json().catch(() => ({}));
@@ -28,21 +31,31 @@ async function token(k: { client_email: string; private_key: string }) {
   if (r.status === 400 || r.status === 401) throw new Yours("Google does not accept this key any more. Make a new one in Google Cloud and connect again.");
   throw Error(`token ${r.status}`);
 }
-async function g(t: string, url: string, body?: unknown): Promise<Any> {
-  const r = await fetch(url, { method: body ? "POST" : "GET", signal: AbortSignal.timeout(20000), headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+async function g(t: string, url: string, body?: unknown, method = body ? "POST" : "GET"): Promise<Any> {
+  const r = await fetch(url, { method, signal: AbortSignal.timeout(20000), headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({})); if (r.ok) return j;
   const m = String(j.error?.message ?? "");
-  if (r.status === 403 && /has not been used|is disabled|SERVICE_DISABLED/i.test(m + JSON.stringify(j.error?.details ?? ""))) throw new Yours("The Search Console API is not switched on in that Google Cloud project. Press Enable there, wait 2 minutes and try again.");
-  if (r.status === 403 && !/quota|rate/i.test(m)) throw new Yours("Search Console does not let this key in any more. Add its address again under Users and permissions.");
+  if (r.status === 403 && /has not been used|is disabled|SERVICE_DISABLED/i.test(m + JSON.stringify(j.error?.details ?? ""))) throw new Yours(`The ${url.includes("siteVerification") ? "Site Verification" : "Search Console"} API is not switched on in that Google Cloud project. Press Enable there, wait 2 minutes and try again.`);
+  if (r.status === 403 && !/quota|rate limit/i.test(m)) throw new Yours("Search Console does not let this key in any more. Connect Google again with a key file.");
   throw Error(`${new URL(url).pathname.slice(0, 40)} ${r.status} ${m.slice(0, 120)}`);
 }
 
 // the website as Search Console knows it: the whole domain, or only its https address
-async function property(t: string, site: string, who: string) {
+async function property(t: string, site: string) {
   const host = new URL(site).hostname.replace(/^www\./, ""), have: string[] = ((await g(t, "https://www.googleapis.com/webmasters/v3/sites")).siteEntry ?? []).filter((x: Any) => x.permissionLevel !== "siteUnverifiedUser").map((x: Any) => x.siteUrl);
   const p = [`sc-domain:${host}`, `https://${host}/`, `https://www.${host}/`].find((x) => have.includes(x));
-  if (!p) throw new Yours(`The key works, but Search Console does not know it yet. Add ${who} there under Settings, Users and permissions, then connect again.`);
-  return p;
+  return p ?? "";
+}
+async function join(k: { client_email: string; private_key: string }, site: string) {
+  const t = await token(k, SETUP), who = { type: "SITE", identifier: site + "/" }, api = "https://www.googleapis.com/siteVerification/v1/";
+  const file = String((await g(t, api + "token", { verificationMethod: "FILE", site: who })).token ?? ""); if (!/^google[0-9a-z]{8,60}\.html$/.test(file)) throw Error("unexpected proof name");
+  await rpc("gsc_proof", { p: file });
+  for (let i = 0; ; i++) {
+    try { await g(t, api + "webResource?verificationMethod=FILE", { site: who }); break; }
+    catch (e) { if (e instanceof Yours) throw e; console.error("join", (e as Error).message); if (i > 3) throw new Yours("Google could not check the proof on your website. Wait 5 minutes and press Connect again."); await new Promise((z) => setTimeout(z, 4000)); }
+  }
+  await g(t, `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site + "/")}`, undefined, "PUT");
+  return site + "/";
 }
 
 const plus = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -81,6 +94,11 @@ async function read() {
 Deno.serve(async (req: Request) => {
   const J = (o: unknown, status = 200) => Response.json(o, { status, headers: cors(req) });
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
+  if (req.method === "GET") { // the website asks for the proof. Only the one exact name is ever confirmed, so nobody else can prove anything with it
+    const f = new URL(req.url).searchParams.get("file") ?? ""; if (!/^google[0-9a-z]{8,60}\.html$/.test(f)) return new Response("", { status: 404 });
+    const { data } = await db.from("settings").select("value").eq("key", "gsc_file").maybeSingle();
+    return data?.value === f ? new Response("google-site-verification: " + f) : new Response("", { status: 404 });
+  }
   if (req.method !== "POST") return J({ error: "not allowed" }, 405);
   const raw = await req.text(); if (raw.length > 8000) return J({ error: "bad request" }, 400);
   let b: Any; try { b = JSON.parse(raw); } catch { return J({ error: "bad request" }, 400); }
@@ -93,11 +111,11 @@ Deno.serve(async (req: Request) => {
     if (b.action === "connect") {
       const k = { client_email: String(b.client_email ?? ""), private_key: String(b.private_key ?? "") };
       if (!/^[a-z0-9-]+@[a-z0-9.-]+\.iam\.gserviceaccount\.com$/.test(k.client_email) || !k.private_key.includes("PRIVATE KEY")) throw new Yours("That is not the key file from Google Cloud. It ends with .json.");
-      const s = await settings(), t = await token(k), prop = await property(t, s.site, k.client_email);
+      const s = await settings(), t = await token(k), had = await property(t, s.site), prop = had || await join(k, s.site);
       await rpc("gsc_save", { p_key: JSON.stringify(k), p_site: prop, p_user: k.client_email });
-      return J({ ok: true, ...(await numbers(t, prop, s.site, s.since)) });
+      return J({ ok: true, fresh: !had, ...(await numbers(t, prop, s.site, s.since)) });
     }
-    if (b.action === "disconnect") { await rpc("gsc_forget"); return J({ ok: true }); }
+    if (b.action === "disconnect") { await rpc("gsc_forget"); await rpc("gsc_proof", { p: "" }); return J({ ok: true }); }
     if (b.action === "numbers") return J({ ok: true, ...(await read()) });
     return J({ error: "bad request" }, 400);
   } catch (e) {

@@ -15,6 +15,12 @@ export default {
       if (path.startsWith('/products/')) return go(SITE + path);
       return env.ASSETS.fetch(request);
     }
+    // Google's proof that Prerna's account belongs to this website. The function "google" knows the one right name; any other is a 404
+    const file = url.pathname.match(/^\/(google[0-9a-z]{8,60}\.html)$/);
+    if (file) {
+      const r = await fetch('https://xsmhlcbxlujxvoltmezj.supabase.co/functions/v1/google?file=' + file[1]).catch(() => null);
+      return r && r.status === 200 ? new Response(await r.text(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }) : new Response('Not found', { status: 404 });
+    }
     if (Object.hasOwn(THERE, path)) return go(ADMIN + THERE[path]);
     // A product added in the dashboard has no page of its own until the next publish. Until then the general product page shows it.
     const page = await env.ASSETS.fetch(request);

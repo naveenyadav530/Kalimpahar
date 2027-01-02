@@ -1,0 +1,37 @@
+/* Logging in and signing up at admin.kalimpahar.com. The look is the dashboard's own: one card and one dark button */
+@font-face{font-family:Figtree;font-weight:300 900;src:url(/fonts/figtree.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:300 900;src:url(/fonts/figtree-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Bricolage;font-weight:800;src:url(/fonts/bricolage-800.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#f4f5f7;--card:#fff;--line:#e6e8ec;--field:#c3c8d1;--ink:#121417;--soft:#5b616b;--act:#121417;--onact:#fff;--hot:#2a2e35;--brand:#1f6fb2;--ring:#e3f0fa;--wash:#f4f5f7;--bad:#a82a1f;--logo:#46525e;--shade:0 12px 40px #0a2b2126}
+:root[data-theme=dark]{color-scheme:dark;--bg:#14161a;--card:#1d2026;--line:#2d3139;--field:#464c57;--ink:#f3f4f6;--soft:#a6acb6;--act:#f3f4f6;--onact:#121417;--hot:#fff;--brand:#6db7e8;--ring:#1c3a54;--wash:#14161a;--bad:#ffb0a6;--logo:#f1f8fb;--shade:0 12px 40px #00000059}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{width:min(420px,100%)}
+form,.card{display:grid;gap:16px;padding:30px 28px 32px;border:1px solid var(--line);border-radius:28px;background:var(--card);box-shadow:var(--shade)}
+h1,p{margin:0}h1{font-size:28px;font-weight:500;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px/1 Bricolage,sans-serif;color:var(--logo)}.logo svg{flex:none}.logo sup{font-size:.5em;line-height:0;vertical-align:.62em;margin-left:1px}
+label,.f{display:block;font-weight:600}small{font-size:15px;font-weight:400;color:var(--soft)}label small{margin-left:4px}
+input,button{font:inherit;color:inherit}
+input{display:block;width:100%;min-height:44px;margin-top:5px;padding:8px 12px;border:1px solid var(--field);border-radius:14px;background:var(--card);font-weight:400}
+input::placeholder{color:var(--soft);opacity:.85}input:read-only{background:var(--wash)}
+input:focus{outline:2px solid var(--ring);outline-offset:0;border-color:var(--brand)}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);caret-color:var(--ink);box-shadow:0 0 0 99px var(--card) inset}
+/* the password, with an eye that shows it */
+.pw{position:relative}.pw input{padding-right:50px}.pw button{position:absolute;right:1px;bottom:1px;width:46px;height:42px;display:grid;place-items:center;padding:0;border:0;border-radius:13px;background:none;color:var(--soft);cursor:pointer}.pw button:hover{color:var(--ink)}
+.pw svg{display:block}.pw [aria-pressed=false] .no,.pw [aria-pressed=true] .yes{display:none}
+input::-ms-reveal{display:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1px solid var(--act);border-radius:14px;background:var(--act);color:var(--onact);font-weight:500;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--hot);border-color:var(--hot)}.btn[disabled]{opacity:.65;cursor:default}
+.btn.line{background:none;border-color:var(--field);color:var(--ink)}.btn.line:hover{background:var(--wash)}
+a{color:var(--soft)}a:hover{color:var(--ink)}.mid{justify-self:center;display:inline-flex;align-items:center;min-height:32px}
+a:focus-visible,button:focus-visible,.tick input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}a:not(.btn):focus-visible{border-radius:6px}
+.tick{display:grid;grid-template-columns:21px minmax(0,1fr);gap:10px;align-items:start;font-weight:400;font-size:15px;line-height:1.45;cursor:pointer}.tick input{width:21px;height:21px;min-height:0;margin:0;padding:0;accent-color:var(--brand)}
+.say{padding:11px 14px;border-radius:14px;background:var(--wash);border:1px solid var(--line)}.err{color:var(--bad);font-weight:600}
+/* the other page: log in or sign up */
+.alt{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft)}.alt .btn{min-width:104px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.run{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.run i{display:block;width:38%;height:100%;border-radius:3px;background:var(--brand);animation:run 1.3s ease-in-out infinite}
+@keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(265%)}}
+@media(max-width:420px){body{padding:16px}form,.card{padding:26px 22px 26px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.run i{animation:none;width:100%}.btn{transition:none}}

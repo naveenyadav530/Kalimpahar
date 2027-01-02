@@ -1,3 +1,5 @@
+/* this website lives at kalimpahar.com. The log-in address has only the log-in pages and the two dashboards, so its other pages come back here */
+if(location.hostname.startsWith('admin.'))location.replace(/^Page not found/.test(document.title)?'/':window.KALIMPAHAR.site+location.pathname+location.search+location.hash);
 {
 let P=window.PRODUCTS||[],S=window.KP_SETTINGS||{};
 const C=window.KALIMPAHAR||{},K=window.KP,D=document,$=(s,e=D)=>e.querySelector(s),$$=(s,e=D)=>[...e.querySelectorAll(s)];
@@ -182,7 +184,7 @@ if(sf&&!window.KP_PREVIEW&&C.url)fetch(C.url.replace(/\/$/,'')+'/rest/v1/stays?s
 
 /* one anonymous visit count: page, where the visitor came from, new or not. Nothing about the person. */
 (()=>{
-  if(window.KP_PREVIEW||!C.url||navigator.webdriver&&!window.KP_TEST)return;let mine=false,fresh=true;try{mine=!!localStorage.getItem('kp-owner');fresh=!sessionStorage.getItem('kp-seen');sessionStorage.setItem('kp-seen','1')}catch{}if(mine)return;
+  if(window.KP_PREVIEW||!C.url||navigator.webdriver&&!window.KP_TEST)return;let mine=false,fresh=true;try{mine=!!localStorage.getItem('kp-owner')||/(^|; )kp-owner=1/.test(D.cookie);fresh=!sessionStorage.getItem('kp-seen');sessionStorage.setItem('kp-seen','1')}catch{}if(mine)return;
   const q=new URLSearchParams(location.search),host=(()=>{try{return new URL(D.referrer).hostname.replace(/^www\./,'')}catch{return''}})();
   const names=[[/(^|\.)google\./,'google'],[/bing\.com$/,'bing'],[/duckduckgo/,'duckduckgo'],[/chatgpt\.com$|openai\.com$/,'chatgpt'],[/claude\.ai$/,'claude'],[/gemini\.google/,'gemini'],[/perplexity\.ai$/,'perplexity'],[/copilot\./,'copilot'],[/instagram\.com$/,'instagram'],[/facebook\.com$/,'facebook'],[/whatsapp\.com$|wa\.me$/,'whatsapp'],[/youtube\.com$/,'youtube']];
   const tag=(q.get('s')||q.get('utm_source')||'').toLowerCase().replace(/^www\.|\.(com|ai)$/g,'').slice(0,30),known=host&&(names.filter(n=>n[0].test(host)).pop()?.[1]||host.slice(0,30));

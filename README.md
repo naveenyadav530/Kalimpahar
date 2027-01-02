@@ -22,8 +22,9 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 ## Where it is published
 
 - kalimpahar.com runs on Cloudflare, which builds this repository on every push to `master`, with `node build.mjs`.
+- admin.kalimpahar.com is the same project. It is where everyone logs in, and where the dashboard and the owners' page are. `src/cloudflare.js` decides which page an address shows, and sends the older addresses (`/dashboard`, `/partner`, `/admin` on kalimpahar.com) there.
 - The Netlify project `kalimpahar` stays, because the first labels have a QR code to kalimpahar.netlify.app, which forwards to kalimpahar.com. Do not rename or delete it.
-- On Cloudflare the settings are in `wrangler.jsonc`. `src/cloudflare.js` shows the general product page for a product that has no page of its own yet.
+- On Cloudflare the settings are in `wrangler.jsonc`. All three addresses must stay in its `routes`. Only the paths in `run_worker_first` go through `src/cloudflare.js`, which also shows the general product page for a product that has no page of its own yet.
 
 ## Viewpoints
 
@@ -52,9 +53,17 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 
 - `supply_choices` holds the one supplier chosen for each product, and for pouches, packing and delivery. The page Suppliers has a drop-down for each. `choose_supplier()` keeps the supplier's status in step, and the stock keeper's task uses the chosen one.
 
+## Logging in
+
+- There is one log-in page for everyone: `src/login.html`, and `src/signup.html` for a new homestay owner. Both use `src/door.js` and `src/door.css`. Naveen and his team go on to `/dashboard` (`src/dash.js`), owners to `/homestay` (`src/homestay.html`, `src/partner.js`).
+- A number belongs to an owner. An email is tried as Naveen or his team first, and then as an owner. The two sides are kept apart in the browser as `kp-team` and `kp-homestay`.
+- The dashboard and the owners' page have no log-in form of their own. They send people to `/login` with a short note (`kp-door` in the session storage), and someone who is already logged in goes straight to their own page.
+- An owner's account at Supabase is made from their number, never from their email. An email is only a second name for the account (`stay_owners.email`), and nobody checks that it is theirs. The function `homestay` looks it up, gives the same answer for an unknown email and a wrong password, and `login_try()` in `supabase/33_one_log_in.sql` limits the tries.
+- The first visit to the dashboard sets the cookie `kp-owner` for kalimpahar.com, so that the website does not count visits of the people who work here.
+
 ## Homestay owners
 
-- `/partner` (`src/partner.*`) is where an owner joins with a mobile number and password, fills in their homestay and sees their bookings. It has its own sign-in, apart from the dashboard.
+- An owner signs up at `/signup` with a name, a WhatsApp number, a password and an email if they like. Then they fill in their homestay and see their bookings at `/homestay`.
 - An owner can read no table. They use only `owner_home()` and `owner_save()` in `supabase/27_homestay_owners.sql`. Nothing reaches the website until Naveen approves it in the dashboard, under Homestays, Owners (`owner_accept()`).
 - `supabase/functions/homestay` makes the accounts and the one-time password links. Each number gets a made-up address at homestays.kalimpahar.com, and nothing is ever emailed to it.
 - Owners do nothing to check their number. Naveen is asked if he has talked to them when he approves, and bookings show only after that. Certificates are in the private bucket `home-papers`.

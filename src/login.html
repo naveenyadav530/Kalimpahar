@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><title>Log in | Kalimpahar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f4f5f7">
+<meta name="description" content="Log in to Kalimpahar.">
+<script>
+/* before anything is drawn: light or dark, and straight on if this browser is already logged in */
+(function(){try{
+var L=localStorage,h=location.hash,up=/signup/.test(location.pathname),last=L.getItem('kp-in'),a=L.getItem('kp-theme'),b=L.getItem('kp-owner-theme'),t=last==='home'?b||a:a||b,team=L.getItem('kp-team'),home=L.getItem('kp-homestay'),to='';
+if(t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#14161a'}
+if(/^#join=(invite|recovery)\./.test(h))to='/dashboard'+h;
+else if(!/^#join=/.test(h)&&!sessionStorage.getItem('kp-door'))to=home&&(up||!team||last!=='team')?'/homestay':team&&!up?'/dashboard':'';
+if(to){document.documentElement.style.visibility='hidden';location.replace(to)}
+}catch(e){}})()
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2346525E'/%3E%3Cg transform='translate(20 21) scale(.8) translate(-9.500 -.5)'%3E%3Cpath d='M24 15V82L60 41 95 83' fill='none' stroke='%23F1F8FB' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='91' cy='20' r='12.500' fill='%23FFD02E'/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="/img/icon.png?v=3">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/door.css"></head>
+<body data-page="login">
+<main><form id="f" method="post" novalidate onsubmit="return false"><p class="logo"><svg aria-hidden="true" width="32" height="31" viewBox="15 6 89 86"><path d="M24 15V82L60 41 95 83" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="20" r="12.5" fill="#FFD02E"/></svg><span>Kalimpahar<sup>™</sup></span></p>
+<h1>Log in</h1>
+<p id="say" class="say" role="status" hidden></p><noscript><p class="say">This page needs JavaScript.</p></noscript>
+<label>Email or WhatsApp number<input id="who" name="username" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254"></label>
+<div class="pw"><label>Password<input id="pass" name="password" type="password" autocomplete="current-password" maxlength="72"></label><button type="button" id="eye" aria-pressed="false" aria-label="Show the password"><svg class="yes" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><svg class="no" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M9.900 5.700A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-2.900 3.700M6.300 7.300A16.500 16.500 0 0 0 2.500 12S6 18.500 12 18.500a8.700 8.700 0 0 0 4.200-1.100M9.900 9.900a2.900 2.900 0 0 0 4.200 4.200M3.500 3.500l17 17"/></svg></button></div>
+<p id="err" class="err" role="alert" hidden></p>
+<button class="btn" id="go">Log in</button>
+<a class="mid" id="forgot" href="https://wa.me/919354245395?text=Hello%20Kalimpahar%2C%20I%20need%20a%20new%20password." target="_blank" rel="noopener">Forgot your password?</a>
+<p class="alt"><span>New homestay?</span><a class="btn line" href="/signup">Sign up</a></p>
+</form></main>
+<script src="/supabase.js"></script><script src="/config.js"></script><script src="/door.js"></script>
+</body></html>

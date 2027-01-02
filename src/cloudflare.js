@@ -1,7 +1,23 @@
-// A product added in the dashboard has no page of its own until the next publish. Until then the general product page shows it.
+// Two addresses, one project. kalimpahar.com is the website for guests. admin.kalimpahar.com is where people log in:
+// Naveen and his team go on to the dashboard, homestay owners to their own page.
+// Only the paths in "run_worker_first" in wrangler.jsonc come through here. Everything else is served straight from dist/.
+const SITE = 'https://kalimpahar.com', ADMIN = 'https://admin.kalimpahar.com';
+// what lives at the admin address, and where the older addresses lead now
+const THERE = { '/login': '/login', '/signup': '/signup', '/homestay': '/homestay', '/dashboard': '/dashboard', '/partner': '/signup', '/admin': '/' };
+
 export default {
   async fetch(request, env) {
-    const page = await env.ASSETS.fetch(request), url = new URL(request.url);
+    const url = new URL(request.url), path = url.pathname.replace(/(\.html)?\/*$/, '') || '/';
+    const go = to => Response.redirect(to + url.search, 302); // the part after # in a private link comes along by itself
+    if (url.hostname.startsWith('admin.')) {
+      if (path === '/') return env.ASSETS.fetch(new Request(new URL('/login', url), request));
+      if (path === '/partner' || path === '/admin') return go(ADMIN + THERE[path]);
+      if (path.startsWith('/products/')) return go(SITE + path);
+      return env.ASSETS.fetch(request);
+    }
+    if (Object.hasOwn(THERE, path)) return go(ADMIN + THERE[path]);
+    // A product added in the dashboard has no page of its own until the next publish. Until then the general product page shows it.
+    const page = await env.ASSETS.fetch(request);
     if (page.status !== 404 || !/^\/products\/[a-z0-9-]+$/.test(url.pathname)) return page;
     return env.ASSETS.fetch(new Request(new URL('/product', url), request));
   },

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><title>List your homestay | Kalimpahar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f4f5f7">
+<meta name="description" content="Sign up with your homestay in Darjeeling, Kalimpong or Sikkim."><meta property="og:type" content="website"><meta property="og:site_name" content="Kalimpahar"><meta property="og:url" content="https://admin.kalimpahar.com/signup"><meta property="og:title" content="List your homestay | Kalimpahar"><meta property="og:description" content="Sign up with your homestay in Darjeeling, Kalimpong or Sikkim."><meta property="og:image" content="https://kalimpahar.com/img/signup.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>
+/* before anything is drawn: light or dark, and straight on if this browser is already logged in */
+(function(){try{
+var L=localStorage,h=location.hash,up=/signup/.test(location.pathname),last=L.getItem('kp-in'),a=L.getItem('kp-theme'),b=L.getItem('kp-owner-theme'),t=last==='home'?b||a:a||b,team=L.getItem('kp-team'),home=L.getItem('kp-homestay'),to='';
+if(t==='dark'||t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.dataset.theme='dark';document.querySelector('meta[name=theme-color]').content='#14161a'}
+if(/^#join=(invite|recovery)\./.test(h))to='/dashboard'+h;
+else if(!/^#join=/.test(h)&&!sessionStorage.getItem('kp-door'))to=home&&(up||!team||last!=='team')?'/homestay':team&&!up?'/dashboard':'';
+if(to){document.documentElement.style.visibility='hidden';location.replace(to)}
+}catch(e){}})()
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2346525E'/%3E%3Cg transform='translate(20 21) scale(.8) translate(-9.500 -.5)'%3E%3Cpath d='M24 15V82L60 41 95 83' fill='none' stroke='%23F1F8FB' stroke-width='17' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='91' cy='20' r='12.500' fill='%23FFD02E'/%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="/img/icon.png?v=3">
+<link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/door.css"></head>
+<body data-page="signup">
+<main><form id="f" method="post" novalidate onsubmit="return false"><p class="logo"><svg aria-hidden="true" width="32" height="31" viewBox="15 6 89 86"><path d="M24 15V82L60 41 95 83" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="20" r="12.5" fill="#FFD02E"/></svg><span>Kalimpahar<sup>™</sup></span></p>
+<h1>Sign up</h1><noscript><p class="say">This page needs JavaScript.</p></noscript>
+<label>Your name<input id="name" name="name" autocomplete="name" maxlength="80"></label>
+<label>WhatsApp number<input id="phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="10-digit number"></label>
+<label>Email <small>optional</small><input id="mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254"></label>
+<div class="pw"><label>Password <small>at least 8 letters or numbers</small><input id="pass" name="new-password" type="password" autocomplete="new-password" maxlength="72"></label><button type="button" id="eye" aria-pressed="false" aria-label="Show the password"><svg class="yes" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg><svg class="no" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M9.900 5.700A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-2.900 3.700M6.300 7.300A16.500 16.500 0 0 0 2.500 12S6 18.500 12 18.500a8.700 8.700 0 0 0 4.200-1.100M9.900 9.900a2.900 2.900 0 0 0 4.200 4.200M3.500 3.500l17 17"/></svg></button></div>
+<div class="hp" aria-hidden="true"><label>Website<input id="web" tabindex="-1" autocomplete="off"></label></div>
+<label class="tick"><input type="checkbox" id="ok"><span>Kalimpahar may keep these details and message me on WhatsApp. <a href="https://kalimpahar.com/privacy" target="_blank" rel="noopener">Privacy</a></span></label>
+<p id="err" class="err" role="alert" hidden></p>
+<button class="btn" id="go">Sign up</button>
+<p class="alt"><span>Already signed up?</span><a class="btn line" href="/login">Log in</a></p>
+</form></main>
+<script src="/supabase.js"></script><script src="/config.js"></script><script src="/door.js"></script>
+</body></html>

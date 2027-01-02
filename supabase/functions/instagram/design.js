@@ -24,9 +24,10 @@ export function fit(f, text, max, lines, from, to) {
   return { s: to, l: wrap(f, text, to, max), over: true };
 }
 const block = (f, b, x, y, fill, gap, anchor = "middle", extra = "") => b.l.map((t, i) => `<text x="${x}" y="${(y + i * b.s * gap).toFixed(1)}" font-family="${FAM[f]}"${f === "mukta" ? ` font-weight="600"` : ""} font-size="${b.s}" fill="${fill}" text-anchor="${anchor}"${extra}>${esc(t)}</text>`).join("");
-const mark = (x, y, w, fill, line) => `<g transform="translate(${x} ${y}) scale(${w / 120})"><circle cx="98" cy="16" r="10" fill="${SUN}"/><path d="M57 8 31 40 22 32 4 52V82C22 75 42 77 57 88ZM63 8 89 40 98 32 116 52V82C98 75 78 77 63 88Z" fill="${fill}"/><path d="M13 60C27 55 41 57 50 63M13 70C27 65 41 67 50 73M107 60C93 55 79 57 70 63M107 70C93 65 79 67 70 73" fill="none" stroke="${line}" stroke-width="3.4" stroke-linecap="round"/></g>`;
-const LW = 335; // the logo with its name
-const logo = (x, y, fill, line) => mark(x, y - 46, 62, fill, line) + `<text x="${x + 80}" y="${y}" font-family="${FAM.brico}" font-weight="800" font-size="46" fill="${fill}">Kalimpahar</text>`;
+// the logo: the K of Kalimpahar, whose leg is a mountain, and the sun. On the yellow pictures the sun takes the colour of the letters
+const mark = (x, y, w, fill, sun) => `<g transform="translate(${x} ${y}) scale(${(w / 89).toFixed(4)}) translate(-15 -6)"><path d="M24 15V82L60 41 95 83" fill="none" stroke="${fill}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><circle cx="91" cy="20" r="12.5" fill="${sun}"/></g>`;
+const LW = 329; // the logo with its name
+const logo = (x, y, fill, sun = "#FFD02E") => mark(x, y - 46, 58, fill, sun) + `<text x="${x + 74}" y="${y}" font-family="${FAM.brico}" font-weight="800" font-size="46" fill="${fill}">Kalimpahar</text>`;
 const star = (x, y, r, fill) => { let p = ""; for (let i = 0; i < 10; i++) { const a = Math.PI * (i / 5 - .5), q = i % 2 ? r * .42 : r; p += (i ? "L" : "M") + (x + q * Math.cos(a)).toFixed(1) + " " + (y + q * Math.sin(a)).toFixed(1); } return `<path d="${p}Z" fill="${fill}"/>`; };
 const hill = (c1, c2) => `<path d="M0 1180C190 1090 330 1100 520 1160S860 1240 1080 1130V1350H0Z" fill="${c1}"/><path d="M0 1262C210 1206 380 1216 560 1252S900 1296 1080 1236V1350H0Z" fill="${c2}"/>`;
 
@@ -47,24 +48,24 @@ export function draw(d, bg = "") {
   if (d.layout === "scene") {
     const plain = d.scene.startsWith("plain"), shelf = d.scene === "hills-shelf", bare = d.scene === "hills", h = fit("tiro", head, 900, 2, bare ? 132 : 122, 62), l = line ? fit("mukta", line, 820, 2, 44, 34) : null;
     const y = (h.l.length > 1 ? 150 : 188) + (bare ? 40 : 0), y2 = y + (h.l.length - 1) * h.s * 1.06 + h.s * .28 + 52, foot = shelf ? 0 : 1282, link = d.link && !shelf ? `<text x="540" y="1200" font-family="${FAM.mukta}" font-weight="600" font-size="42" fill="${plain ? "#0c5a3e" : "#ffd27a"}" text-anchor="middle">kalimpahar.com${d.link === "prebook" ? "/prebook" : ""}</text>` : "";
-    return open + pic + block("tiro", h, 540, y, INK, 1.06) + (l ? block("mukta", l, 540, y2, INK, 1.24) : "") + link + (foot ? logo(540 - LW / 2, foot, plain ? INK : "#fff", plain ? "#d9ddd2" : "#0f3b2e") : "") + "</svg>";
+    return open + pic + block("tiro", h, 540, y, INK, 1.06) + (l ? block("mukta", l, 540, y2, INK, 1.24) : "") + link + (foot ? logo(540 - LW / 2, foot, plain ? INK : "#fff") : "") + "</svg>";
   }
   if (d.layout === "photo") {
     const low = d.at !== "top", h = fit("tiro", head, 900, 3, 116, 60), l = line ? fit("mukta", line, 880, 2, 42, 34) : null, tall = h.l.length * h.s * 1.06 + (l ? l.l.length * l.s * 1.24 + 20 : 0), y = low ? 1200 - tall + h.s * .8 : 90 + h.s * .8;
-    return open + `<defs><linearGradient id="g" x1="0" y1="${low ? 0 : 1}" x2="0" y2="${low ? 1 : 0}"><stop offset=".38" stop-color="#06180f" stop-opacity="0"/><stop offset=".72" stop-color="#06180f" stop-opacity=".62"/><stop offset="1" stop-color="#06180f" stop-opacity=".86"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset=".82" stop-color="#06180f" stop-opacity="0"/><stop offset="1" stop-color="#06180f" stop-opacity=".7"/></linearGradient></defs>` + pic + `<rect width="1080" height="1350" fill="url(#g)"/>` + (low ? "" : `<rect width="1080" height="1350" fill="url(#f)"/>`) + block("tiro", h, 90, y, "#fff", 1.06, "start") + (l ? block("mukta", l, 90, y + (h.l.length - 1) * h.s * 1.06 + h.s * .28 + 50, "#fff", 1.24, "start") : "") + logo(90, 1282, "#fff", "#1c2c24") + "</svg>";
+    return open + `<defs><linearGradient id="g" x1="0" y1="${low ? 0 : 1}" x2="0" y2="${low ? 1 : 0}"><stop offset=".38" stop-color="#06180f" stop-opacity="0"/><stop offset=".72" stop-color="#06180f" stop-opacity=".62"/><stop offset="1" stop-color="#06180f" stop-opacity=".86"/></linearGradient><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset=".82" stop-color="#06180f" stop-opacity="0"/><stop offset="1" stop-color="#06180f" stop-opacity=".7"/></linearGradient></defs>` + pic + `<rect width="1080" height="1350" fill="url(#g)"/>` + (low ? "" : `<rect width="1080" height="1350" fill="url(#f)"/>`) + block("tiro", h, 90, y, "#fff", 1.06, "start") + (l ? block("mukta", l, 90, y + (h.l.length - 1) * h.s * 1.06 + h.s * .28 + 50, "#fff", 1.24, "start") : "") + logo(90, 1282, "#fff") + "</svg>";
   }
-  const tone = TONES[d.tone] ? d.tone : d.layout === "steps" ? "cream" : "green", [paper, ink, hot] = TONES[tone], base = open + `<rect width="1080" height="1350" fill="${paper}"/>`;
+  const tone = TONES[d.tone] ? d.tone : d.layout === "steps" ? "cream" : "green", [paper, ink, hot] = TONES[tone], base = open + `<rect width="1080" height="1350" fill="${paper}"/>`, sun = tone === "sun" ? ink : "#FFD02E";
   if (d.layout === "steps") {
     const h = fit("tiro", head, 900, 2, 108, 60), st = d.steps.map((s) => fit("mukta", clean(s), 760, 3, 44, 36)), y0 = 150 + (h.l.length - 1) * h.s * 1.04, room = 1080 - (y0 + 90), all = st.reduce((t, b) => t + b.l.length * b.s * 1.26, 0), gap = Math.min(76, (room - all) / st.length);
     let y = y0 + 60 + gap, o = ""; st.forEach((b, i) => { o += `<text x="90" y="${(y + 72).toFixed(1)}" font-family="${FAM.tiro}" font-size="112" fill="${hot}">${i + 1}</text>` + block("mukta", b, 230, y + (b.l.length === 1 ? 56 : 34), ink, 1.26, "start"); y += Math.max(96, b.l.length * b.s * 1.26) + gap; });
-    return base + (tone === "cream" ? hill("#cfe0d5", "#0c3e2f") : "") + block("tiro", h, 90, 150, ink, 1.04, "start") + o + logo(90, tone === "cream" ? 1318 : 1282, tone === "cream" ? "#fff" : ink, tone === "cream" ? "#0c3e2f" : paper) + "</svg>";
+    return base + (tone === "cream" ? hill("#cfe0d5", "#0c3e2f") : "") + block("tiro", h, 90, 150, ink, 1.04, "start") + o + logo(90, tone === "cream" ? 1318 : 1282, tone === "cream" ? "#fff" : ink, sun) + "</svg>";
   }
   if (d.layout === "review") {
     const h = fit("tiro", "“" + head.replace(/^“|”$/g, "") + "”", 900, 7, 96, 50), n = Math.max(0, Math.min(5, Math.round(d.rating || 0))), tall = h.l.length * h.s * 1.14, y = 600 - tall / 2 + h.s * .8;
-    return base + (n ? [...Array(n)].map((_, i) => star(114 + i * 62, 170, 26, tone === "sun" ? INK : SUN)).join("") : "") + block("tiro", h, 90, y, ink, 1.14, "start") + (line ? `<text x="90" y="${(y + tall + 34).toFixed(1)}" font-family="${FAM.mukta}" font-weight="600" font-size="44" fill="${hot}">${esc(line)}</text>` : "") + logo(90, 1262, ink, paper) + "</svg>";
+    return base + (n ? [...Array(n)].map((_, i) => star(114 + i * 62, 170, 26, tone === "sun" ? INK : SUN)).join("") : "") + block("tiro", h, 90, y, ink, 1.14, "start") + (line ? `<text x="90" y="${(y + tall + 34).toFixed(1)}" font-family="${FAM.mukta}" font-weight="600" font-size="44" fill="${hot}">${esc(line)}</text>` : "") + logo(90, 1262, ink, sun) + "</svg>";
   }
   const h = fit("tiro", head, 900, 5, 168, 76), l = line ? fit("mukta", line, 860, 3, 48, 36) : null, tall = h.l.length * h.s * 1.02 + (l ? 34 + l.l.length * l.s * 1.28 : 0), y = 610 - tall / 2 + h.s * .8;
-  return base + block("tiro", h, 90, y, ink, 1.02, "start") + (l ? block("mukta", l, 90, y + (h.l.length - 1) * h.s * 1.02 + h.s * .3 + 66, hot, 1.28, "start") : "") + logo(90, 1262, ink, paper) + "</svg>";
+  return base + block("tiro", h, 90, y, ink, 1.02, "start") + (l ? block("mukta", l, 90, y + (h.l.length - 1) * h.s * 1.02 + h.s * .3 + 66, hot, 1.28, "start") : "") + logo(90, 1262, ink, sun) + "</svg>";
 }
 
 // a tall picture for the story: the post itself, with where to find it. Links cannot be tapped in a story made this way, so the words say where to go.

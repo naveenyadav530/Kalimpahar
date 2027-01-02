@@ -55,9 +55,10 @@ function state(){
   const n=steps().filter(x=>x[1]).length,go=l=>h`<button class="btn sun" type="button" data-tab="form">${l}</button>`;
   if(me.state==='fix')return h`<section class="card1 lead1"><div><h2>Please change something</h2><p class="say2">${me.reply}</p>${go('Change my details')}</div></section>`;
   if(me.stay?.status==='paused')return h`<section class="card1 ready1"><p><b>Your homestay is not on our website now.</b> Guests cannot see it. Your bookings stay as they are.</p><button class="btn line" type="button" data-tab="chat">Message us</button></section>`;
-  if(me.state!=='new'||me.stay)return'';
+  const ours=me.stay?.status==='draft'; // Naveen filled it in first. The owner checks it and adds what only they have, such as photos
+  if(me.state!=='new'||me.stay&&!ours)return'';
   if(filled())return h`<section class="card1 ready1"><p><b>Your details are ready.</b> Send them to us so that we can check them.</p>${go('Check and send')}</section>`;
-  return h`<section class="card1 lead1"><div><h2>Tell us about your homestay</h2><p>It is mostly taps. Stop when you like, and your answers stay here.</p>${go(n?'Continue':'Start')}</div><div>${segs(n,7)}<p class="of"><b>${n}</b> of 7 ready</p>${tick()}</div></section>`}
+  return h`<section class="card1 lead1"><div>${ours?h`<h2>Your page is almost ready</h2><p>We filled in what we know. Please check it, and add what is missing.</p>${go('Check and finish')}`:h`<h2>Tell us about your homestay</h2><p>It is mostly taps. Stop when you like, and your answers stay here.</p>${go(n?'Continue':'Start')}`}</div><div>${segs(n,7)}<p class="of"><b>${n}</b> of 7 ready</p>${tick()}</div></section>`}
 function where1(){const s=me.stay,c=(k,l)=>h`<span class="now1 ${k}"><i class="dot"></i>${l}</span>`;
   if(me.state==='sent')return c('wait','We are checking your details');if(!s)return'';if(s.status==='paused')return c('rest','Not on the website now');
   if(!s.shown)return c('wait','Getting your page ready');

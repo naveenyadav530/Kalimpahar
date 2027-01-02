@@ -3,7 +3,7 @@
 // Only the paths in "run_worker_first" in wrangler.jsonc come through here. Everything else is served straight from dist/.
 const SITE = 'https://kalimpahar.com', ADMIN = 'https://admin.kalimpahar.com';
 // what lives at the admin address, and where the older addresses lead now
-const THERE = { '/login': '/login', '/signup': '/signup', '/homestay': '/homestay', '/dashboard': '/dashboard', '/partner': '/signup', '/admin': '/' };
+const THERE = { '/login': '/login', '/signup': '/signup', '/homestay': '/homestay', '/dashboard': '/dashboard', '/admin': '/' };
 
 export default {
   async fetch(request, env) {
@@ -11,7 +11,8 @@ export default {
     const go = to => Response.redirect(to + url.search, 302); // the part after # in a private link comes along by itself
     if (url.hostname.startsWith('admin.')) {
       if (path === '/') return env.ASSETS.fetch(new Request(new URL('/login', url), request));
-      if (path === '/partner' || path === '/admin') return go(ADMIN + THERE[path]);
+      if (path === '/partner') return go(SITE + path); // what we do for homestay owners, for everyone to read. It leads to /signup
+      if (path === '/admin') return go(ADMIN + THERE[path]);
       if (path.startsWith('/products/')) return go(SITE + path);
       return env.ASSETS.fetch(request);
     }

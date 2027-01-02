@@ -22,7 +22,7 @@ To make the picture of the staff again after a change in `src/scene.source.js`: 
 ## Where it is published
 
 - kalimpahar.com runs on Cloudflare, which builds this repository on every push to `master`, with `node build.mjs`.
-- admin.kalimpahar.com is the same project. It is where everyone logs in, and where the dashboard and the owners' page are. `src/cloudflare.js` decides which page an address shows, and sends the older addresses (`/dashboard`, `/partner`, `/admin` on kalimpahar.com) there.
+- admin.kalimpahar.com is the same project. It is where everyone logs in, and where the dashboard and the owners' page are. `src/cloudflare.js` decides which page an address shows, and sends the older addresses (`/dashboard`, `/admin` on kalimpahar.com) there. kalimpahar.com/partner is the page to share with homestay owners: what Kalimpahar does, what it costs and how to join. Its button leads to `/signup`.
 - The Netlify project `kalimpahar` stays, because the first labels have a QR code to kalimpahar.netlify.app, which forwards to kalimpahar.com. Do not rename or delete it.
 - On Cloudflare the settings are in `wrangler.jsonc`. All three addresses must stay in its `routes`. Only the paths in `run_worker_first` go through `src/cloudflare.js`, which also shows the general product page for a product that has no page of its own yet.
 

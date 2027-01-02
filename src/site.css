@@ -251,3 +251,8 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:1
 @media(max-width:820px){.hero.trip{min-height:min(840px,calc(100svh - 66px))}.hero.trip .txt{padding-block:clamp(34px,6vh,64px) 400px}.hero.trip .sky img{inset:0;height:100%;object-position:50% 100%}.hero.trip::before{background:linear-gradient(#EFF8FCf2 0,#EFF8FCcc 34%,#EFF8FC00 56%)}
  .banner:not(.plain){background:#EFF8FC}.banner:not(.plain) .wrap{padding-bottom:290px}.banner:not(.plain) img{top:auto;bottom:0;height:300px}.banner:not(.plain) img.top{object-position:78% 0}.banner:not(.plain) img.mid{object-position:66% 60%}.banner:not(.plain)::before{background:linear-gradient(#EFF8FC calc(100% - 300px),#EFF8FC00 calc(100% - 200px))}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.steam{display:none}}
+/* for homestay owners: /partner, and the band that leads to it */
+.how.four{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){.how.four{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.how.four{grid-template-columns:minmax(0,1fr)}}
+.sum{background:var(--white);border-radius:20px;padding:clamp(20px,3vw,36px)}.sum .spec{margin-top:12px;font-size:19px}.sum .spec div{grid-template-columns:1fr auto;align-items:baseline}.sum dd b{font:400 38px/1 Tiro,serif}
+.gets{display:grid}.gets li{border-top:1px solid var(--line);padding:18px 0;color:var(--soft)}.gets b{display:block;font:400 25px/1.25 Tiro,serif;color:var(--ink);margin-bottom:4px}
+.ownband{background:var(--ink);color:#fff}.ownband .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-block:clamp(40px,5vw,68px)}.ownband .lead{margin-top:10px;color:#D9E6EC}

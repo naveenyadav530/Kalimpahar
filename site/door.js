@@ -62,7 +62,7 @@ function choose(sb,phone,mail){let saved='';
     if(email&&!isMail(email))return no('Check the email address, or leave it empty.','mail');if(weak(password))return no(weak(password),'pass');
     work('Saving...',async()=>{
       if(saved!==password){const r=await sb.auth.updateUser({password});if(r.error)throw /weak|leaked|pwned|contain/i.test(r.error.message)?Error('That password is too easy to guess. Choose another one.'):/different/i.test(r.error.message)?Error('That is your old password. Choose a new one.'):r.error;saved=password}
-      if(email!==mail){const r=await sb.rpc('owner_email',{p_email:email});if(r.error&&r.error.code!=='PGRST202')throw r.error;mail=email}return'home'})}}
+      if(email!==mail){const r=await sb.rpc('owner_email',{p_email:email});if(r.error)throw r.error;mail=email}return'home'})}}
 
 /* ---------- start ---------- */
 if(LINK)invited();

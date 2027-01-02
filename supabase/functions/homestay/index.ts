@@ -17,8 +17,6 @@ const isMail = (v: string) => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 // where a request comes from, scrambled before it is kept. It can be faked, so each limit in the database also counts without it
 const from = (r: Request) => scramble((r.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "none");
 const scramble = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t + env("SUPABASE_SERVICE_ROLE_KEY"))))].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
-// until supabase/33_one_log_in.sql is in the database, everything works except logging in with an email
-const notYet = (e: unknown) => ["42703", "PGRST202", "PGRST204"].includes((e as { code?: string } | null)?.code ?? "");
 const must = <T>(r: { data: T; error: { message: string } | null }) => { if (r.error) throw Error(r.error.message); return r.data; };
 const forget = async (id: string | null) => {
   if (!id) return;
@@ -50,8 +48,7 @@ export async function handle(req: Request): Promise<Response> {
       const email = String(b.email ?? "").trim().toLowerCase(), password = String(b.password ?? ""), no = () => J({ error: "no match" }, 400);
       if (!isMail(email) || !password || password.length > 72) return no();
       const acct = await scramble(email);
-      const tries = await db.rpc("login_try", { p_who: await from(req), p_acct: acct }); if (notYet(tries.error)) return no();
-      if (must(tries) !== true) return J({ error: "Too many tries. Wait a few minutes, then try again." }, 429);
+      if (must(await db.rpc("login_try", { p_who: await from(req), p_acct: acct })) !== true) return J({ error: "Too many tries. Wait a few minutes, then try again." }, 429);
       const o = must(await db.from("stay_owners").select("phone").eq("email", email).eq("blocked", false).maybeSingle()) as { phone: string } | null;
       const own = createClient(env("SUPABASE_URL"), env("SUPABASE_ANON_KEY"), { auth: { persistSession: false } });
       const { data, error } = await own.auth.signInWithPassword({ email: mail(o?.phone ?? "0000000000"), password }); // an unknown email takes as long as a known one
@@ -70,12 +67,10 @@ export async function handle(req: Request): Promise<Response> {
       if (password.includes(phone) || /^(.)\1+$/.test(password) || /^(12345678\d*|password\d*)$/i.test(password)) return J({ error: "That password is too easy to guess. Choose another one." }, 400);
       if (must(await db.rpc("owner_try", { p_who: await from(req) })) !== true) return J({ error: "Too many people joined just now. Try again in an hour." }, 429);
       if ((must(await db.from("stay_owners").select("id").eq("phone", phone)) as unknown[]).length) return J({ error: "This number already has an account. Log in, or ask us for a new password.", have: true }, 409);
-      const same = await db.from("stay_owners").select("id").eq("email", email);
-      if (email && !notYet(same.error) && (must(same) as unknown[]).length) return J({ error: "This email already has an account. Log in, or use another email.", have: true }, 409);
+      if (email && (must(await db.from("stay_owners").select("id").eq("email", email)) as unknown[]).length) return J({ error: "This email already has an account. Log in, or use another email.", have: true }, 409);
       const r = await make(phone, password, name);
       if (r.error || !r.data.user) return J({ error: /weak|leaked|pwned/i.test(r.error?.message ?? "") ? "That password is too easy to guess. Choose another one." : "That did not work. Try again." }, 400);
-      const row = { user_id: r.data.user.id, name, phone }; let { error } = await db.from("stay_owners").insert({ ...row, email: email || null });
-      if (notYet(error)) ({ error } = await db.from("stay_owners").insert(row));
+      const { error } = await db.from("stay_owners").insert({ user_id: r.data.user.id, name, phone, email: email || null });
       if (error) { await forget(r.data.user.id); return J({ error: "That did not work. Try again." }, 400); }
       return J({ ok: true });
     }
@@ -105,10 +100,7 @@ export async function handle(req: Request): Promise<Response> {
         }
         b.link = s.id;
         // someone may have joined with this number before it was checked. Nothing they typed may stay with the real owner
-        if (!o.phone_ok) {
-          const blank = { name: s.owner_name.trim().length > 1 ? s.owner_name.trim() : s.name, form: {}, form_at: null, sent: null, sent_at: null, state: "new", reply: "", agreed_pct: null, agreed_at: null }, u = await db.from("stay_owners").update({ ...blank, email: null }).eq("id", o.id).select("id");
-          must(notYet(u.error) ? await db.from("stay_owners").update(blank).eq("id", o.id).select("id") : u);
-        }
+        if (!o.phone_ok) must(await db.from("stay_owners").update({ name: s.owner_name.trim().length > 1 ? s.owner_name.trim() : s.name, email: null, form: {}, form_at: null, sent: null, sent_at: null, state: "new", reply: "", agreed_pct: null, agreed_at: null }).eq("id", o.id).select("id"));
       } else o = must(await db.from("stay_owners").select(cols).eq("id", String(b.id)).maybeSingle()) as O | null;
       if (!o) return J({ error: "That owner was not found." }, 404);
       // Until the number is checked, someone else may have signed up with it. A new sign-in shuts them out.
